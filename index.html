@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>나 전달법 배움터 🌱</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* ===== TOKENS ===== */
 :root {
@@ -689,8 +692,11 @@ img{max-width:100%}
   </div>
 
   <!-- 제작자 -->
-  <div style="text-align:center;padding:6px 0 20px;font-size:.7rem;color:var(--ink-lt);opacity:.45;letter-spacing:.4px">
-    만든이 · 2026 최창훈
+  <div style="text-align:center;padding:6px 12px 20px;font-size:.7rem;color:var(--ink-lt);line-height:1.7;letter-spacing:.2px;word-break:keep-all">
+    © 2026 최창훈 · 교육 목적의 비상업적 이용을 허용합니다<br>
+    참고: Thomas Gordon, 『Teacher Effectiveness Training』 ·
+    학교 정보: 나이스 교육정보 개방 포털 ·
+    글꼴: Noto Sans KR (SIL Open Font License 1.1)
   </div>
 
   <!-- Firebase 설정 안내 -->
@@ -812,7 +818,7 @@ img{max-width:100%}
 <!-- Firebase SDK -->
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import { getFirestore, collection, addDoc, getDocs, query, orderBy, limit, where, Timestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { getFirestore, collection, doc, setDoc, addDoc, getDocs, query, orderBy, limit, where, Timestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 // ── Firebase 설정 (여기에 본인 프로젝트 config 입력) ──
 const firebaseConfig = {
@@ -828,7 +834,7 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 window._db = db;
-window._fbModules = { collection, addDoc, getDocs, query, orderBy, limit, where, Timestamp };
+window._fbModules = { collection, doc, setDoc, addDoc, getDocs, query, orderBy, limit, where, Timestamp };
 
 // 랭킹 불러오기
 async function loadRanking(level) {
@@ -1571,7 +1577,7 @@ const LEARN_DATA = {
     slides: [
       { type:'concept',
         emoji:'💬', title:'나 전달법(I-Message)이란?',
-        desc:'상대방을 비난하지 않고, <strong>내가 느끼는 감정과 바라는 것</strong>을 솔직하게 전달하는 대화 방법이에요.<br>"너 전달법"은 갈등을 키우지만, "나 전달법"은 문제를 해결해요.',
+        desc:'상대방을 비난하지 않고, <strong>내가 느끼는 감정과 바라는 것</strong>을 솔직하게 전달하는 대화 방법이에요.<br>"너 전달법"은 갈등을 키우지만, "나 전달법"은 문제를 해결해요.<br>4학년 도덕 \'관계·소통\' 단원에서도 친구와의 갈등을 평화롭게 해결하고 서로의 다름을 존중하는 대화 기술로 \'나 전달법(행·감·바: 행동, 감정, 바람)\'을 연습해요.',
         tip:'핵심: 상대의 행동을 판단하지 말고, <strong>내 감정</strong>을 중심으로 말해요.'
       },
       { type:'compare',
@@ -1620,7 +1626,7 @@ const LEARN_DATA = {
     slides: [
       { type:'concept',
         emoji:'🧠', title:'나 전달법 — 토마스 고든의 이론',
-        desc:'심리학자 토마스 고든이 제안한 비폭력 대화(NVC) 기술로, 갈등 상황에서 상대를 <strong>비난·평가하지 않고</strong> 자신의 감정과 욕구를 전달합니다. 초등 도덕 5학년 2단원에서도 다루는 내용이에요.',
+        desc:'미국의 심리학자 토마스 고든(Thomas Gordon)이 『교사 역할 훈련(T.E.T.)』 등에서 소개한 대화 방법이에요. 갈등 상황에서 상대를 <strong>비난하거나 평가하지 않고</strong>, 상대의 행동과 그것이 나에게 준 영향, 그리고 내 감정을 전달합니다.',
         tip:'너 전달법: 방어적 반응 → 갈등 심화 / 나 전달법: 공감·이해 → 관계 회복'
       },
       { type:'compare',
@@ -1638,7 +1644,8 @@ const LEARN_DATA = {
         ]
       },
       { type:'steps',
-        title:'나 전달법 3요소 (고든 모델)',
+        title:'나 전달법 3요소',
+        note:'이 사이트에서는 초등학생이 쓰기 쉽도록 고든의 방법을 \'행동–감정–바라는 점\'으로 재구성했어요.',
         steps:[
           { num:'1', icon:'🔍', title:'관찰한 사실 (행동 묘사)',
             desc:'평가나 판단 없이 <strong>구체적 행동만</strong> 서술',
@@ -1769,7 +1776,10 @@ function renderLearn() {
     const example = slide.example
       ? `<div style="background:var(--bg);border-radius:10px;padding:14px;margin-top:14px;font-size:.87rem;line-height:1.7"><strong>완성 예시:</strong> ${slide.example}</div>`
       : '';
-    html = `<div class="card"><div style="font-weight:700;font-size:1rem;margin-bottom:14px">${slide.title}</div><ul class="step-list">${steps}</ul>${example}</div>`;
+    const note = slide.note
+      ? `<div style="font-size:.78rem;color:var(--ink-lt);line-height:1.6;margin:-8px 0 14px">${slide.note}</div>`
+      : '';
+    html = `<div class="card"><div style="font-weight:700;font-size:1rem;margin-bottom:14px">${slide.title}</div>${note}<ul class="step-list">${steps}</ul>${example}</div>`;
   }
 
   else if(slide.type === 'emotions') {
@@ -2742,6 +2752,7 @@ function endGame() {
             <div class="school-dropdown" id="r-school-dropdown"></div>
           </div>
           <input type="hidden" id="r-school">
+          <div style="font-size:.7rem;color:var(--ink-lt);margin-top:6px">학교 정보 출처: 나이스 교육정보 개방 포털</div>
         </div>
         <div class="form-row">
           <div class="form-group">
