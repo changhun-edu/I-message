@@ -521,6 +521,9 @@ img{max-width:100%}
 @keyframes timer-pulse{0%,100%{box-shadow:0 0 0 0 rgba(240,112,96,.4)}50%{box-shadow:0 0 0 6px rgba(240,112,96,0)}}
 .score-fly{position:fixed;pointer-events:none;font-weight:900;font-size:1.4rem;color:var(--mint-dk);z-index:400;animation:score-fly .8s ease-out forwards}
 @keyframes score-fly{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-60px) scale(1.3)}}
+/* 학교 연장통 바로가기로 찾아온 자리 표시 */
+.qfind{animation:qfind 1.2s 3;border-radius:14px;scroll-margin-top:90px}
+@keyframes qfind{0%,40%{box-shadow:0 0 0 4px rgba(62,202,154,.55)}100%{box-shadow:0 0 0 0 rgba(62,202,154,0)}}
 </style>
 </head>
 <body>
@@ -3497,6 +3500,63 @@ window.toggleDetailProgress = toggleDetailProgress;
     history.replaceState({page: 'home'}, '', location.pathname + location.search);
   }
 })();
+
+/* 학교 연장통 바로가기(?q=낱말): 배우기 슬라이드·연습 문제·생활 속 상황 가운데 그 말이 있는 곳을 열어 줍니다.
+   주소의 ?q= 는 바로 지우고, 뒤로가기는 첫 화면으로 갑니다. */
+(function(){
+  let q = '';
+  try { q = (new URLSearchParams(location.search).get('q') || '').trim(); } catch(e) {}
+  if(!q) return;
+  try { history.replaceState({page:'home'}, '', location.pathname); } catch(e) {}
+  /* 첫 화면 복원(DOMContentLoaded)이 끝난 뒤에 엽니다 */
+  const run = () => setTimeout(() => findOnOpen(q), 50);
+  if(document.readyState === 'loading') window.addEventListener('DOMContentLoaded', run); else run();
+})();
+function findOnOpen(q){
+  const norm = t => String(t).toLowerCase().replace(/<[^>]+>/g, '').replace(/\s+/g, '');
+  const words = q.split(/\s+/).filter(w => w.length >= 2).sort((a, b) => b.length - a.length);
+  const tries = [norm(q), ...words.map(norm)].filter((w, i, a) => w && a.indexOf(w) === i);
+  const mark = el => { if(!el) return; setTimeout(() => { el.scrollIntoView({block:'center'}); el.classList.add('qfind'); setTimeout(() => el.classList.remove('qfind'), 4000); }, 150); };
+  const deepest = (root, qn) => { let hit = null; const w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
+    for(let n; (n = w.nextNode());) if(!/^(SCRIPT|STYLE|BUTTON|INPUT|TEXTAREA|SELECT|OPTION)$/.test(n.tagName) && norm(n.textContent).includes(qn) && (!hit || hit.contains(n))) hit = n; return hit; };
+  const levels = ['low', 'mid', 'high'];
+  for(const qn of tries){
+    /* ① 배우기 슬라이드 */
+    for(const lv of levels){
+      const i = (LEARN_DATA[lv]?.slides || []).findIndex(sl => norm(JSON.stringify(sl)).includes(qn));
+      if(i < 0) continue;
+      showPage('learn');
+      learnLevel = lv; learnSlideIdx = i; learnQuizIdx = 0;
+      document.querySelectorAll('#page-learn .level-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('ltab-' + lv)?.classList.add('active');
+      renderLearn();
+      const c = document.getElementById('learn-container'); mark(deepest(c, qn)?.closest('.card, div') || c);
+      return;
+    }
+    /* ② 생활 속 상황 30 */
+    const si = SITUATIONS_30.findIndex(x => norm(JSON.stringify(x)).includes(qn));
+    if(si >= 0){
+      applyCat = '전체'; applyIndex = si; showPage('apply');
+      const c = document.getElementById('apply-card-container'); mark(deepest(c, qn)?.closest('.card, div') || c);
+      return;
+    }
+    /* ③ 연습 문제 */
+    for(const lv of levels){
+      const i = (PRACTICE_DATA[lv] || []).findIndex(x => norm(x.situation + ' ' + x.model).includes(qn));
+      if(i < 0) continue;
+      showPage('practice');
+      practiceLevel = lv; practiceIdx = i;
+      document.querySelectorAll('#page-practice .level-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('ptab-' + lv)?.classList.add('active');
+      renderPractice();
+      const pg = document.getElementById('page-practice'); mark(deepest(pg, qn)?.closest('.card, div') || pg);
+      return;
+    }
+    /* ④ 첫 화면 글 */
+    const home = document.getElementById('page-home');
+    const h = home && deepest(home, qn); if(h){ mark(h.closest('.card, p, div') || h); return; }
+  }
+}
 </script>
 
     <!-- ===== 오픈소스 라이선스 고지 (버튼 + 팝업) ===== -->
