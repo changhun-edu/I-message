@@ -524,6 +524,136 @@ img{max-width:100%}
 /* 학교 연장통 바로가기로 찾아온 자리 표시 */
 .qfind{animation:qfind 1.2s 3;border-radius:14px;scroll-margin-top:90px}
 @keyframes qfind{0%,40%{box-shadow:0 0 0 4px rgba(62,202,154,.55)}100%{box-shadow:0 0 0 0 rgba(62,202,154,0)}}
+
+/* ===== 게임 허브 ===== */
+.hub-hero{background:linear-gradient(160deg,#FFF4E0,#E8F6FF);border-radius:22px;padding:18px 14px;text-align:center;margin-bottom:16px;box-shadow:var(--shadow)}
+.hub-faces{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.hub-face{display:flex;flex-direction:column;align-items:center;font-size:.72rem;font-weight:800;color:var(--ink-md)}
+.hub-face .ava{width:58px;height:58px;animation:mascot-float 3s ease-in-out infinite}
+.hub-face:nth-child(2n) .ava{animation-delay:.6s}
+.hub-hero h2{font-size:1.25rem;font-weight:900;margin-bottom:4px}
+.hub-hero p{font-size:.86rem;color:var(--ink-md);line-height:1.55}
+.mode-grid{display:flex;flex-direction:column;gap:12px}
+.mode-card{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:2.5px solid var(--border);border-radius:20px;padding:16px;box-shadow:var(--shadow);transition:all .2s;width:100%;color:var(--ink)}
+.mode-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.mode-ic{width:58px;height:58px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.9rem;flex-shrink:0}
+.mode-card h3{font-size:1.02rem;font-weight:900;margin-bottom:3px}
+.mode-card p{font-size:.8rem;color:var(--ink-md);line-height:1.45;margin-bottom:6px}
+.mode-card .badge{display:inline-block;padding:3px 8px;border-radius:20px;font-size:.72rem;font-weight:700}
+.mode-story{border-color:#FFD1E3}.mode-story .mode-ic{background:#FFE6F0}.mode-story:hover{border-color:#FF6FA8}
+.mode-quiz{border-color:var(--sun-lt)}.mode-quiz .mode-ic{background:var(--sun-lt)}.mode-quiz:hover{border-color:var(--sun)}
+.mode-tv{border-color:var(--sky-lt)}.mode-tv .mode-ic{background:var(--sky-lt)}.mode-tv:hover{border-color:var(--sky)}
+.badge-pink{background:#FFE6F0;color:#B3266B;display:inline-block;padding:3px 8px;border-radius:20px;font-weight:700}
+.say-btn{border:none;background:var(--sky-lt);color:var(--sky);border-radius:50%;width:32px;height:32px;font-size:.95rem;flex-shrink:0;vertical-align:middle;margin-left:6px;transition:all .2s}
+.say-btn:hover{background:var(--sky);color:#fff}
+.retry-hint{margin-top:12px;padding:11px 14px;border-radius:10px;background:var(--sun-lt);border:1.5px solid var(--sun);color:#7A5A00;font-size:.85rem;line-height:1.6;animation:mood-fade .25s ease}
+.opt-no{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--bg);border:1.5px solid var(--border);align-items:center;justify-content:center;font-size:.72rem;margin-right:8px;font-weight:800;color:var(--ink-md);flex-shrink:0;vertical-align:1px}
+.timer-toggle{border:1.5px solid var(--border);background:var(--card);border-radius:20px;padding:7px 14px;font-size:.82rem;color:var(--ink-md);font-weight:600}
+.timer-toggle span{font-size:.72rem;color:var(--ink-lt)}
+.timer-toggle:hover{border-color:var(--mint);background:var(--mint-lt)}
+
+/* ===== 친구 목록 ===== */
+.friend-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:700px){.friend-grid{grid-template-columns:repeat(3,1fr)}}
+.friend-card{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:14px 10px;text-align:center;border:2.5px solid transparent;cursor:pointer;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:5px}
+.friend-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:#FFD1E3}
+.friend-card .ava{width:84px;height:84px}
+.friend-card.done{border-color:#FFC2DA;background:linear-gradient(180deg,#FFF3F8,#fff)}
+.friend-name{font-weight:900;font-size:1rem}
+.friend-trait{font-size:.72rem;font-weight:800;padding:2px 8px;border-radius:20px}
+.friend-desc{font-size:.75rem;color:var(--ink-md);line-height:1.45;word-break:keep-all}
+.friend-stars{font-size:.85rem;letter-spacing:2px;color:var(--ink-lt)}
+
+/* ===== 이야기 장면 ===== */
+.scene{background:linear-gradient(180deg,#EAF6FF 0%,#FFFDF3 75%);border-radius:22px;padding:14px 14px 22px;box-shadow:var(--shadow);margin-bottom:12px;position:relative;overflow:hidden}
+.scene::after{content:'';position:absolute;left:0;right:0;bottom:0;height:14px;background:repeating-linear-gradient(90deg,#E9D3B5 0 40px,#E2C7A3 40px 80px);opacity:.7}
+.scene-place{display:inline-block;font-size:.75rem;font-weight:800;background:#fff;border-radius:20px;padding:3px 10px;color:var(--ink-md);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.scene-stage{display:flex;align-items:flex-end;gap:10px;margin:10px 0 8px;position:relative;z-index:1}
+.scene-avatar{flex-shrink:0;text-align:center}
+.scene-avatar .ava{width:110px;height:110px;display:block;margin:0 auto}
+.scene-avatar.pop .ava{animation:ava-pop .5s cubic-bezier(.175,.885,.32,1.275)}
+.scene-avatar.shake .ava{animation:ava-shake .45s}
+@keyframes ava-pop{0%{transform:scale(.85)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes ava-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.scene-name{font-weight:900;font-size:.9rem}
+.scene-name small{display:block;font-size:.68rem;color:var(--ink-lt);font-weight:700}
+.scene-bubble{flex:1;background:#fff;border:2px solid var(--border);border-radius:18px 18px 18px 4px;padding:12px 14px;font-size:.95rem;font-weight:700;line-height:1.55;margin-bottom:36px;box-shadow:0 2px 8px rgba(0,0,0,.05);animation:mood-fade .25s ease;word-break:keep-all}
+.temp-wrap{position:relative;z-index:1;background:rgba(255,255,255,.88);border-radius:12px;padding:8px 12px;margin-bottom:8px}
+.temp-label{display:flex;align-items:center;justify-content:space-between;font-size:.78rem;font-weight:800;color:var(--ink-md);margin-bottom:5px}
+.temp-bar{height:12px;border-radius:10px;background:#E8EFF5;overflow:hidden}
+.temp-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,#6EC6FF,#FFD02F,#FF6FA8);transition:width .8s cubic-bezier(.175,.885,.32,1.275)}
+.scene-sit{position:relative;z-index:1;font-size:.8rem;color:var(--ink-md);background:rgba(255,255,255,.75);border-radius:10px;padding:7px 10px}
+.scene-tip{border-radius:12px;padding:11px 14px;font-size:.85rem;line-height:1.6;margin-bottom:12px;animation:mood-fade .25s ease}
+.tip-you{background:var(--coral-lt);border:1.5px solid var(--coral);color:#8B1A0A}
+.tip-trap{background:var(--violet-lt);border:1.5px solid var(--violet);color:#4B2E9A}
+.tip-vague,.tip-write{background:var(--sun-lt);border:1.5px solid var(--sun);color:#7A5A00}
+.tip-i{background:var(--mint-lt);border:1.5px solid var(--mint-dk);color:#0F6B4B}
+.choose-label{font-size:.92rem;font-weight:900;margin-bottom:8px;display:flex;align-items:center}
+.story-opts{display:flex;flex-direction:column;gap:9px}
+.story-opt{display:flex;align-items:flex-start;padding:13px 15px;border-radius:14px;border:2px solid var(--border);background:var(--card);text-align:left;font-size:.92rem;font-weight:600;line-height:1.5;color:var(--ink);transition:all .18s}
+.story-opt:hover:not(:disabled){border-color:#FF6FA8;background:#FFF3F8;transform:translateX(3px)}
+.story-opt:disabled{opacity:.4;text-decoration:line-through;cursor:default}
+.story-write{margin-top:12px;background:var(--card);border-radius:14px;padding:12px;border:2px dashed var(--border)}
+.scene-done{background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--shadow);text-align:center}
+.scene-done .big-stars{font-size:1.8rem;letter-spacing:4px;margin-bottom:6px}
+.fcard{background:linear-gradient(160deg,#FFE6F0,#E8F6FF);border-radius:18px;padding:18px;text-align:center}
+.fcard .ava{width:120px;height:120px;display:block;margin:6px auto}
+
+/* ===== 홈: 수업에서 쓰기 배너 ===== */
+.tv-banner{display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,#1B4F72,#2C3E6A);color:#fff;border-radius:18px;padding:14px 16px;margin-bottom:20px;cursor:pointer;box-shadow:0 6px 20px rgba(28,50,100,.22);transition:all .2s}
+.tv-banner:hover{transform:translateY(-3px)}
+.tv-banner .tv-ic{font-size:2rem;flex-shrink:0}
+.tv-banner b{display:block;font-size:.98rem}
+.tv-banner span{font-size:.78rem;opacity:.85;line-height:1.45}
+.tv-banner .tv-go{margin-left:auto;background:rgba(255,255,255,.18);padding:6px 12px;border-radius:20px;font-size:.78rem;font-weight:800;white-space:nowrap;opacity:1}
+
+/* ===== 교실 TV 모드 ===== */
+#tv-overlay{position:fixed;inset:0;z-index:400;background:linear-gradient(160deg,#FFFBEA 0%,#EAF6FF 100%);display:none;flex-direction:column;overflow:auto}
+#tv-overlay.open{display:flex}
+body.tv-lock{overflow:hidden}
+body.tv-lock #ossBtn{display:none}
+.toast{z-index:900}
+.tv-top{display:flex;align-items:center;gap:10px;padding:12px 20px;background:#fff;box-shadow:var(--shadow);flex-wrap:wrap;font-weight:800;position:sticky;top:0;z-index:2}
+.tv-title{font-size:1.1rem}
+.tv-pill{background:var(--mint-lt);color:var(--mint-dk);padding:5px 12px;border-radius:20px;font-size:.92rem}
+.tv-pill.pink{background:#FFE6F0;color:#B3266B}
+.tv-btn{padding:9px 16px;border-radius:12px;border:2px solid var(--border);background:#fff;font-weight:800;font-size:.95rem;color:var(--ink)}
+.tv-btn:hover{border-color:var(--sky);background:var(--sky-lt)}
+.tv-btn.primary{background:var(--mint-dk);border-color:var(--mint-dk);color:#fff}
+.tv-btn.primary:hover{background:var(--mint)}
+.tv-body{flex:1;padding:22px clamp(14px,3vw,40px);max-width:1400px;width:100%;margin:0 auto}
+.tv-main{display:grid;grid-template-columns:minmax(260px,.85fr) 1.4fr;gap:28px;align-items:start}
+@media(max-width:900px){.tv-main{grid-template-columns:1fr}}
+.tv-left{text-align:center}
+.tv-left .scene-avatar .ava{width:clamp(160px,22vw,280px);height:auto}
+.tv-name{font-size:clamp(1.2rem,2vw,1.7rem);font-weight:900}
+.tv-bubble{background:#fff;border:3px solid var(--border);border-radius:24px;padding:18px 22px;font-size:clamp(1.2rem,2.3vw,2rem);font-weight:800;line-height:1.5;margin-top:14px;text-align:left;box-shadow:var(--shadow);word-break:keep-all;animation:mood-fade .25s ease}
+.tv-sit{font-size:clamp(1rem,1.6vw,1.35rem);font-weight:700;background:var(--sun-lt);border:2px solid var(--sun);border-radius:16px;padding:12px 16px;margin-bottom:14px}
+.tv-phase{font-size:clamp(1.1rem,2vw,1.6rem);font-weight:900;margin-bottom:12px}
+.tv-phase .cd{display:inline-block;min-width:2.2em;text-align:center;background:var(--coral);color:#fff;border-radius:12px;padding:0 8px;margin-left:6px}
+.tv-opts{display:flex;flex-direction:column;gap:12px}
+.tv-opt{display:flex;gap:14px;align-items:flex-start;text-align:left;padding:16px 18px;border-radius:18px;border:3px solid var(--border);background:#fff;font-size:clamp(1.05rem,2vw,1.6rem);font-weight:700;line-height:1.45;color:var(--ink);transition:all .18s;word-break:keep-all}
+.tv-opt:hover:not(:disabled){border-color:var(--sky);background:var(--sky-lt)}
+.tv-opt:disabled{cursor:default}
+.tv-opt .no{flex-shrink:0;width:1.7em;height:1.7em;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.85em}
+.tv-opt.is-i{border-color:var(--mint-dk);background:var(--mint-lt)}
+.tv-opt.is-wrong{opacity:.4;text-decoration:line-through}
+.tv-tip{font-size:clamp(1rem,1.7vw,1.4rem);margin-top:14px}
+.tv-ctrl{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.tv-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px}
+.tv-cmp{background:#fff;border-radius:18px;padding:14px;border:3px solid var(--border);display:flex;gap:10px;align-items:flex-start}
+.tv-cmp .ava{width:72px;height:72px;flex-shrink:0}
+.tv-cmp .t{font-size:clamp(.95rem,1.4vw,1.2rem);font-weight:900;margin-bottom:4px}
+.tv-cmp .r{font-size:clamp(.88rem,1.3vw,1.08rem);color:var(--ink-md);line-height:1.5;word-break:keep-all}
+.tv-cmp.i{border-color:var(--mint-dk)}.tv-cmp.you{border-color:var(--coral)}.tv-cmp.trap{border-color:var(--violet)}.tv-cmp.vague{border-color:var(--sun)}
+.tv-setup{max-width:860px;margin:0 auto;background:#fff;border-radius:24px;padding:26px;box-shadow:var(--shadow-lg)}
+.tv-setup h2{font-size:1.6rem;font-weight:900;margin-bottom:8px}
+.tv-setup .lbl{font-weight:900;margin:20px 0 8px;font-size:1.05rem}
+.tv-chips{display:flex;gap:8px;flex-wrap:wrap}
+.tv-chip{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:14px;border:2.5px solid var(--border);background:#fff;font-weight:800;font-size:1rem;color:var(--ink)}
+.tv-chip .ava{width:34px;height:34px}
+.tv-chip.on{border-color:var(--mint-dk);background:var(--mint-lt);color:var(--mint-dk)}
+.tv-keys{font-size:.86rem;color:var(--ink-lt);margin-top:18px;line-height:1.7}
 </style>
 </head>
 <body>
@@ -628,10 +758,17 @@ img{max-width:100%}
       <div class="menu-card-icon menu-icon-game">🎮</div>
       <div class="menu-card-body">
         <h3>게임하기</h3>
-        <p>골든벨로 실력 겨루기</p>
+        <p>우리 반 친구들과 화해하기 · 골든벨</p>
       </div>
-      <span class="badge badge-coral">랭킹 등록</span>
+      <span class="badge badge-coral">캐릭터 이야기</span>
     </div>
+  </div>
+
+  <!-- 선생님: 수업에서 쓰기 (교실 TV 모드) -->
+  <div class="tv-banner" onclick="openTVFromHome()" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openTVFromHome()">
+    <div class="tv-ic">📺</div>
+    <div><b>선생님, 수업에서 쓰기</b><span>교실 TV에 띄우고 반 전체가 손을 들어 함께 풀어요</span></div>
+    <div class="tv-go">교실 TV 모드 →</div>
   </div>
 
   <!-- 출석 스트릭 -->
@@ -816,6 +953,14 @@ img{max-width:100%}
     </div>
   </div>
 </div>
+
+<!-- 우정 카드 모달 -->
+<div class="modal-overlay" id="friend-modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-box" id="friend-modal-box"></div>
+</div>
+
+<!-- 교실 TV 모드 -->
+<div id="tv-overlay" role="dialog" aria-label="교실 TV 모드"></div>
 
 <div class="toast" id="toast"></div>
 
@@ -1419,6 +1564,10 @@ const VALID_PAGES = ['home','learn','practice','apply','game'];
 
 function showPage(name, pushState=true) {
   if(!VALID_PAGES.includes(name)) name = 'home';
+  // 화면을 옮길 때 진행 중인 게임·TV 모드·소리 정리
+  clearInterval(gameTimer); gameState = null;
+  if(typeof tv !== 'undefined' && tv) closeTV();
+  try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
   document.getElementById('page-'+name).classList.add('active');
@@ -2117,7 +2266,9 @@ function scoreAnswer(answer, item) {
 
   /* ── 3요소 키워드 매칭 ── */
   const kw = item.keywords;
-  const matchAction = kw.action.some(k => aLow.includes(k));
+  // 키워드가 없어도 "~했을 때 / ~하면"처럼 상황을 짚은 문장이면 행동 묘사로 인정
+  const hasWhen     = /때[,\s.]|때$|하면|으면|해서|니까/.test(aLow) && aLow.length >= 15;
+  const matchAction = kw.action.some(k => aLow.includes(k)) || hasWhen;
   const matchFeel   = kw.feel.some(k => aLow.includes(k));
   const matchWant   = kw.want.some(k => aLow.includes(k));
 
@@ -2126,7 +2277,7 @@ function scoreAnswer(answer, item) {
   const hasAnyFeel  = matchFeel || generalFeel.some(k => aLow.includes(k));
 
   /* ── 바라는 점 일반 목록 ── */
-  const generalWant = ['줘','주세요','해줘','했으면','않았으면','말아줘','주길','바라','원해','부탁'];
+  const generalWant = ['줘','주세요','해줘','했으면','않았으면','말아줘','주길','바라','원해','부탁','줬으면','주면','좋겠','줄래','말아','하자'];
   const hasAnyWant  = matchWant || generalWant.some(k => aLow.includes(k));
 
   /* ── 길이 체크 (너무 짧으면 감점) ── */
@@ -2507,29 +2658,475 @@ function syncGameLevel() {
   gameLevel = GRADE_TO_LEVEL[currentGrade] || 'sprout';
 }
 
-/* ─ 게임 인트로 ─ */
-function renderGameIntro() {
-  syncGameLevel();
-  const lv   = GAME_LEVELS[gameLevel];
-  const best = parseInt(localStorage.getItem('imsg_best_'+gameLevel)||0);
+/* =====================================================
+   🎲 공통 도우미 (섞기·소리 읽기)
+===================================================== */
+function shuffleArr(a){ const b=[...a]; for(let i=b.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]]; } return b; }
+function shuffleQ(q){ const idx=shuffleArr(q.options.map((_,i)=>i)); return {...q, options:idx.map(i=>q.options[i]), answer:idx.indexOf(q.answer)}; }
+function pickOne(a){ return a[Math.floor(Math.random()*a.length)]; }
+function escHTML(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function speak(text){
+  try{
+    if(!('speechSynthesis' in window)){ showToast('이 기기에서는 소리로 읽기를 쓸 수 없어요'); return; }
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(String(text).replace(/<[^>]+>/g,'').replace(/[①②③④]/g,''));
+    u.lang='ko-KR'; u.rate=.95; speechSynthesis.speak(u);
+  }catch(e){}
+}
+const _say=[];
+function sayBtn(text){ _say.push(text); return `<button class="say-btn" onclick="event.stopPropagation();speak(_say[${_say.length-1}])" aria-label="소리로 듣기" title="소리로 듣기">🔊</button>`; }
+
+/* =====================================================
+   데이터 ─ 상황별 '너 전달법'과 '함정 문장'
+   (함정: "나는 네가 ~라고 생각해"처럼 감정이 아니라 평가인 말)
+===================================================== */
+const YOU_MSG = {
+  '새치기':      { you:'야! 왜 새치기해? 너 진짜 얌체야!', trap:'나는 네가 규칙도 모르는 애 같아. 뒤로 가 줘.' },
+  '놀이 배제':   { you:'너네 진짜 나빠! 나도 이제 안 놀아!', trap:'나는 너희가 일부러 나를 따돌린다고 생각해. 끼워 줘.' },
+  '자리 다툼':   { you:'야, 거기 내 자리잖아! 빨리 비켜!', trap:'나는 네가 남의 자리에 막 앉는 애라고 생각해. 비켜 줘.' },
+  '모둠 무임승차':{ you:'넌 왜 맨날 아무것도 안 해? 진짜 게을러.', trap:'나는 네가 게으르다고 느껴. 이제 좀 해 줘.' },
+  '발표 방해':   { you:'야! 왜 자꾸 방해해? 조용히 좀 해!', trap:'나는 네가 일부러 내 발표를 망치려는 것 같아. 그만해 줘.' },
+  '의견 무시':   { you:'너네는 왜 내 말을 하나도 안 들어?', trap:'나는 너희가 이기적이라고 생각해. 내 말도 들어 줘.' },
+  '혼자 결정':   { you:'왜 너희 마음대로 정해? 그런 게 어딨어!', trap:'나는 너희가 나를 무시했다고 생각해. 다시 정해 줘.' },
+  '급식 새치기': { you:'새치기하지 마! 너 맨날 그러잖아!', trap:'나는 네가 얌체라고 느껴. 뒤에 서 줘.' },
+  '음식 장난':   { you:'아 더러워! 너 때문에 옷 다 버렸잖아!', trap:'나는 네가 철이 없다고 생각해. 조심해 줘.' },
+  '이동 시 밀기':{ you:'왜 밀어? 넘어질 뻔했잖아, 바보야!', trap:'나는 네가 일부러 민 것 같아. 다시는 그러지 마.' },
+  '무단 사용':   { you:'왜 내 거 마음대로 써? 도둑이야?', trap:'나는 네가 예의가 없다고 생각해. 물어보고 써 줘.' },
+  '물건 파손':   { you:'너 때문에 망가졌잖아! 물어내!', trap:'나는 네가 덜렁이라서 그런 것 같아. 조심해 줘.' },
+  '물건 숨기기': { you:'내 필통 어디 숨겼어? 너 진짜 짜증 나!', trap:'나는 네가 유치하다고 생각해. 돌려줘.' },
+  '무단 대여':   { you:'그게 네 거야? 왜 맘대로 빌려줘?', trap:'나는 네가 남의 물건을 우습게 아는 것 같아. 물어봐 줘.' },
+  '놀림·별명':   { you:'너나 잘해! 너도 이상하게 생겼거든?', trap:'나는 네가 못된 애라고 생각해. 그만 놀려 줘.' },
+  '험담':        { you:'너 내 욕하고 다녔지? 진짜 최악이야.', trap:'나는 네가 뒤에서 남 욕하는 애라고 느껴. 그만해 줘.' },
+  '비밀 유출':   { you:'넌 입이 왜 그렇게 가벼워? 배신자!', trap:'나는 네가 믿을 수 없는 애라고 생각해. 비밀 지켜 줘.' },
+  '무시':        { you:'야! 내 말 듣고 있어? 넌 맨날 이래.', trap:'나는 네가 나를 싫어하는 것 같아. 내 말 좀 들어 줘.' },
+  '욕설':        { you:'너도 똑같이 욕 들어 볼래?', trap:'나는 네가 말버릇이 나쁘다고 생각해. 욕하지 마.' },
+  '비교·비하':   { you:'너는 뭐 잘났냐? 너나 잘해!', trap:'나는 네가 잘난 척한다고 느껴. 비교하지 마.' },
+  '친구 독점':   { you:'왜 걔를 너 혼자 차지해? 욕심쟁이!', trap:'나는 네가 일부러 우리 사이를 떼어 놓는 것 같아. 같이 놀아 줘.' },
+  '파벌 짓기':   { you:'너네 편 가르는 거 진짜 유치해!', trap:'나는 너희가 못됐다고 생각해. 강요하지 마.' },
+  '뒷담화':      { you:'뒤에서 수군대지 마! 다 들리거든!', trap:'나는 너희가 비겁하다고 생각해. 직접 말해 줘.' },
+  '약속 어김':   { you:'넌 맨날 약속을 안 지켜! 거짓말쟁이!', trap:'나는 네가 약속을 우습게 안다고 생각해. 지켜 줘.' },
+  '단톡방 따돌림':{ you:'너네 나 빼고 방 만들었지? 다 이를 거야!', trap:'나는 너희가 나를 일부러 괴롭힌다고 생각해. 넣어 줘.' },
+  '온라인 험담': { you:'그 글 누가 썼어? 신고할 거야!', trap:'나는 네가 비겁하다고 생각해. 지워 줘.' },
+  '청소 기피':   { you:'넌 왜 맨날 청소를 안 해? 진짜 게을러!', trap:'나는 네가 게으르다고 느껴. 같이 해 줘.' },
+  '역할 떠넘김': { you:'왜 나한테 다 떠넘겨? 네가 해!', trap:'나는 네가 나를 부려 먹는 것 같아. 나눠서 해 줘.' },
+  '결과 비난':   { you:'내 탓 아니거든? 너도 못했잖아!', trap:'나는 네가 남 탓만 하는 애라고 생각해. 그러지 마.' },
+  '칭찬 독점':   { you:'혼자 다 한 척하지 마! 잘난 척쟁이!', trap:'나는 네가 잘난 척한다고 생각해. 우리도 인정해 줘.' }
+};
+const VAGUE_POOL = [
+  '괜찮아… 내가 그냥 참을게.',
+  '됐어, 이제 너랑 안 놀아.',
+  '선생님한테 다 이를 거야.',
+  '기분이 좀 그래. 알아서 해.',
+  '(아무 말 없이 자리를 피한다)'
+];
+
+/* 30가지 상황으로 퀴즈 문제 자동 생성 → 문제 은행 확대 */
+function genQuestions(kind){
+  return SITUATIONS_30.filter(s=>YOU_MSG[s.title]).map(s=>{
+    const m=YOU_MSG[s.title];
+    if(kind===2) return { type:'choose2', situation:s.situation, q:'나 전달법은 어느 것일까요?',
+      options:[s.model, m.you], answer:0, explain:'친구를 탓하지 않고 내 기분과 바라는 점을 말했어요!' };
+    return { type:'choose', situation:s.situation, q:'나 전달법으로 가장 알맞은 것은?',
+      options:[s.model, m.you, m.trap, pickOne(VAGUE_POOL)], answer:0,
+      explain:`'나는 네가 ~라고 생각해'는 감정이 아니라 친구를 평가하는 말이에요. 정답에는 행동·감정·바라는 점이 모두 있어요.` };
+  });
+}
+function getQuizPool(level){
+  if(level==='seed')   return [...QUIZ_SEED,   ...genQuestions(2)];
+  if(level==='sprout') return [...QUIZ_SPROUT, ...genQuestions(4)];
+  return [...QUIZ_TREE, ...genQuestions(4)];
+}
+
+/* 시간 제한 켜기/끄기 (씨앗은 기본 끔) */
+function isTimed(level){ let v=null; try{ v=localStorage.getItem('imsg_timer_'+level); }catch(e){} return v===null ? level!=='seed' : v==='1'; }
+function toggleTimed(){ try{ localStorage.setItem('imsg_timer_'+gameLevel, isTimed(gameLevel)?'0':'1'); }catch(e){} renderQuizIntro(); }
+
+/* =====================================================
+   👫 우리 반 친구들 (캐릭터)
+===================================================== */
+const FRIENDS = [
+  { id:'doyun', name:'도윤', call:'도윤이', trait:'장난꾸러기', desc:'장난을 좋아하지만 장난의 선을 잘 몰라요.',
+    style:'spiky', hair:'#3A2A1E', shirt:'#FF8A5B', skin:'#FFD9B5', startMood:'smile',
+    titles:['놀림·별명','물건 숨기기','발표 방해'],
+    angry:['뭐? 장난이잖아! 왜 이렇게 화를 내?','흥, 너도 장난치잖아!'],
+    heart:'도윤이는 사실 친구들과 빨리 친해지고 싶어서 장난을 쳤대요. 이제는 장난 대신 "같이 놀자!"라고 먼저 말해 보기로 했어요.' },
+  { id:'seojun', name:'서준', call:'서준이', trait:'급한 친구', desc:'뭐든지 1등이 하고 싶어서 마음이 급해요.',
+    style:'sporty', hair:'#1F1A17', shirt:'#3E8EDE', skin:'#F6CFA8', startMood:'smile',
+    titles:['새치기','급식 새치기','이동 시 밀기'],
+    angry:['뭐야, 나만 그랬어? 다들 그러거든!','그렇게 소리 지를 필요는 없잖아!'],
+    heart:'서준이는 늦으면 기회를 놓칠까 봐 늘 조마조마했대요. 이제는 "차례를 지켜도 기회는 와"라고 스스로에게 말해 준대요.' },
+  { id:'harin', name:'하린', call:'하린이', trait:'푹 빠지는 친구', desc:'책과 그림에 빠지면 주변을 잘 못 봐요.',
+    style:'long', hair:'#5A3A22', shirt:'#9B7BEA', skin:'#FFE0C4', startMood:'neutral',
+    titles:['무시','무단 사용','자리 다툼'],
+    angry:['…갑자기 왜 화를 내? 무서워.','나 그런 애 아니야…'],
+    heart:'하린이는 친구를 무시하려던 게 아니라, 좋아하는 일에 빠지면 다른 걸 잘 못 느꼈대요. 이제는 친구가 부르면 고개를 들고 눈을 맞추기로 했어요.' },
+  { id:'jia', name:'지아', call:'지아', trait:'모둠 리더', desc:'책임감이 강해서 혼자 결정해 버릴 때가 있어요.',
+    style:'bob', hair:'#2A1C14', shirt:'#2BB58A', skin:'#FCD5B0', startMood:'neutral', glasses:true,
+    titles:['혼자 결정','의견 무시','파벌 짓기'],
+    angry:['내가 뭘 잘못했는데? 다 우리 모둠 위한 거야!','그렇게 말하면 나도 기분 나빠.'],
+    heart:'지아는 모둠 일을 잘 해내야 한다는 부담이 컸대요. 이제는 "다른 생각 있는 사람?" 하고 먼저 물어보는 리더가 되기로 했어요.' },
+  { id:'minho', name:'민호', call:'민호', trait:'느긋한 친구', desc:'착하지만 할 일을 자꾸 미뤄요.',
+    style:'bowl', hair:'#4A3426', shirt:'#F2B705', skin:'#F9D3AE', startMood:'smile',
+    titles:['모둠 무임승차','청소 기피','역할 떠넘김'],
+    angry:['아 뭐야~ 왜 나한테만 그래?','그런 식으로 말하면 더 하기 싫어지는데…'],
+    heart:'민호는 무엇부터 해야 할지 몰라서 미뤘던 거래요. 이제는 "내가 할 일이 뭐야?" 하고 먼저 묻기로 했어요.' },
+  { id:'yerin', name:'예린', call:'예린이', trait:'나의 단짝', desc:'다정하지만 말이 조금 가벼워요.',
+    style:'pigtail', hair:'#3B2418', shirt:'#FF6FA8', skin:'#FFDCC0', startMood:'neutral',
+    titles:['비밀 유출','약속 어김','단톡방 따돌림'],
+    angry:['너 지금 나한테 배신자라고 한 거야? 너무해…','친구한테 어떻게 그렇게 말해?'],
+    heart:'예린이는 모두와 잘 지내고 싶은 마음이 컸대요. 이제는 단짝의 마음을 먼저 생각하고, 약속은 메모해 두기로 했어요.' }
+];
+const STORY = {
+  '놀림·별명':   { place:'🏫 쉬는 시간 · 교실', line:'야, 감자! 감자 왔다~ 감자야, 이리 와 봐! ㅋㅋ', sorry:'헉, 그렇게 기분 나빴는지 몰랐어. 미안해. 이제 이름으로 부를게!' },
+  '물건 숨기기': { place:'🏫 쉬는 시간 · 교실', line:'킥킥, 네 필통 어디 갔게? 찾아봐~', sorry:'장난이었는데 많이 당황했구나. 미안해! 여기 있어. 다시는 안 숨길게.' },
+  '발표 방해':   { place:'📚 국어 시간 · 발표', line:'(발표하는 나를 보며 우스꽝스러운 표정을 짓는다) 메롱~', sorry:'네가 집중하기 어려운 줄 몰랐어. 미안해. 끝까지 조용히 들을게.' },
+  '새치기':      { place:'🚰 쉬는 시간 · 정수기 앞', line:'(줄 서 있는 내 앞으로 쏙 들어오며) 나 먼저! 급해 급해!', sorry:'내가 너무 급했네. 미안해. 뒤로 가서 설게.' },
+  '급식 새치기': { place:'🍱 점심시간 · 급식실', line:'오늘 돈가스래! 나 먼저 받을래~ (내 앞에 끼어든다)', sorry:'돈가스 생각에 정신이 없었어. 미안! 내 차례 지킬게.' },
+  '이동 시 밀기':{ place:'🚸 이동 시간 · 복도', line:'(복도에서 뛰어가다 나를 툭 밀고) 비켜 비켜~ 체육 시간이다!', sorry:'네가 많이 놀랐구나. 미안해. 복도에서는 천천히 걸을게.' },
+  '무시':        { place:'🏫 쉬는 시간 · 교실', line:'(책만 보며) 응… 응… (내 얼굴은 쳐다보지도 않는다)', sorry:'아, 미안해! 책에 빠져서 네 말을 잘 못 들었어. 이제 네 얼굴 보고 들을게.' },
+  '무단 사용':   { place:'🎨 미술 시간 · 모둠 책상', line:'(내 사인펜을 말없이 꺼내 쓰며) 와, 이 색 예쁘다~', sorry:'말도 안 하고 써서 당황했구나. 미안해. 다음엔 먼저 물어볼게.' },
+  '자리 다툼':   { place:'🏫 아침 시간 · 교실', line:'(내 자리에 앉아서) 여기 햇빛이 좋아서 앉았어~ 잠깐만!', sorry:'네 자리인데 그냥 앉아서 미안해. 다음엔 먼저 물어볼게.' },
+  '혼자 결정':   { place:'👥 사회 시간 · 모둠 활동', line:'모둠 발표 주제는 공룡으로 정했어! 너 없을 때 정했는데 괜찮지?', sorry:'네가 참여 못 해서 서운했겠다. 미안해. 다시 같이 이야기해 보자!' },
+  '의견 무시':   { place:'👥 과학 시간 · 모둠 토의', line:'음, 그건 별로야. 자, 다음! 내 생각대로 하자.', sorry:'내가 네 말을 너무 빨리 넘겼구나. 미안해. 네 의견 다시 말해 줄래?' },
+  '파벌 짓기':   { place:'⚽ 체육 시간 · 운동장', line:'너는 당연히 우리 편이지? 우리 편 해야 돼!', sorry:'억지로 정하라고 해서 미안해. 네가 직접 정해도 괜찮아.' },
+  '모둠 무임승차':{ place:'👥 수학 시간 · 모둠 활동', line:'으음~ 너희가 알아서 해 줘. 난 좀 쉴게~', sorry:'너 혼자 힘들었구나. 미안해. 나는 자료 찾기를 맡을게!' },
+  '청소 기피':   { place:'🧹 청소 시간 · 교실', line:'(빗자루를 세워 두고) 청소는 나중에~ 좀 앉아 있을래.', sorry:'너 혼자 하게 해서 미안해. 지금 바로 같이 할게!' },
+  '역할 떠넘김': { place:'🥛 아침 시간 · 우유 당번', line:'오늘 우유 당번도 네가 해 줄 수 있지? 어제도 해 줬잖아~', sorry:'계속 너한테만 부탁해서 미안해. 오늘은 내가 할게.' },
+  '비밀 유출':   { place:'🏫 쉬는 시간 · 복도', line:'아, 그거? 나 지민이한테만 살짝 말했는데… 다들 알게 됐나 봐.', sorry:'너한테 정말 소중한 비밀이었는데 미안해. 앞으로 꼭 지킬게.' },
+  '약속 어김':   { place:'🎒 아침 시간 · 교문 앞', line:'아 맞다! 어제 놀이터 가기로 했지? 깜빡했어~', sorry:'기다리게 해서 정말 미안해. 다음엔 못 가면 미리 말할게.' },
+  '단톡방 따돌림':{ place:'📱 방과 후 · 반 단톡방', line:'아… 그 단톡방? 그냥 몇 명이서 만든 건데…', sorry:'네가 빠진 걸 알고 많이 슬펐겠다. 미안해. 지금 바로 초대할게!' }
+};
+const TRAP_REACT  = ['내가 그런 애라고? 그건 네 생각이잖아…','나를 그렇게 생각했어? 좀 서운하다…','왜 나를 나쁜 애로 만들어…'];
+const VAGUE_REACT = ['응? 뭐가? 난 잘 모르겠는데~','(친구는 내 마음을 모른 채 그냥 지나간다)','어… 왜 그래? 무슨 일 있어?'];
+const STORY_TIPS = {
+  you:  '❌ <b>너 전달법이에요.</b> 친구를 탓하거나 나쁜 말을 하면 친구는 마음을 닫고 맞서게 돼요.',
+  trap: '⚠️ <b>앗, 함정!</b> "나는 네가 ~라고 생각해"는 감정이 아니라 친구를 평가하는 말이에요. 내 기분(속상해, 억울해…)을 말해 봐요.',
+  vague:'🤔 <b>마음을 숨겼어요.</b> 참거나 피하면 친구는 내가 무엇이 불편한지 알 수 없어요. 행동·감정·바라는 점을 말해 봐요.',
+  i:    '✅ <b>나 전달법 성공!</b> 친구의 행동, 내 감정, 바라는 점을 차분하게 말하니 친구가 마음을 열었어요.',
+  write:'✍️ <b>거의 다 왔어요!</b> '
+};
+const TYPE_LABEL = { i:'✅ 나 전달법', you:'❌ 너 전달법', trap:'⚠️ 평가하는 말', vague:'🤔 마음 숨기기' };
+
+function friendById(id){ return FRIENDS.find(f=>f.id===id); }
+function sitByTitle(t){ return SITUATIONS_30.find(s=>s.title===t); }
+function reactFor(type,f,title){
+  if(type==='i')    return { mood:'happy',   text:STORY[title].sorry, delta:100 };
+  if(type==='you')  return { mood:'angry',   text:pickOne(f.angry),   delta:-20 };
+  if(type==='trap') return { mood:'upset',   text:pickOne(TRAP_REACT),delta:-8 };
+  return               { mood:'neutral', text:pickOne(VAGUE_REACT),delta:0 };
+}
+function buildChoices(title, withTrap){
+  const s=sitByTitle(title), m=YOU_MSG[title];
+  const list=[{type:'i',text:s.model},{type:'you',text:m.you},{type:'vague',text:pickOne(VAGUE_POOL)}];
+  if(withTrap) list.push({type:'trap',text:m.trap});
+  return shuffleArr(list);
+}
+function tempEmoji(t){ return t>=90?'🥰':t>=50?'🙂':t>=25?'😐':t>=10?'😟':'😡'; }
+
+/* ─ 캐릭터 그림 (SVG, 표정 5단계: angry·upset·neutral·smile·happy) ─ */
+function avatarSVG(f, mood){
+  const sk=f.skin, hc=f.hair, ink='#2B2B2B';
+  let back='', front='', acc='';
+  switch(f.style){
+    case 'spiky':
+      front=`<path d="M28 54 L29 34 L38 39 L41 23 L51 33 L60 18 L69 33 L79 23 L82 39 L91 34 L92 54 Q76 38 60 40 Q44 38 28 54Z" fill="${hc}"/>`;
+      acc=`<g transform="rotate(-20 78 70)"><rect x="70" y="66" width="16" height="7" rx="3" fill="#F5C99B" stroke="#D9A46F" stroke-width="1"/><line x1="78" y1="66" x2="78" y2="73" stroke="#D9A46F"/></g>`; break;
+    case 'sporty':
+      front=`<path d="M27 56 Q25 24 60 23 Q95 24 93 56 Q86 38 60 37 Q34 38 27 56Z" fill="${hc}"/>`;
+      acc=`<path d="M28 45 Q60 31 92 45 L92 51 Q60 37 28 51Z" fill="#E63946"/>`; break;
+    case 'long':
+      back=`<path d="M25 60 Q22 22 60 21 Q98 22 95 60 L97 104 L23 104Z" fill="${hc}"/>`;
+      front=`<path d="M29 54 Q30 27 60 27 Q90 27 91 54 Q80 40 66 42 Q62 36 56 42 Q40 40 29 54Z" fill="${hc}"/>`;
+      acc=`<path d="M84 33 l2.4 4.8 5.3.8-3.8 3.7.9 5.2-4.8-2.5-4.8 2.5.9-5.2-3.8-3.7 5.3-.8z" fill="#FFD02F"/>`; break;
+    case 'bob':
+      back=`<path d="M25 62 Q22 22 60 21 Q98 22 95 62 L96 86 L24 86Z" fill="${hc}"/>`;
+      front=`<path d="M29 48 Q30 27 60 27 Q90 27 91 48 Z" fill="${hc}"/>`;
+      acc=`<path d="M29 42 Q60 16 91 42" stroke="#7C5CFF" stroke-width="5" fill="none" stroke-linecap="round"/>`; break;
+    case 'bowl':
+      front=`<path d="M27 58 Q25 22 60 22 Q95 22 93 58 L87 50 L80 55 L73 47 L66 53 L59 46 L52 53 L45 47 L38 54 L33 50Z" fill="${hc}"/>`; break;
+    case 'pigtail':
+      back=`<circle cx="22" cy="52" r="13" fill="${hc}"/><circle cx="98" cy="52" r="13" fill="${hc}"/>`;
+      front=`<path d="M28 54 Q28 24 60 24 Q92 24 92 54 Q84 38 60 36 Q36 38 28 54Z" fill="${hc}"/>`;
+      acc=`<circle cx="31" cy="43" r="4.5" fill="#FF6FA8"/><circle cx="89" cy="43" r="4.5" fill="#FF6FA8"/>`; break;
+  }
+  const eyes = mood==='happy'
+    ? `<path d="M42 59 Q48 52 54 59" stroke="${ink}" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M66 59 Q72 52 78 59" stroke="${ink}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`
+    : `<circle cx="48" cy="58" r="3.8" fill="${ink}"/><circle cx="72" cy="58" r="3.8" fill="${ink}"/><circle cx="49.3" cy="56.6" r="1.2" fill="#fff"/><circle cx="73.3" cy="56.6" r="1.2" fill="#fff"/>`;
+  const bs=`stroke="${ink}" stroke-width="2.6" fill="none" stroke-linecap="round"`;
+  const brows = mood==='angry' ? `<path d="M41 46 L54 51" ${bs}/><path d="M79 46 L66 51" ${bs}/>`
+              : mood==='upset' ? `<path d="M41 50 L54 46" ${bs}/><path d="M79 50 L66 46" ${bs}/>`
+              : `<path d="M42 49 Q48 46 54 49" ${bs}/><path d="M66 49 Q72 46 78 49" ${bs}/>`;
+  const ms=`stroke="${ink}" stroke-width="3" fill="none" stroke-linecap="round"`;
+  const mouth = { happy:`<path d="M49 71 Q60 86 71 71 Z" fill="#D9485F"/>`,
+                  smile:`<path d="M50 72 Q60 80 70 72" ${ms}/>`,
+                  neutral:`<path d="M53 75 L67 75" ${ms}/>`,
+                  upset:`<path d="M51 78 Q60 71 69 78" ${ms}/>`,
+                  angry:`<path d="M50 78 Q60 69 70 78 Z" fill="#8B1E2D"/>` }[mood] || '';
+  const cheeks = (mood==='happy'||mood==='smile') ? `<ellipse cx="39" cy="68" rx="6" ry="3.5" fill="#FF9AA2" opacity=".55"/><ellipse cx="81" cy="68" rx="6" ry="3.5" fill="#FF9AA2" opacity=".55"/>` : '';
+  const extra = mood==='angry' ? `<path d="M96 22 l4 4 m0-4 l-4 4 M102 28 l4 4 m0-4 l-4 4" stroke="#E63946" stroke-width="2.6" stroke-linecap="round"/>`
+              : mood==='upset' ? `<path d="M80 63 Q84 70 80 72 Q76 70 80 63Z" fill="#6EC6FF"/>` : '';
+  const glasses = f.glasses ? `<g stroke="#4B3B8F" stroke-width="2.4" fill="none"><circle cx="48" cy="58" r="9"/><circle cx="72" cy="58" r="9"/><path d="M57 58 L63 58"/></g>` : '';
+  return `<svg class="ava" viewBox="0 0 120 120" role="img" aria-label="${f.name}">
+    ${back}
+    <rect x="52" y="82" width="16" height="14" rx="4" fill="${sk}"/>
+    <path d="M16 120 Q18 93 60 91 Q102 93 104 120Z" fill="${f.shirt}"/>
+    <path d="M50 92 Q60 100 70 92" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>
+    <circle cx="28" cy="61" r="6" fill="${sk}"/><circle cx="92" cy="61" r="6" fill="${sk}"/>
+    <circle cx="60" cy="58" r="32" fill="${sk}"/>
+    ${cheeks}${front}${acc}${eyes}${glasses}${brows}${mouth}${extra}
+  </svg>`;
+}
+
+/* ─ 진도 저장 ─ */
+function storyProgress(){ try{ return JSON.parse(localStorage.getItem('imsg_story')||'{}'); }catch(e){ return {}; } }
+function saveStory(p){ try{ localStorage.setItem('imsg_story', JSON.stringify(p)); }catch(e){} }
+function friendDone(f,p){ p=p||storyProgress(); return f.titles.every(t=>p[f.id+'|'+t]); }
+function storyFriendCount(){ const p=storyProgress(); return FRIENDS.filter(f=>friendDone(f,p)).length; }
+function storyClearedCount(){ return Object.keys(storyProgress()).length; }
+
+/* =====================================================
+   🎮 게임 허브 (처음 화면)
+===================================================== */
+function renderGameIntro(){ syncGameLevel(); renderGameHub(); }
+function renderGameHub(){
+  clearInterval(gameTimer); gameState=null;
+  const p=storyProgress();
+  const opened=FRIENDS.filter(f=>friendDone(f,p)).length;
   document.getElementById('game-container').innerHTML = `
+    <div class="hub-hero">
+      <div class="hub-faces">${FRIENDS.map(f=>`<div class="hub-face">${avatarSVG(f, friendDone(f,p)?'happy':'smile')}<span>${f.name}</span></div>`).join('')}</div>
+      <h2>우리 반 친구들과 놀아요!</h2>
+      <p>친구와 다툼이 생겼어요. 내가 어떻게 말하느냐에 따라<br>친구의 표정과 마음 온도가 달라져요.</p>
+    </div>
+    <div class="mode-grid">
+      <button class="mode-card mode-story" onclick="renderStoryHome()">
+        <div class="mode-ic">💞</div>
+        <div><h3>친구 마음 열기</h3><p>6명의 친구와 이야기를 나누며 마음 온도를 올려요. 화해하면 우정 카드를 모아요!</p>
+        <span class="badge badge-pink">우정 도감 ${opened}/6</span></div>
+      </button>
+      <button class="mode-card mode-quiz" onclick="renderQuizIntro()">
+        <div class="mode-ic">🔔</div>
+        <div><h3>골든벨 퀴즈</h3><p>할 때마다 다른 문제! 점수를 모아 우리 반 랭킹을 올려요.</p>
+        <span class="badge badge-sun">반 랭킹 등록</span></div>
+      </button>
+      <button class="mode-card mode-tv" onclick="openTV()">
+        <div class="mode-ic">📺</div>
+        <div><h3>교실 TV 모드 <small style="font-size:.7rem;color:var(--ink-lt)">선생님용</small></h3><p>큰 화면에 띄우고 반 전체가 손을 들어 함께 골라요. 도덕 수업 10분 활동에 알맞아요.</p>
+        <span class="badge badge-sky">반 전체 활동</span></div>
+      </button>
+    </div>`;
+}
+window.renderGameHub = renderGameHub;
+
+/* =====================================================
+   💞 친구 마음 열기 (이야기 모드)
+===================================================== */
+let story = null;
+
+function renderStoryHome(){
+  clearInterval(gameTimer); gameState=null; story=null;
+  const p=storyProgress();
+  const opened=FRIENDS.filter(f=>friendDone(f,p)).length;
+  document.getElementById('game-container').innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px">
+      <button class="sec-back" onclick="renderGameHub()">← 게임 처음으로</button>
+      <span class="badge badge-pink" style="font-size:.8rem">💌 우정 도감 ${opened}/6</span>
+    </div>
+    <div class="card card-sm" style="margin-bottom:14px;font-size:.84rem;color:var(--ink-md);line-height:1.6">
+      💞 친구를 골라 이야기를 시작해요. 친구마다 3가지 다툼이 있어요.<br>한 번에 나 전달법으로 말하면 ⭐⭐⭐! 3가지를 모두 풀면 친구의 <b>진짜 마음</b>이 담긴 우정 카드를 받아요.
+    </div>
+    <div class="friend-grid">
+      ${FRIENDS.map(f=>{
+        const done=friendDone(f,p);
+        const stars=f.titles.map(t=>p[f.id+'|'+t]?'⭐':'○').join('');
+        return `<div class="friend-card${done?' done':''}" onclick="startFriend('${f.id}')">
+          ${avatarSVG(f, done?'happy':f.startMood)}
+          <div class="friend-name">${f.name}</div>
+          <span class="friend-trait" style="background:${f.shirt}22;color:${f.shirt}">${f.trait}</span>
+          <div class="friend-desc">${f.desc}</div>
+          <div class="friend-stars">${stars}</div>
+          ${done?`<button class="btn-secondary" style="padding:5px 10px;font-size:.75rem" onclick="event.stopPropagation();showFriendCard('${f.id}')">💌 우정 카드</button>`:''}
+        </div>`;
+      }).join('')}
+    </div>`;
+  window.scrollTo(0,0);
+}
+
+function startFriend(fid){
+  const f=friendById(fid), p=storyProgress();
+  let i=f.titles.findIndex(t=>!p[f.id+'|'+t]);
+  if(i<0) i=0;
+  openScene(fid,i);
+}
+
+function openScene(fid,i){
+  const f=friendById(fid), title=f.titles[i];
+  story = { fid, i, title, temp:30, tries:0, used:[], done:false, mood:f.startMood,
+            bubble:STORY[title].line, tip:'', last:null, anim:'pop', draft:'',
+            choices: buildChoices(title, currentGrade!=='low') };
+  renderScene();
+  window.scrollTo(0,0);
+}
+
+function renderScene(){
+  if(!story) return;
+  const f=friendById(story.fid), sc=STORY[story.title], sit=sitByTitle(story.title);
+  const canWrite = currentGrade!=='low';
+  const sayAll = '나는 뭐라고 말할까? ' + story.choices.map((c,k)=>`${k+1}번. ${c.text}`).join(' ');
+  let bottom='';
+  if(story.done){
+    const p=storyProgress();
+    const fdone=friendDone(f,p);
+    bottom = `
+      <div class="scene-done">
+        <div class="big-stars">${'⭐'.repeat(story.stars)}${'☆'.repeat(3-story.stars)}</div>
+        <div style="font-weight:900;font-size:1.05rem;margin-bottom:8px">🤝 ${f.call}와 화해했어요!</div>
+        <div class="model-answer" style="text-align:left;margin-top:0">
+          <div class="model-label">✅ 이렇게도 말할 수 있어요</div>${sit.model}
+        </div>
+        <div class="btn-row" style="justify-content:center">
+          ${story.i<2 ? `<button class="btn-primary" onclick="openScene('${f.id}',${story.i+1})">다음 이야기 ▶</button>` : ''}
+          ${fdone ? `<button class="btn-primary" style="background:#FF6FA8" onclick="showFriendCard('${f.id}')">💌 우정 카드 ${story.newFriend?'받기':'보기'}</button>` : ''}
+          <button class="btn-secondary" onclick="openScene('${f.id}',${story.i})">다시 해 보기</button>
+          <button class="btn-secondary" onclick="renderStoryHome()">친구 목록</button>
+        </div>
+      </div>`;
+  } else {
+    bottom = `
+      <div class="choose-label">💬 나는 뭐라고 말할까? ${sayBtn(sayAll)}</div>
+      <div class="story-opts">
+        ${story.choices.map((c,k)=>`<button class="story-opt" onclick="storyChoose(${k})" ${story.used.includes(k)?'disabled':''}><span class="opt-no">${k+1}</span>${escHTML(c.text)}</button>`).join('')}
+      </div>
+      ${canWrite ? `
+      <div class="story-write">
+        <div style="font-size:.84rem;font-weight:800;margin-bottom:6px">✍️ 내 말로 직접 말해 볼래요</div>
+        <textarea class="combined-input" id="story-write" rows="2" style="min-height:60px" placeholder="예) 네가 ____ 했을 때, 나는 ____ 해. ____ 해 줬으면 해."
+          oninput="story.draft=this.value">${escHTML(story.draft)}</textarea>
+        <div style="margin-top:8px"><button class="btn-primary" style="padding:9px 16px;font-size:.85rem" onclick="storyWrite()">친구에게 말하기 💬</button></div>
+      </div>` : ''}`;
+  }
+  document.getElementById('game-container').innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px">
+      <button class="sec-back" onclick="renderStoryHome()">← 친구 목록</button>
+      <span style="font-size:.8rem;font-weight:800;color:var(--ink-md)">${f.call}와의 이야기 ${story.i+1}/3</span>
+    </div>
+    <div class="scene">
+      <span class="scene-place">${sc.place}</span>
+      <div class="scene-stage">
+        <div class="scene-avatar ${story.anim}">${avatarSVG(f, story.mood)}
+          <div class="scene-name">${f.name}<small>${f.trait}</small></div></div>
+        <div class="scene-bubble">${escHTML(story.bubble)} ${sayBtn(story.bubble)}</div>
+      </div>
+      <div class="temp-wrap">
+        <div class="temp-label"><span>💗 ${f.call}의 마음 온도</span><span>${tempEmoji(story.temp)} <b>${story.temp}℃</b></span></div>
+        <div class="temp-bar"><div class="temp-fill" style="width:${Math.max(story.temp,3)}%"></div></div>
+      </div>
+      <div class="scene-sit">📌 ${sit.situation}</div>
+    </div>
+    ${story.tip ? `<div class="scene-tip tip-${story.last}">${story.tip}</div>` : ''}
+    ${bottom}`;
+}
+
+function storyChoose(k){
+  if(!story||story.done||story.used.includes(k)) return;
+  story.used.push(k);
+  story.tries++;
+  applyStoryReaction(story.choices[k].type);
+}
+
+function applyStoryReaction(type, extraTip){
+  const f=friendById(story.fid);
+  const r=reactFor(type,f,story.title);
+  story.mood=r.mood; story.bubble=r.text; story.last=type;
+  story.temp = type==='i' ? 100 : Math.max(0, Math.min(100, story.temp + r.delta));
+  story.tip  = STORY_TIPS[type] + (extraTip||'');
+  story.anim = type==='i' ? 'pop' : (type==='you' ? 'shake' : 'pop');
+  if(type==='i'){
+    story.done=true;
+    story.stars = story.tries<=1 ? 3 : story.tries===2 ? 2 : 1;
+    const p=storyProgress(), key=f.id+'|'+story.title;
+    const was=friendDone(f,p);
+    p[key]=Math.max(p[key]||0, story.stars);
+    saveStory(p);
+    story.newFriend = !was && friendDone(f,p);
+    launchParticles(story.stars===3?'gold':'normal');
+    checkNewBadge(); updateProgress();
+    if(story.newFriend) setTimeout(()=>showFriendCard(f.id), 1200);
+  } else if(type==='you') {
+    showToast('😣 '+f.call+'의 마음 온도가 내려갔어요');
+  }
+  renderScene();
+}
+
+function storyWrite(){
+  if(!story||story.done) return;
+  const text=(document.getElementById('story-write')?.value||'').trim();
+  if(text.length<5){ showToast('친구에게 할 말을 써 주세요!'); return; }
+  story.draft=text; story.tries++;
+  const sit=sitByTitle(story.title);
+  const r=scoreAnswer(text, sit);
+  const mine=`<div style="margin-top:6px;font-size:.8rem;opacity:.85">내가 한 말: "${escHTML(text)}" · <b>${r.score}점</b></div>`;
+  if(r.score>=80){ applyStoryReaction('i', mine); return; }
+  const blame = r.tips.some(t=>t.startsWith('⚠️'));
+  if(r.score>=50 && !blame){
+    const f=friendById(story.fid);
+    story.mood='neutral'; story.last='write'; story.anim='pop';
+    story.temp=Math.min(90, story.temp+15);
+    story.bubble='음… 무슨 말인지 조금 알 것 같아. 그런데 네 마음을 조금만 더 말해 줄래?';
+    story.tip = STORY_TIPS.write + (r.tips[0]||'') + mine;
+    renderScene(); return;
+  }
+  applyStoryReaction(blame ? 'you' : 'vague', `<br>${escHTML(r.tips[0]||'')}`+mine);
+}
+
+function showFriendCard(fid){
+  const f=friendById(fid), p=storyProgress();
+  const stars=f.titles.reduce((a,t)=>a+(p[f.id+'|'+t]||0),0);
+  document.getElementById('friend-modal-box').innerHTML = `
+    <button class="modal-close" onclick="document.getElementById('friend-modal').classList.remove('open')">✕</button>
+    <div class="fcard">
+      <div style="font-size:.78rem;font-weight:900;color:#B3266B;letter-spacing:.5px">💌 우정 카드</div>
+      ${avatarSVG(f,'happy')}
+      <div style="font-size:1.2rem;font-weight:900">${f.name} <span style="font-size:.8rem;color:var(--ink-md)">${f.trait}</span></div>
+      <div style="margin:4px 0 12px;font-size:.9rem">${'⭐'.repeat(stars)}<span style="opacity:.3">${'⭐'.repeat(9-stars)}</span></div>
+      <div style="background:#fff;border-radius:14px;padding:12px 14px;text-align:left;font-size:.88rem;line-height:1.65">
+        <b>🔓 ${f.call}의 진짜 마음</b><br>${f.heart}
+      </div>
+    </div>`;
+  document.getElementById('friend-modal').classList.add('open');
+  launchParticles('gold');
+}
+
+window.renderStoryHome=renderStoryHome; window.startFriend=startFriend; window.openScene=openScene;
+window.storyChoose=storyChoose; window.storyWrite=storyWrite; window.showFriendCard=showFriendCard;
+
+/* =====================================================
+   🔔 골든벨 퀴즈
+===================================================== */
+function renderQuizIntro(){
+  clearInterval(gameTimer); gameState=null;
+  const lv   = GAME_LEVELS[gameLevel];
+  let best=0; try{ best=parseInt(localStorage.getItem('imsg_best_'+gameLevel)||0); }catch(e){}
+  const timed = isTimed(gameLevel);
+  const poolN = getQuizPool(gameLevel).length;
+  document.getElementById('game-container').innerHTML = `
+    <div style="margin-bottom:6px"><button class="sec-back" onclick="renderGameHub()">← 게임 처음으로</button></div>
     <div class="game-intro">
       <div style="font-size:3.5rem;margin-bottom:8px">${lv.emoji}</div>
       <h2>${lv.label} 레벨 골든벨!</h2>
       <p style="margin-bottom:14px">${
         gameLevel==='seed'
-          ? '나 전달법을 배우기 시작했어요! 2개 중 하나를 골라봐요 😊'
+          ? '2개 중 나 전달법을 골라요. 🔊 버튼을 누르면 읽어 줘요 😊'
           : gameLevel==='sprout'
-          ? '나 전달법을 더 잘 알아봐요! 4개 중 올바른 것을 골라요 💪'
-          : '나 전달법 실력을 겨뤄봐요! 5가지 유형에 도전! 🦉'
-      }</p>
+          ? '4개 중 올바른 나 전달법을 골라요. 함정 문장을 조심해요! 💪'
+          : '빈칸·틀린 곳 찾기·순서·바꾸기까지! 실력을 겨뤄 봐요 🦉'
+      }<br><span style="font-size:.8rem;color:var(--ink-lt)">문제 은행 ${poolN}개 중에서 할 때마다 다른 ${lv.count}문제가 나와요.</span></p>
       <div class="game-stats-row">
         <div class="stat-chip"><div class="val">${lv.count}</div><div class="lbl">문제 수</div></div>
-        <div class="stat-chip"><div class="val">${lv.timer}초</div><div class="lbl">문제당 시간</div></div>
+        <div class="stat-chip"><div class="val">${timed?lv.timer+'초':'∞'}</div><div class="lbl">문제당 시간</div></div>
         <div class="stat-chip"><div class="val">${best}</div><div class="lbl">내 최고점</div></div>
       </div>
-      <!-- 레벨 선택 -->
-      <div style="display:flex;gap:8px;margin:16px 0;justify-content:center">
+      <div style="display:flex;gap:8px;margin:16px 0 10px;justify-content:center;flex-wrap:wrap">
         ${Object.entries(GAME_LEVELS).map(([k,v])=>`
           <button onclick="changeGameLevel('${k}')" style="
             padding:8px 14px;border-radius:12px;border:2px solid ${k===gameLevel?v.color:'var(--border)'};
@@ -2539,31 +3136,30 @@ function renderGameIntro() {
             ${v.emoji} ${v.label}
           </button>`).join('')}
       </div>
-      <button class="btn-primary" onclick="startGame()" style="font-size:1rem;padding:16px 36px;background:${lv.color};margin-top:4px">
+      <button class="timer-toggle" onclick="toggleTimed()">⏱ 시간 제한 <b>${timed?'켜짐':'꺼짐'}</b> <span>(눌러서 바꾸기)</span></button>
+      <div><button class="btn-primary" onclick="startGame()" style="font-size:1rem;padding:16px 36px;background:${lv.color};margin-top:12px">
         🚀 시작하기!
-      </button>
+      </button></div>
+      <div style="font-size:.75rem;color:var(--ink-lt);margin-top:12px">틀려도 한 번 더 도전할 수 있어요 (4지선다, 점수 절반)</div>
     </div>`;
 }
-
-function changeGameLevel(level) {
-  gameLevel = level;
-  renderGameIntro();
-}
-window.changeGameLevel = changeGameLevel;
+function changeGameLevel(level){ gameLevel=level; renderQuizIntro(); }
+window.changeGameLevel=changeGameLevel; window.renderQuizIntro=renderQuizIntro; window.toggleTimed=toggleTimed;
 
 /* ─ 게임 시작 ─ */
 function startGame() {
-  const lv = GAME_LEVELS[gameLevel];
+  clearInterval(gameTimer);
+  const lv=GAME_LEVELS[gameLevel];
+  const timed=isTimed(gameLevel);
+  const qs=shuffleArr(getQuizPool(gameLevel)).slice(0, lv.count).map(shuffleQ);
+  let max=0;
+  qs.forEach((q,i)=>{
+    const seed=q.type==='choose2', mult=seed?2:3;
+    max += (seed?80:100) + (timed ? lv.timer*mult : Math.floor(lv.timer*mult/2)) + (i>=2 ? i*20 : 0);
+  });
   gameState = {
-    level:     gameLevel,
-    questions: [...lv.qs].sort(()=>Math.random()-.5).slice(0, lv.count),
-    current:   0,
-    score:     0,
-    combo:     0,
-    maxCombo:  0,
-    timeLeft:  lv.timer,
-    maxTime:   lv.timer,
-    answered:  false
+    level:gameLevel, questions:qs, current:0, score:0, combo:0, maxCombo:0,
+    timeLeft:lv.timer, maxTime:lv.timer, answered:false, timed, maxScore:max, retried:false, correctCnt:0
   };
   renderGameQuestion();
 }
@@ -2580,39 +3176,43 @@ const QUIZ_TYPE_LABEL = {
 /* ─ 문제 렌더 ─ */
 function renderGameQuestion() {
   if(!gameState) return;
+  gameState.timeLeft = gameState.maxTime;   // 문제마다 시간 초기화
+  gameState.retried  = false;
+  gameState.answered = false;
   const q        = gameState.questions[gameState.current];
   const lv       = GAME_LEVELS[gameState.level];
   const typeInfo = QUIZ_TYPE_LABEL[q.type] || QUIZ_TYPE_LABEL.choose;
   const container = document.getElementById('game-container');
   const questionHtml = q.q.split('\n').join('<br>');
-  // 씨앗 레벨: 큰 버튼 2개 레이아웃
   const isSeed = q.type === 'choose2';
+  const showSay = gameState.level==='seed' || currentGrade==='low';
+  const sayText = q.situation+' '+q.q.replace(/\n/g,' ')+' '+q.options.map((o,i)=>`${i+1}번. ${o}`).join(' ');
   container.innerHTML = `
     <div class="game-stats-row">
       <div class="stat-chip"><div class="val">${gameState.current+1}/${gameState.questions.length}</div><div class="lbl">문제</div></div>
       <div class="stat-chip"><div class="val" id="g-score">${gameState.score}</div><div class="lbl">점수</div></div>
       <div class="stat-chip"><div class="val" id="g-combo">${gameState.combo}</div><div class="lbl">콤보 🔥</div></div>
-      <div class="stat-chip"><div class="val" id="g-time">${gameState.timeLeft}</div><div class="lbl">초</div></div>
+      <div class="stat-chip"><div class="val" id="g-time">${gameState.timed?gameState.timeLeft:'∞'}</div><div class="lbl">${gameState.timed?'초':'시간 넉넉'}</div></div>
     </div>
-    <div class="timer-bar-wrap"><div class="timer-bar" id="g-timer-bar" style="width:100%"></div></div>
+    ${gameState.timed?`<div class="timer-bar-wrap"><div class="timer-bar" id="g-timer-bar" style="width:100%"></div></div>`:''}
     <div class="quiz-card">
-      <div style="display:flex;align-items:center;gap:6px;margin-bottom:10px">
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap">
         <span style="font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:20px;background:${lv.color}20;color:${lv.color}">${lv.emoji} ${lv.label} · ${typeInfo.icon} ${typeInfo.text}</span>
         ${gameState.combo>=3?`<span class="combo-badge">${gameState.combo}콤보!</span>`:''}
+        ${showSay?`<span style="margin-left:auto">${sayBtn(sayText)}</span>`:''}
       </div>
       <div class="quiz-situation">${q.situation}</div>
       <div class="quiz-question">${questionHtml}</div>
       <div class="quiz-options${isSeed?' quiz-options-2':''}" id="quiz-opts">
-        ${q.options.map((o,i)=>`<button class="quiz-option${isSeed?' quiz-option-big':''}" onclick="answerGame(${i})" id="qopt-${i}">${o.split('\n').join('<br>')}</button>`).join('')}
+        ${q.options.map((o,i)=>`<button class="quiz-option${isSeed?' quiz-option-big':''}" onclick="answerGame(${i})" id="qopt-${i}"><span class="opt-no">${i+1}</span>${o.split('\n').join('<br>')}</button>`).join('')}
       </div>
     </div>`;
-  startTimer();
+  if(gameState.timed) startTimer();
 }
 
 /* ─ 타이머 ─ */
 function startTimer() {
   clearInterval(gameTimer);
-  gameState.answered = false;
   const maxT  = gameState.maxTime;
   const bar   = ()=>document.getElementById('g-timer-bar');
   const timeEl= ()=>document.getElementById('g-time');
@@ -2631,20 +3231,34 @@ function startTimer() {
 
 /* ─ 정답 처리 ─ */
 function answerGame(idx) {
-  if(gameState.answered) return;
-  gameState.answered = true;
-  clearInterval(gameTimer);
+  if(!gameState || gameState.answered) return;
   const q       = gameState.questions[gameState.current];
   const correct = idx === q.answer;
   const isSeed  = q.type === 'choose2';
+  const btns    = document.querySelectorAll('#quiz-opts .quiz-option');
 
-  document.querySelectorAll('.quiz-option').forEach((btn,i)=>{
+  // 4지선다 첫 오답: 한 번 더 기회
+  if(!correct && !isSeed && !gameState.retried){
+    gameState.retried = true;
+    gameState.combo = 0;
+    if(btns[idx]){ btns[idx].classList.add('wrong'); btns[idx].disabled = true; }
+    const ce=document.getElementById('g-combo'); if(ce) ce.textContent=0;
+    let hint=document.getElementById('retry-hint');
+    if(!hint){ hint=document.createElement('div'); hint.id='retry-hint'; hint.className='retry-hint'; document.getElementById('quiz-opts')?.after(hint); }
+    hint.innerHTML='🙂 <strong>한 번 더 생각해 봐요!</strong> 행동·감정·바라는 점이 모두 있는지, 친구를 평가하는 말은 없는지 살펴봐요. (맞히면 점수 절반)';
+    showToast('한 번 더 도전!');
+    return;
+  }
+
+  gameState.answered = true;
+  clearInterval(gameTimer);
+  document.getElementById('retry-hint')?.remove();
+  btns.forEach((btn,i)=>{
     btn.disabled = true;
     if(i===q.answer) btn.classList.add('correct');
     else if(i===idx && !correct) btn.classList.add('wrong');
   });
 
-  // 해설 박스
   if(q.explain) {
     const box = document.createElement('div');
     box.style.cssText = 'margin-top:12px;padding:11px 14px;border-radius:10px;line-height:1.6;' +
@@ -2657,25 +3271,34 @@ function answerGame(idx) {
   }
 
   if(correct){
-    const timeBonus  = Math.floor(gameState.timeLeft * (isSeed?2:3));
-    const comboBonus = gameState.combo>=2 ? gameState.combo*20 : 0;
-    const pts        = (isSeed?80:100) + timeBonus + comboBonus;
+    let pts, comboBonus=0;
+    const base = isSeed?80:100;
+    if(gameState.retried){
+      pts = Math.floor(base/2);
+    } else {
+      const mult = isSeed?2:3;
+      const timeBonus = gameState.timed ? Math.floor(gameState.timeLeft*mult) : Math.floor(gameState.maxTime*mult/2);
+      comboBonus = gameState.combo>=2 ? gameState.combo*20 : 0;
+      pts = base + timeBonus + comboBonus;
+      gameState.combo++;
+      gameState.maxCombo = Math.max(gameState.maxCombo, gameState.combo);
+    }
     gameState.score += pts;
-    gameState.combo++;
-    gameState.maxCombo = Math.max(gameState.maxCombo, gameState.combo);
+    gameState.correctCnt++;
     document.getElementById('g-score').textContent = gameState.score;
     const ce = document.getElementById('g-combo');
     if(ce){ ce.textContent=gameState.combo; ce.classList.remove('combo-animate'); void ce.offsetWidth; ce.classList.add('combo-animate'); }
     showScoreFly(pts, window.innerWidth/2, window.innerHeight*0.4);
-    showToast(`🎉 정답! +${pts}점${comboBonus>0?' (콤보 보너스!)':''}`);
+    showToast(gameState.retried ? `👍 다시 도전 성공! +${pts}점` : `🎉 정답! +${pts}점${comboBonus>0?' (콤보 보너스!)':''}`);
   } else {
     gameState.combo = 0;
     const ce = document.getElementById('g-combo');
     if(ce) ce.textContent = 0;
-    showToast('😅 오답! 해설을 확인해보세요.');
+    showToast('😅 오답! 해설을 확인해 보세요.');
   }
-  const delay = isSeed ? 3000 : 2400;
+  const delay = isSeed ? 3000 : 2600;
   setTimeout(()=>{
+    if(!gameState) return;
     gameState.current++;
     if(gameState.current < gameState.questions.length) renderGameQuestion();
     else endGame();
@@ -2687,8 +3310,9 @@ function timeUp() {
   if(!gameState||gameState.answered) return;
   gameState.answered = true;
   gameState.combo = 0;
+  document.getElementById('retry-hint')?.remove();
   const q = gameState.questions[gameState.current];
-  document.querySelectorAll('.quiz-option').forEach((btn,i)=>{
+  document.querySelectorAll('#quiz-opts .quiz-option').forEach((btn,i)=>{
     btn.disabled = true;
     if(i===q.answer) btn.classList.add('correct');
   });
@@ -2700,42 +3324,43 @@ function timeUp() {
   }
   showToast('⏰ 시간 초과!');
   setTimeout(()=>{
+    if(!gameState) return;
     gameState.current++;
     if(gameState.current < gameState.questions.length) renderGameQuestion();
     else endGame();
-  }, 2400);
+  }, 2600);
 }
 
 /* ─ 게임 종료 ─ */
 function endGame() {
   clearInterval(gameTimer);
+  if(!gameState) return;
   const score = gameState.score;
   const lv    = GAME_LEVELS[gameState.level];
   pendingScore = score;
-  setTimeout(()=>launchParticles(score>=(lv.count*160)?'gold':'normal'), 300);
+  const pct   = Math.round(score / Math.max(1, gameState.maxScore) * 100);
+  setTimeout(()=>launchParticles(pct>=80?'gold':'normal'), 300);
 
-  // 레벨별 최고점 저장
-  const bestKey = 'imsg_best_'+gameState.level;
-  const best    = parseInt(localStorage.getItem(bestKey)||0);
-  if(score > best) localStorage.setItem(bestKey, score);
-  // 전체 최고점도 유지
-  const bestAll = parseInt(localStorage.getItem('imsg_best')||0);
-  if(score > bestAll) localStorage.setItem('imsg_best', score);
-
-  const prevCombo = parseInt(localStorage.getItem('imsg_max_combo')||0);
-  if(gameState.maxCombo > prevCombo) localStorage.setItem('imsg_max_combo', gameState.maxCombo);
+  try{
+    const bestKey = 'imsg_best_'+gameState.level;
+    const best    = parseInt(localStorage.getItem(bestKey)||0);
+    if(score > best) localStorage.setItem(bestKey, score);
+    const bestAll = parseInt(localStorage.getItem('imsg_best')||0);
+    if(score > bestAll) localStorage.setItem('imsg_best', score);
+    const prevCombo = parseInt(localStorage.getItem('imsg_max_combo')||0);
+    if(gameState.maxCombo > prevCombo) localStorage.setItem('imsg_max_combo', gameState.maxCombo);
+  }catch(e){}
   checkNewBadge();
   updateProgress();
 
-  const pct   = Math.round(score / (lv.count*(lv.timer*3+100+80)) * 100);
-  const grade = pct>=85?'🥇 나 전달법 달인!':pct>=60?'🥈 잘 했어요!':'🥉 더 연습해봐요!';
+  const grade = pct>=70?'🥇 나 전달법 달인!':pct>=45?'🥈 잘 했어요!':'🥉 더 연습해 봐요!';
 
   document.getElementById('game-container').innerHTML = `
     <div class="score-result">
       <div style="font-size:2.5rem">🎊</div>
       <div class="score-big">${score.toLocaleString()}점</div>
       <div class="score-grade">${grade}</div>
-      <div style="font-size:.85rem;color:var(--ink-lt);margin-bottom:24px">최고 콤보: ${gameState.maxCombo}회 🔥 · ${lv.emoji} ${lv.label} 레벨</div>
+      <div style="font-size:.85rem;color:var(--ink-lt);margin-bottom:24px">맞힌 문제 ${gameState.correctCnt}/${gameState.questions.length} · 최고 콤보 ${gameState.maxCombo}회 🔥 · ${lv.emoji} ${lv.label} 레벨</div>
       <div class="register-form">
         <h4>🏫 우리 반 점수로 등록할까요?</h4>
         <div style="font-size:.8rem;color:var(--ink-md);margin-bottom:14px;line-height:1.6;background:var(--mint-lt);border-radius:8px;padding:8px 12px">
@@ -2773,10 +3398,214 @@ function endGame() {
         <div class="btn-row">
           <button class="btn-primary" onclick="registerScore()" style="flex:1;justify-content:center">🚀 우리 반 점수 등록!</button>
           <button class="btn-secondary" onclick="startGame()">다시 하기</button>
+          <button class="btn-secondary" onclick="renderGameHub()">게임 처음으로</button>
         </div>
       </div>
     </div>`;
 }
+
+/* =====================================================
+   📺 교실 TV 모드 (선생님용 · 큰 화면)
+===================================================== */
+let tv = null;
+let tvTimer = null;
+
+function tvTempLoad(){ try{ return parseInt(localStorage.getItem('imsg_tv_temp')||0); }catch(e){ return 0; } }
+function tvTempSave(v){ try{ localStorage.setItem('imsg_tv_temp', v); }catch(e){} }
+
+function openTV(){
+  clearInterval(gameTimer); gameState=null;
+  tv = { stage:'setup', fid:'all', think:15, count:6, classTemp:tvTempLoad(), gain:0 };
+  document.getElementById('tv-overlay').classList.add('open');
+  document.body.classList.add('tv-lock');
+  renderTV();
+}
+function openTVFromHome(){ showPage('game'); openTV(); }
+function closeTV(){
+  clearInterval(tvTimer);
+  try{ speechSynthesis.cancel(); }catch(e){}
+  if(document.fullscreenElement){ try{ document.exitFullscreen(); }catch(e){} }
+  document.getElementById('tv-overlay')?.classList.remove('open');
+  document.body.classList.remove('tv-lock');
+  tv = null;
+}
+function tvFull(){
+  try{
+    if(!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{});
+    else document.exitFullscreen?.();
+  }catch(e){}
+}
+function tvSet(k,v){ tv[k]=v; renderTV(); }
+function tvResetTemp(){ tv.classTemp=0; tvTempSave(0); renderTV(); showToast('우리 반 마음 온도를 0으로 바꿨어요'); }
+
+function tvStart(){
+  let list;
+  if(tv.fid==='all'){
+    list = shuffleArr(FRIENDS.flatMap(f=>f.titles.map(t=>({fid:f.id,title:t})))).slice(0, tv.count);
+  } else {
+    const f=friendById(tv.fid);
+    list = f.titles.map(t=>({fid:f.id,title:t}));
+  }
+  tv.list=list; tv.idx=0; tv.gain=0; tv.stage='play';
+  tvScene();
+}
+function tvScene(){
+  clearInterval(tvTimer);
+  const cur=tv.list[tv.idx], f=friendById(cur.fid);
+  Object.assign(tv, { cur, choices:buildChoices(cur.title,true), used:[], mood:f.startMood,
+    bubble:STORY[cur.title].line, tip:'', last:null, solved:false, compare:false, anim:'pop',
+    phase: tv.think>0 ? 'think' : 'choose', left: tv.think });
+  renderTV();
+  if(tv.phase==='think'){
+    tvTimer=setInterval(()=>{
+      if(!tv){ clearInterval(tvTimer); return; }
+      tv.left--;
+      const cd=document.getElementById('tv-cd');
+      if(cd) cd.textContent=tv.left;
+      if(tv.left<=0){ clearInterval(tvTimer); tv.phase='choose'; renderTV(); }
+    },1000);
+  }
+}
+function tvPick(k){
+  if(!tv||tv.stage!=='play'||tv.solved) return;
+  const c=tv.choices[k];
+  if(!c||tv.used.includes(k)) return;
+  clearInterval(tvTimer); tv.phase='choose';
+  tv.used.push(k);
+  const f=friendById(tv.cur.fid), r=reactFor(c.type,f,tv.cur.title);
+  tv.mood=r.mood; tv.bubble=r.text; tv.last=c.type; tv.tip=STORY_TIPS[c.type];
+  tv.anim = c.type==='you' ? 'shake' : 'pop';
+  if(c.type==='i'){
+    tv.solved=true;
+    const g = tv.used.length===1 ? 10 : 5;
+    tv.gain+=g; tv.classTemp+=g; tvTempSave(tv.classTemp);
+    launchParticles(tv.used.length===1?'gold':'normal');
+  }
+  renderTV();
+}
+function tvCompare(){ if(!tv||tv.stage!=='play') return; tv.compare=!tv.compare; renderTV(); }
+function tvNext(){
+  if(!tv) return;
+  if(tv.idx < tv.list.length-1){ tv.idx++; tvScene(); }
+  else { clearInterval(tvTimer); tv.stage='end'; renderTV(); launchParticles('gold'); }
+}
+
+function renderTV(){
+  const box=document.getElementById('tv-overlay');
+  if(!box||!tv) return;
+  const top = `
+    <div class="tv-top">
+      <span class="tv-title">📺 교실 TV 모드</span>
+      ${tv.stage==='play'?`<span class="tv-pill">${tv.idx+1} / ${tv.list.length}</span>`:''}
+      <span class="tv-pill pink">💗 우리 반 마음 온도 ${tv.classTemp}℃</span>
+      <span style="margin-left:auto;display:flex;gap:8px">
+        <button class="tv-btn" onclick="tvFull()">⛶ 전체 화면</button>
+        <button class="tv-btn" onclick="closeTV()">✕ 닫기</button>
+      </span>
+    </div>`;
+  let body='';
+  if(tv.stage==='setup'){
+    body = `
+      <div class="tv-setup">
+        <h2>📺 반 전체가 함께하는 나 전달법</h2>
+        <div style="color:var(--ink-md);line-height:1.7">교실 TV나 전자칠판에 띄우고, 학생들이 짝과 이야기한 뒤 손을 들어 답을 골라요.<br>선생님이 반에서 가장 많이 고른 답을 누르면 친구 캐릭터가 반응해요.</div>
+        <div class="lbl">① 어떤 친구의 이야기를 할까요?</div>
+        <div class="tv-chips">
+          <button class="tv-chip${tv.fid==='all'?' on':''}" onclick="tvSet('fid','all')">🎲 여러 친구 섞기</button>
+          ${FRIENDS.map(f=>`<button class="tv-chip${tv.fid===f.id?' on':''}" onclick="tvSet('fid','${f.id}')">${avatarSVG(f,'smile')}${f.name}</button>`).join('')}
+        </div>
+        ${tv.fid==='all'?`
+        <div class="lbl">② 몇 가지 상황을 할까요?</div>
+        <div class="tv-chips">
+          ${[3,6,10,18].map(n=>`<button class="tv-chip${tv.count===n?' on':''}" onclick="tvSet('count',${n})">${n}개${n===6?' (약 10분)':''}</button>`).join('')}
+        </div>`:''}
+        <div class="lbl">${tv.fid==='all'?'③':'②'} 생각 시간 (짝과 이야기하기)</div>
+        <div class="tv-chips">
+          ${[[0,'없음'],[15,'15초'],[30,'30초']].map(([n,t])=>`<button class="tv-chip${tv.think===n?' on':''}" onclick="tvSet('think',${n})">${t}</button>`).join('')}
+        </div>
+        <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="tv-btn primary" style="font-size:1.15rem;padding:14px 28px" onclick="tvStart()">▶ 시작하기</button>
+          <button class="tv-btn" onclick="tvFull()">⛶ 전체 화면으로</button>
+        </div>
+        <div class="tv-keys">⌨️ 단축키: <b>1~4</b> 답 고르기 · <b>C</b> 모든 답 비교 · <b>→</b> 다음 상황 · <b>F</b> 전체 화면 · <b>Esc</b> 닫기<br>
+        💗 우리 반 마음 온도는 이 컴퓨터에 쌓여요. 한 번에 맞히면 +10℃, 다시 골라 맞히면 +5℃.
+        <a href="#" onclick="tvResetTemp();return false" style="color:var(--ink-lt);text-decoration:underline">0으로 바꾸기</a></div>
+      </div>`;
+  }
+  else if(tv.stage==='end'){
+    body = `
+      <div class="tv-setup" style="text-align:center">
+        <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap">${FRIENDS.map(f=>`<div style="width:90px">${avatarSVG(f,'happy')}</div>`).join('')}</div>
+        <h2 style="font-size:2rem;margin-top:10px">🎉 모두 화해했어요!</h2>
+        <div style="font-size:1.3rem;font-weight:800;margin:10px 0 4px">오늘 우리 반 마음 온도 <span style="color:#FF6FA8">+${tv.gain}℃</span></div>
+        <div style="color:var(--ink-md);font-size:1.05rem">누적 ${tv.classTemp}℃ · ${tv.list.length}가지 상황</div>
+        <div style="margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button class="tv-btn primary" onclick="tv.stage='setup';renderTV()">다시 하기</button>
+          <button class="tv-btn" onclick="closeTV()">닫기</button>
+        </div>
+      </div>`;
+  }
+  else {
+    const f=friendById(tv.cur.fid), sc=STORY[tv.cur.title], sit=sitByTitle(tv.cur.title);
+    const phase = tv.solved
+      ? `🤝 ${f.call}와 화해했어요!`
+      : tv.phase==='think'
+        ? `🤔 짝과 이야기해 봐요 <span class="cd" id="tv-cd">${tv.left}</span>`
+        : (tv.used.length ? '🔁 다른 말을 골라 볼까요?' : '✋ 손을 들어 골라요!');
+    const compareHtml = tv.compare ? `
+      <div class="tv-compare">
+        ${tv.choices.map(c=>{ const r=reactFor(c.type,f,tv.cur.title); return `
+          <div class="tv-cmp ${c.type}">${avatarSVG(f,r.mood)}
+            <div><div class="t">${TYPE_LABEL[c.type]}</div>
+            <div class="r">"${escHTML(c.text)}"<br>→ ${f.name}: ${escHTML(r.text)}</div></div>
+          </div>`; }).join('')}
+      </div>` : '';
+    body = `
+      <div class="tv-main">
+        <div class="tv-left">
+          <span class="scene-place" style="font-size:1rem">${sc.place}</span>
+          <div class="scene-avatar ${tv.anim}" style="margin-top:8px">${avatarSVG(f,tv.mood)}</div>
+          <div class="tv-name">${f.name} <span style="font-size:.6em;color:var(--ink-lt)">${f.trait}</span></div>
+          <div class="temp-wrap" style="margin-top:8px"><div class="temp-label" style="font-size:1rem"><span>💗 마음 온도</span><span>${tempEmoji(tv.solved?100:Math.max(0,30-tv.used.length*10))}</span></div>
+            <div class="temp-bar"><div class="temp-fill" style="width:${tv.solved?100:Math.max(5,30-tv.used.length*10)}%"></div></div></div>
+          <div class="tv-bubble">${escHTML(tv.bubble)}</div>
+        </div>
+        <div class="tv-right">
+          <div class="tv-sit">📌 ${sit.situation}</div>
+          <div class="tv-phase">${phase}</div>
+          <div class="tv-opts">
+            ${tv.choices.map((c,k)=>{
+              const usedCls = tv.used.includes(k) ? (c.type==='i'?' is-i':' is-wrong') : '';
+              return `<button class="tv-opt${usedCls}" onclick="tvPick(${k})" ${tv.used.includes(k)||tv.solved?'disabled':''}><span class="no">${k+1}</span><span>${escHTML(c.text)}</span></button>`;
+            }).join('')}
+          </div>
+          ${tv.tip?`<div class="scene-tip tip-${tv.last} tv-tip">${tv.tip}</div>`:''}
+          <div class="tv-ctrl">
+            <button class="tv-btn" onclick="speak(tv.bubble+'. '+tv.choices.map((c,k)=>(k+1)+'번. '+c.text).join(' '))">🔊 읽어 주기</button>
+            <button class="tv-btn" onclick="tvCompare()">🔎 ${tv.compare?'비교 닫기':'모든 답 비교하기'}</button>
+            ${tv.solved?`<button class="tv-btn primary" onclick="tvNext()">${tv.idx<tv.list.length-1?'다음 상황 ▶':'마무리 🎉'}</button>`:''}
+          </div>
+          ${compareHtml}
+        </div>
+      </div>`;
+  }
+  box.innerHTML = top + `<div class="tv-body">${body}</div>`;
+}
+
+document.addEventListener('keydown', e=>{
+  if(!tv) return;
+  if(e.key==='Escape' && !document.fullscreenElement){ closeTV(); return; }
+  if(tv.stage!=='play') return;
+  if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)) return;
+  if(/^[1-4]$/.test(e.key)) tvPick(+e.key-1);
+  else if(e.key==='ArrowRight' && tv.solved) tvNext();
+  else if(e.key==='c'||e.key==='C') tvCompare();
+  else if(e.key==='f'||e.key==='F') tvFull();
+});
+
+window.openTV=openTV; window.openTVFromHome=openTVFromHome; window.closeTV=closeTV; window.tvFull=tvFull;
+window.tvSet=tvSet; window.tvStart=tvStart; window.tvPick=tvPick; window.tvCompare=tvCompare; window.tvNext=tvNext; window.tvResetTemp=tvResetTemp;
+
 
 /* ─ 랭킹 등록 ─ */
 async function registerScore() {
@@ -2834,6 +3663,8 @@ const BADGES = [
   { id:'game300',   icon:'🎮', name:'게임 입문',   desc:'게임 300점 이상',  check: s => s.bestScore >= 300 },
   { id:'game700',   icon:'🎯', name:'나전달 챔피언',desc:'게임 700점 이상',  check: s => s.bestScore >= 700 },
   { id:'combo5',    icon:'🔥', name:'콤보 마스터', desc:'5콤보 달성',       check: s => s.maxCombo >= 5 },
+  { id:'friend1',   icon:'🤝', name:'첫 화해',     desc:'친구 1명 마음 열기', check: s => s.friendCount >= 1 },
+  { id:'friend6',   icon:'💞', name:'우정 도감 완성',desc:'친구 6명 마음 열기', check: s => s.friendCount >= 6 },
 ];
 
 function getStats() {
@@ -2843,6 +3674,7 @@ function getStats() {
     applyCount:    parseInt(localStorage.getItem('imsg_apply_cnt')||0),
     bestScore:     parseInt(localStorage.getItem('imsg_best')||0),
     maxCombo:      parseInt(localStorage.getItem('imsg_max_combo')||0),
+    friendCount:   storyFriendCount(),
   };
 }
 
@@ -3184,7 +4016,7 @@ const TREE_STAGES = [
 
 function initTreeProgress() {
   const stats   = getStats();
-  const total   = stats.practiceCount + stats.applyCount + (stats.bestScore >= 300 ? 6 : 0);
+  const total   = stats.practiceCount + stats.applyCount + (stats.bestScore >= 300 ? 6 : 0) + storyClearedCount();
   const stage   = TREE_STAGES.find(s => total < s.max) || TREE_STAGES[TREE_STAGES.length-1];
   const pct     = Math.min(100, Math.round(((total - stage.min) / (stage.max - stage.min)) * 100));
 
