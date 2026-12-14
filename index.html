@@ -612,6 +612,90 @@ img{max-width:100%}
 #tv-overlay.open{display:flex}
 body.tv-lock{overflow:hidden}
 body.tv-lock #ossBtn{display:none}
+/* ===== 대화 단계 표시 ===== */
+.turn-steps{display:flex;align-items:center;gap:4px;margin-bottom:10px;flex-wrap:wrap}
+.turn-step{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:800;color:var(--ink-lt);background:var(--card);border:1.5px solid var(--border);border-radius:20px;padding:4px 10px 4px 4px}
+.turn-step b{width:20px;height:20px;border-radius:50%;background:var(--border);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.7rem}
+.turn-step.on{border-color:#FF6FA8;color:#B3266B;background:#FFF3F8}
+.turn-step.on b{background:#FF6FA8}
+.turn-step.done{border-color:var(--mint);color:var(--mint-dk);background:var(--mint-lt)}
+.turn-step.done b{background:var(--mint-dk)}
+.turn-line{width:10px;height:2px;background:var(--border)}
+.turn-steps.tv .turn-step{font-size:clamp(.8rem,1.2vw,1rem);padding:6px 14px 6px 6px}
+.turn-steps.tv .turn-step b{width:26px;height:26px;font-size:.85rem}
+.tv-turn{display:inline-block;background:#FFE6F0;color:#B3266B;border-radius:12px;padding:2px 12px;margin-right:6px}
+
+/* ===== 장면 속 '나' ===== */
+.scene-me{display:flex;align-items:flex-end;justify-content:flex-end;gap:8px;margin:-18px 0 10px;position:relative;z-index:1}
+.scene-avatar.me .ava{width:72px;height:72px}
+.scene-avatar.me .scene-name{font-size:.75rem}
+.scene-bubble.me{flex:0 1 auto;max-width:78%;margin-bottom:22px;border-radius:18px 18px 4px 18px;background:#F0FFF8;border-color:#BDEFD9;font-size:.86rem;font-weight:700}
+.scene-bubble.me.think{background:#fff;color:var(--ink-lt);border-style:dashed}
+
+/* ===== 허브: 내 캐릭터 카드 ===== */
+.me-card{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:10px 14px;margin-bottom:14px;box-shadow:var(--shadow);border:2.5px dashed var(--mint);cursor:pointer;transition:all .2s}
+.me-card:hover{transform:translateY(-2px);border-style:solid}
+.me-card-ava .ava{width:60px;height:60px;display:block}
+.mode-vote{border-color:var(--coral-lt)}.mode-vote .mode-ic{background:var(--coral-lt)}.mode-vote:hover{border-color:var(--coral)}
+
+/* ===== 내 캐릭터 만들기 ===== */
+.me-maker{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:start}
+@media(max-width:640px){.me-maker{grid-template-columns:1fr}}
+.me-preview{background:linear-gradient(180deg,#EAF6FF,#FFFDF3);border-radius:22px;padding:16px;text-align:center;box-shadow:var(--shadow);cursor:pointer;position:sticky;top:70px}
+@media(max-width:640px){.me-preview{position:static}}
+.me-preview .ava{width:170px;height:170px;display:block;margin:0 auto;animation:mascot-float 3s ease-in-out infinite}
+.me-preview-name{font-weight:900;font-size:1.1rem;margin-top:4px}
+.me-opts{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+.me-lbl{font-size:.85rem;font-weight:900;margin:14px 0 8px}
+.me-lbl:first-child{margin-top:0}
+.me-lbl span{font-size:.72rem;font-weight:600;color:var(--ink-lt)}
+.me-row{display:flex;gap:7px;flex-wrap:wrap}
+.me-hair{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--border);background:var(--card);border-radius:14px;padding:4px 6px;font-size:.68rem;font-weight:700;color:var(--ink-md)}
+.me-hair .ava{width:48px;height:48px}
+.me-hair.on,.me-acc.on{border-color:var(--mint-dk);background:var(--mint-lt);color:var(--mint-dk)}
+.me-sw{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--border)}
+.me-sw.on{box-shadow:0 0 0 3px var(--mint-dk)}
+.me-acc{border:2px solid var(--border);background:var(--card);border-radius:20px;padding:6px 12px;font-size:.8rem;font-weight:700;color:var(--ink)}
+.me-acc.locked{opacity:.5;background:var(--bg)}
+
+/* ===== TV: 실시간 투표 막대 ===== */
+.tv-opt{position:relative;overflow:hidden}
+.tv-opt .no,.tv-opt .txt{position:relative;z-index:1}
+.tv-opt .txt{flex:1;padding-right:3.6em}
+.vbar{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(75,174,232,.22),rgba(75,174,232,.12));transition:width .5s ease;z-index:0}
+.vcount{position:absolute;right:16px;top:50%;transform:translateY(-50%);z-index:1;font-size:.8em;font-weight:900;color:var(--sky);background:#fff;border-radius:12px;padding:2px 10px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.tv-pill.code{background:var(--ink);color:#fff}
+.tv-pill.code b{font-size:1.15em;letter-spacing:2px;margin-left:4px;color:var(--sun)}
+.vote-join-box{margin-top:12px;background:var(--sky-lt);border:2px solid var(--sky);border-radius:18px;padding:16px;text-align:center;line-height:1.6}
+.vote-code{font-size:clamp(3rem,8vw,5rem);font-weight:900;letter-spacing:12px;color:var(--ink);line-height:1.1;margin:6px 0}
+.vote-url{font-size:.9rem;color:var(--ink-md);word-break:break-all;margin-bottom:6px}
+
+/* ===== 학생 투표 화면 ===== */
+#vote-overlay{position:fixed;inset:0;z-index:400;background:linear-gradient(170deg,#FFF4E0,#E8F6FF);display:none;flex-direction:column;overflow:auto}
+#vote-overlay.open{display:flex}
+.vote-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:#fff;box-shadow:var(--shadow);font-weight:900;position:sticky;top:0;z-index:2}
+.vote-body{width:100%;max-width:560px;margin:0 auto;padding:14px}
+.vote-me{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.vote-me .ava{width:52px;height:52px}
+.vote-card{background:#fff;border-radius:20px;padding:22px 18px;box-shadow:var(--shadow);text-align:center;line-height:1.6}
+.vote-input{width:100%;font-size:2.4rem;font-weight:900;letter-spacing:14px;text-align:center;padding:10px;border:2.5px solid var(--border);border-radius:16px;outline:none}
+.vote-input:focus{border-color:var(--mint-dk)}
+.vote-err{margin-top:10px;color:#B03020;font-size:.85rem;font-weight:700}
+.vote-wait{font-size:2.4rem;animation:mascot-float 2s ease-in-out infinite}
+.vote-banner{background:var(--sun-lt);border:2px solid var(--sun);border-radius:14px;padding:10px 14px;font-weight:800;font-size:.9rem;margin-bottom:10px;animation:mood-fade .3s ease}
+.vote-banner.good{background:var(--mint-lt);border-color:var(--mint-dk);color:#0F6B4B}
+.vote-q{background:#fff;border-radius:20px;padding:14px;box-shadow:var(--shadow)}
+.vote-friend{font-size:.85rem;color:var(--ink-md);margin-bottom:6px}
+.vote-sit{background:var(--sun-lt);border-radius:12px;padding:9px 12px;font-size:.9rem;font-weight:700;margin-bottom:10px}
+.vote-hint{font-size:.85rem;font-weight:800;margin-bottom:10px;color:var(--ink)}
+.vote-opts{display:flex;flex-direction:column;gap:9px}
+.vote-opt{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:15px 14px;border-radius:16px;border:2.5px solid var(--border);background:#fff;font-size:1rem;font-weight:700;line-height:1.45;color:var(--ink);transition:all .15s}
+.vote-opt .no{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem}
+.vote-opt:active:not(:disabled){transform:scale(.98)}
+.vote-opt.mine{border-color:var(--mint-dk);background:var(--mint-lt)}
+.vote-opt.mine .no{background:var(--mint-dk)}
+.vote-opt:disabled{opacity:.45}
+
 .toast{z-index:900}
 .tv-top{display:flex;align-items:center;gap:10px;padding:12px 20px;background:#fff;box-shadow:var(--shadow);flex-wrap:wrap;font-weight:800;position:sticky;top:0;z-index:2}
 .tv-title{font-size:1.1rem}
@@ -962,12 +1046,15 @@ body.tv-lock #ossBtn{display:none}
 <!-- 교실 TV 모드 -->
 <div id="tv-overlay" role="dialog" aria-label="교실 TV 모드"></div>
 
+<!-- 학생 투표 화면 -->
+<div id="vote-overlay" role="dialog" aria-label="우리 반 투표"></div>
+
 <div class="toast" id="toast"></div>
 
 <!-- Firebase SDK -->
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import { getFirestore, collection, doc, setDoc, addDoc, getDocs, query, orderBy, limit, where, Timestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { getFirestore, collection, doc, setDoc, addDoc, getDoc, getDocs, onSnapshot, query, orderBy, limit, where, Timestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 // ── Firebase 설정 (여기에 본인 프로젝트 config 입력) ──
 const firebaseConfig = {
@@ -983,7 +1070,7 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 window._db = db;
-window._fbModules = { collection, doc, setDoc, addDoc, getDocs, query, orderBy, limit, where, Timestamp };
+window._fbModules = { collection, doc, setDoc, addDoc, getDoc, getDocs, onSnapshot, query, orderBy, limit, where, Timestamp };
 
 // 랭킹 불러오기
 async function loadRanking(level) {
@@ -1567,6 +1654,7 @@ function showPage(name, pushState=true) {
   // 화면을 옮길 때 진행 중인 게임·TV 모드·소리 정리
   clearInterval(gameTimer); gameState = null;
   if(typeof tv !== 'undefined' && tv) closeTV();
+  if(typeof VS !== 'undefined' && VS) closeVote();
   try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
@@ -2798,15 +2886,6 @@ const STORY = {
 };
 const TRAP_REACT  = ['내가 그런 애라고? 그건 네 생각이잖아…','나를 그렇게 생각했어? 좀 서운하다…','왜 나를 나쁜 애로 만들어…'];
 const VAGUE_REACT = ['응? 뭐가? 난 잘 모르겠는데~','(친구는 내 마음을 모른 채 그냥 지나간다)','어… 왜 그래? 무슨 일 있어?'];
-const STORY_TIPS = {
-  you:  '❌ <b>너 전달법이에요.</b> 친구를 탓하거나 나쁜 말을 하면 친구는 마음을 닫고 맞서게 돼요.',
-  trap: '⚠️ <b>앗, 함정!</b> "나는 네가 ~라고 생각해"는 감정이 아니라 친구를 평가하는 말이에요. 내 기분(속상해, 억울해…)을 말해 봐요.',
-  vague:'🤔 <b>마음을 숨겼어요.</b> 참거나 피하면 친구는 내가 무엇이 불편한지 알 수 없어요. 행동·감정·바라는 점을 말해 봐요.',
-  i:    '✅ <b>나 전달법 성공!</b> 친구의 행동, 내 감정, 바라는 점을 차분하게 말하니 친구가 마음을 열었어요.',
-  write:'✍️ <b>거의 다 왔어요!</b> '
-};
-const TYPE_LABEL = { i:'✅ 나 전달법', you:'❌ 너 전달법', trap:'⚠️ 평가하는 말', vague:'🤔 마음 숨기기' };
-
 function friendById(id){ return FRIENDS.find(f=>f.id===id); }
 function sitByTitle(t){ return SITUATIONS_30.find(s=>s.title===t); }
 function reactFor(type,f,title){
@@ -2823,32 +2902,142 @@ function buildChoices(title, withTrap){
 }
 function tempEmoji(t){ return t>=90?'🥰':t>=50?'🙂':t>=25?'😐':t>=10?'😟':'😡'; }
 
-/* ─ 캐릭터 그림 (SVG, 표정 5단계: angry·upset·neutral·smile·happy) ─ */
-function avatarSVG(f, mood){
-  const sk=f.skin, hc=f.hair, ink='#2B2B2B';
-  let back='', front='', acc='';
-  switch(f.style){
-    case 'spiky':
-      front=`<path d="M28 54 L29 34 L38 39 L41 23 L51 33 L60 18 L69 33 L79 23 L82 39 L91 34 L92 54 Q76 38 60 40 Q44 38 28 54Z" fill="${hc}"/>`;
-      acc=`<g transform="rotate(-20 78 70)"><rect x="70" y="66" width="16" height="7" rx="3" fill="#F5C99B" stroke="#D9A46F" stroke-width="1"/><line x1="78" y1="66" x2="78" y2="73" stroke="#D9A46F"/></g>`; break;
-    case 'sporty':
-      front=`<path d="M27 56 Q25 24 60 23 Q95 24 93 56 Q86 38 60 37 Q34 38 27 56Z" fill="${hc}"/>`;
-      acc=`<path d="M28 45 Q60 31 92 45 L92 51 Q60 37 28 51Z" fill="#E63946"/>`; break;
-    case 'long':
-      back=`<path d="M25 60 Q22 22 60 21 Q98 22 95 60 L97 104 L23 104Z" fill="${hc}"/>`;
-      front=`<path d="M29 54 Q30 27 60 27 Q90 27 91 54 Q80 40 66 42 Q62 36 56 42 Q40 40 29 54Z" fill="${hc}"/>`;
-      acc=`<path d="M84 33 l2.4 4.8 5.3.8-3.8 3.7.9 5.2-4.8-2.5-4.8 2.5.9-5.2-3.8-3.7 5.3-.8z" fill="#FFD02F"/>`; break;
-    case 'bob':
-      back=`<path d="M25 62 Q22 22 60 21 Q98 22 95 62 L96 86 L24 86Z" fill="${hc}"/>`;
-      front=`<path d="M29 48 Q30 27 60 27 Q90 27 91 48 Z" fill="${hc}"/>`;
-      acc=`<path d="M29 42 Q60 16 91 42" stroke="#7C5CFF" stroke-width="5" fill="none" stroke-linecap="round"/>`; break;
-    case 'bowl':
-      front=`<path d="M27 58 Q25 22 60 22 Q95 22 93 58 L87 50 L80 55 L73 47 L66 53 L59 46 L52 53 L45 47 L38 54 L33 50Z" fill="${hc}"/>`; break;
-    case 'pigtail':
-      back=`<circle cx="22" cy="52" r="13" fill="${hc}"/><circle cx="98" cy="52" r="13" fill="${hc}"/>`;
-      front=`<path d="M28 54 Q28 24 60 24 Q92 24 92 54 Q84 38 60 36 Q36 38 28 54Z" fill="${hc}"/>`;
-      acc=`<circle cx="31" cy="43" r="4.5" fill="#FF6FA8"/><circle cx="89" cy="43" r="4.5" fill="#FF6FA8"/>`; break;
+/* =====================================================
+   💬 대화 2~3턴 엔진
+   ① 내 마음 말하기(나 전달법) → ② 친구가 핑계를 대면 들어 주고 다시 말하기 → ③ 사과 받아 주기
+   (저학년은 ① → ③)
+===================================================== */
+const STORY_EXTRA = {
+  '놀림·별명':   { ex:'에이, 그냥 장난이었어~ 별명이 귀엽잖아!',          ack:'장난이었구나.',               feel:'그 별명을 들으면 창피하고 속상해' },
+  '물건 숨기기': { ex:'금방 돌려주려고 했어~ 재밌잖아!',                 ack:'금방 돌려주려고 했구나.',       feel:'필통이 없어서 정말 당황했어' },
+  '발표 방해':   { ex:'너 웃기려고 그런 건데~',                          ack:'나를 웃기려고 그랬구나.',       feel:'발표할 때 집중이 안 돼서 힘들었어' },
+  '새치기':      { ex:'나 진짜 급했단 말이야!',                          ack:'많이 급했구나.',               feel:'오래 기다렸는데 억울했어' },
+  '급식 새치기': { ex:'배고파서 그랬지~ 한 명쯤은 괜찮잖아!',             ack:'많이 배고팠구나.',             feel:'나도 줄 서서 기다렸는데 억울했어' },
+  '이동 시 밀기':{ ex:'일부러 그런 거 아니야! 늦을까 봐 그랬지.',          ack:'일부러 그런 건 아니구나.',      feel:'넘어질 뻔해서 정말 무서웠어' },
+  '무시':        { ex:'아… 책이 너무 재밌어서 그랬어.',                   ack:'책이 정말 재밌었구나.',         feel:'내 말을 안 들어 주는 것 같아서 서운했어' },
+  '무단 사용':   { ex:'잠깐 빌린 건데 뭐 어때~',                         ack:'잠깐만 쓰려고 했구나.',         feel:'말없이 가져가서 당황스러웠어' },
+  '자리 다툼':   { ex:'잠깐 앉은 건데~ 금방 비켜 줄게.',                  ack:'햇빛 좋은 데 앉고 싶었구나.',    feel:'내 자리에 앉아 있어서 당황스러웠어' },
+  '혼자 결정':   { ex:'빨리 정해야 해서 그랬어. 시간이 없었잖아.',         ack:'시간이 없어서 급했구나.',       feel:'내 생각도 말하고 싶었는데 서운했어' },
+  '의견 무시':   { ex:'시간이 없어서 빨리 넘어간 거야.',                  ack:'시간이 부족했구나.',            feel:'내 의견이 무시당한 것 같아서 속상했어' },
+  '파벌 짓기':   { ex:'우리 편 하면 재밌을 거라서 그랬지~',               ack:'같이 하고 싶어서 그랬구나.',     feel:'억지로 정하라고 하니까 불편했어' },
+  '모둠 무임승차':{ ex:'나 그런 거 잘 못해서 그래…',                      ack:'잘 못할까 봐 걱정됐구나.',       feel:'혼자 다 하는 것 같아서 힘들었어' },
+  '청소 기피':   { ex:'좀만 쉬었다 하려고 했어~',                        ack:'조금 쉬고 싶었구나.',           feel:'혼자 청소하니까 지치고 힘들었어' },
+  '역할 떠넘김': { ex:'너 잘하니까 부탁한 거지~',                         ack:'내가 잘한다고 생각해서 부탁했구나.', feel:'나만 계속 하니까 불공평한 기분이 들었어' },
+  '비밀 유출':   { ex:'지민이한테만 말한 건데… 걔가 퍼뜨린 거야.',         ack:'지민이한테만 말했구나.',        feel:'믿고 말한 비밀이라 배신당한 기분이었어' },
+  '약속 어김':   { ex:'진짜 깜빡한 거야… 일부러 그런 거 아니야.',          ack:'깜빡했구나.',                  feel:'한참 기다려서 실망하고 속상했어' },
+  '단톡방 따돌림':{ ex:'너 빼려고 만든 건 아니야… 그냥 어쩌다 보니.',       ack:'일부러 뺀 건 아니구나.',        feel:'나만 빠진 걸 알고 정말 슬펐어' }
+};
+Object.keys(STORY_EXTRA).forEach(t=>{ if(STORY[t]) Object.assign(STORY[t], STORY_EXTRA[t]); });
+
+const FRIEND_CLOSE = {
+  doyun:'고마워! 우리 쉬는 시간에 같이 놀자! 🙌',
+  seojun:'고마워! 다음엔 내가 줄 맨 뒤에 설게!',
+  harin:'고마워. 다음엔 내가 먼저 말 걸게!',
+  jia:'고마워! 다음 모둠 활동은 같이 정하자!',
+  minho:'고마워~ 이번엔 내가 먼저 할게!',
+  yerin:'고마워, 역시 너는 내 단짝이야! 💕'
+};
+const T2_BLAME   = ['거봐, 너는 맨날 핑계만 대!','장난이면 다야? 진짜 짜증 나!','변명하지 마! 다 네 잘못이야!'];
+const T2_LECTURE = ['장난이어도 잘못한 건 잘못한 거야. 반성해.','그건 핑계야. 너 스스로 잘 생각해 봐.'];
+const T2_GIVEUP  = ['아, 됐어. 그냥 잊어버려.','…알았어. 내가 그냥 참을게.'];
+const T3_ACCEPT  = ['말해 줘서 고마워. 사과해 줘서 마음이 풀렸어!','고마워! 우리 다시 사이좋게 지내자.'];
+const T3_THREAT  = ['다음에 또 그러면 진짜 너랑 끝이야.','한 번만 더 그러면 선생님께 다 이를 거야.'];
+const T3_COLD    = ['흥, 이번만 봐준다.','뭐… 알았어. (고개를 휙 돌린다)'];
+
+const TURN_LABEL = { 1:'① 내 마음 말하기', 2:'② 들어 주고 다시 말하기', 3:'③ 사과 받아 주기' };
+const OK_TYPES   = { i:1, listen:1, accept:1 };
+const STORY_TIPS = {
+  you:    '❌ <b>너 전달법이에요.</b> 친구를 탓하거나 나쁜 말을 하면 친구는 마음을 닫고 맞서게 돼요.',
+  trap:   '⚠️ <b>앗, 함정!</b> "나는 네가 ~라고 생각해"는 감정이 아니라 친구를 평가하는 말이에요. 내 기분(속상해, 억울해…)을 말해 봐요.',
+  vague:  '🤔 <b>마음을 숨겼어요.</b> 참거나 피하면 친구는 내가 무엇이 불편한지 알 수 없어요. 행동·감정·바라는 점을 말해 봐요.',
+  i_more: '✅ <b>나 전달법 성공!</b> 그런데 친구가 핑계를 대네요. 친구 말을 먼저 들어 주고, 내 마음을 한 번 더 말해 볼까요?',
+  i_low:  '✅ <b>나 전달법 성공!</b> 친구가 사과했어요. 사과를 어떻게 받아 줄까요?',
+  listen: '✅ <b>들어 주고 다시 말하기 성공!</b> 친구 말을 먼저 받아 주고, 내 마음을 차분히 한 번 더 말했어요. 친구가 사과하네요. 어떻게 받아 줄까요?',
+  blame:  '❌ <b>다시 탓했어요.</b> 친구가 핑계를 대도 탓하면 말다툼이 돼요. "~했구나" 하고 먼저 들어 주세요.',
+  lecture:'⚠️ <b>훈계가 됐어요.</b> "반성해", "잘 생각해 봐"는 선생님처럼 혼내는 말이에요. 내 마음을 말해 봐요.',
+  giveup: '🤔 <b>여기서 포기했어요.</b> 그냥 넘어가면 같은 일이 또 생길 수 있어요. 한 번 더 내 마음을 말해 봐요.',
+  accept: '🎉 <b>멋진 마무리!</b> 사과를 고맙게 받아 주니 사이가 더 단단해졌어요.',
+  threat: '❌ <b>겁을 줬어요.</b> 사과했는데 겁을 주면 친구는 사과한 걸 후회하게 돼요.',
+  cold:   '⚠️ <b>차갑게 받았어요.</b> "이번만 봐준다"는 친구를 깎아내리는 말이에요. 사과를 따뜻하게 받아 줘요.',
+  write:  '✍️ <b>거의 다 왔어요!</b> '
+};
+const TYPE_LABEL = { i:'✅ 나 전달법', you:'❌ 너 전달법', trap:'⚠️ 평가하는 말', vague:'🤔 마음 숨기기',
+  listen:'✅ 들어 주고 다시 말하기', blame:'❌ 다시 탓하기', lecture:'⚠️ 훈계하기', giveup:'🤔 포기하기',
+  accept:'✅ 고맙게 받아 주기', threat:'❌ 겁주기', cold:'⚠️ 차갑게 받기' };
+function tipClass(type){
+  if(OK_TYPES[type]) return 'i';
+  if(['you','blame','threat'].includes(type)) return 'you';
+  if(['trap','lecture','cold'].includes(type)) return 'trap';
+  if(type==='write') return 'write';
+  return 'vague';
+}
+function lastSentence(m){ const parts=String(m).split(/(?<=[.!?])\s+/); return parts[parts.length-1]; }
+function nextTurn(turn, low){ if(turn===1) return low?3:2; if(turn===2) return 3; return null; }
+function turnChoices(turn, title, withTrap){
+  if(turn===1) return buildChoices(title, withTrap);
+  if(turn===2){
+    const sc=STORY[title], sit=sitByTitle(title);
+    const l=[{type:'listen',text:`${sc.ack} 그래도 나는 ${sc.feel}. ${lastSentence(sit.model)}`},
+             {type:'blame', text:pickOne(T2_BLAME)},
+             {type:'giveup',text:pickOne(T2_GIVEUP)}];
+    if(withTrap) l.push({type:'lecture',text:pickOne(T2_LECTURE)});
+    return shuffleArr(l);
   }
+  return shuffleArr([{type:'accept',text:pickOne(T3_ACCEPT)},{type:'threat',text:pickOne(T3_THREAT)},{type:'cold',text:pickOne(T3_COLD)}]);
+}
+/* 친구 반응: temp(지정값) 또는 d(증감) */
+function turnReact(type, f, title, low){
+  const sc=STORY[title];
+  switch(type){
+    case 'i':      return low ? {mood:'smile', text:sc.sorry, temp:70} : {mood:'neutral', text:sc.ex, temp:55};
+    case 'you':    return {mood:'angry',  text:pickOne(f.angry), d:-20};
+    case 'trap':   return {mood:'upset',  text:pickOne(TRAP_REACT), d:-8};
+    case 'vague':  return {mood:'neutral',text:pickOne(VAGUE_REACT), d:0};
+    case 'listen': return {mood:'smile',  text:sc.sorry, temp:80};
+    case 'blame':  return {mood:'angry',  text:pickOne(f.angry), d:-15};
+    case 'lecture':return {mood:'upset',  text:pickOne(['알았어, 알았어… 잔소리 그만해.','그렇게까지 말할 건 없잖아…']), d:-8};
+    case 'giveup': return {mood:'smile',  text:'그래? 그럼 됐다~ (친구는 아무렇지 않게 가 버린다)', d:0};
+    case 'accept': return {mood:'happy',  text:FRIEND_CLOSE[f.id]||'고마워!', temp:100};
+    case 'threat': return {mood:'upset',  text:'…사과했는데 그렇게 말하니까 서운해.', d:-10};
+    case 'cold':   return {mood:'neutral',text:'응… (머쓱하게 웃는다)', d:-3};
+  }
+  return {mood:'neutral', text:'…', d:0};
+}
+function okTip(type, low){ if(type==='i') return low?STORY_TIPS.i_low:STORY_TIPS.i_more; return STORY_TIPS[type]; }
+
+/* ─ 캐릭터 그림 (SVG, 표정 5단계: angry·upset·neutral·smile·happy) ─ */
+const DEFAULT_ACC = { spiky:'bandaid', sporty:'headband', long:'star', bob:'band', bowl:'none', pigtail:'none' };
+function hairSVG(style, hc){
+  switch(style){
+    case 'spiky':  return ['', `<path d="M28 54 L29 34 L38 39 L41 23 L51 33 L60 18 L69 33 L79 23 L82 39 L91 34 L92 54 Q76 38 60 40 Q44 38 28 54Z" fill="${hc}"/>`];
+    case 'sporty': return ['', `<path d="M27 56 Q25 24 60 23 Q95 24 93 56 Q86 38 60 37 Q34 38 27 56Z" fill="${hc}"/>`];
+    case 'long':   return [`<path d="M25 60 Q22 22 60 21 Q98 22 95 60 L97 104 L23 104Z" fill="${hc}"/>`,
+                           `<path d="M29 54 Q30 27 60 27 Q90 27 91 54 Q80 40 66 42 Q62 36 56 42 Q40 40 29 54Z" fill="${hc}"/>`];
+    case 'bob':    return [`<path d="M25 62 Q22 22 60 21 Q98 22 95 62 L96 86 L24 86Z" fill="${hc}"/>`,
+                           `<path d="M29 48 Q30 27 60 27 Q90 27 91 48 Z" fill="${hc}"/>`];
+    case 'pigtail':return [`<circle cx="22" cy="52" r="13" fill="${hc}"/><circle cx="98" cy="52" r="13" fill="${hc}"/>`,
+                           `<path d="M28 54 Q28 24 60 24 Q92 24 92 54 Q84 38 60 36 Q36 38 28 54Z" fill="${hc}"/><circle cx="31" cy="43" r="4.5" fill="#FF6FA8"/><circle cx="89" cy="43" r="4.5" fill="#FF6FA8"/>`];
+    default:       return ['', `<path d="M27 58 Q25 22 60 22 Q95 22 93 58 L87 50 L80 55 L73 47 L66 53 L59 46 L52 53 L45 47 L38 54 L33 50Z" fill="${hc}"/>`];
+  }
+}
+function accSVG(acc){
+  switch(acc){
+    case 'bandaid':  return `<g transform="rotate(-20 78 70)"><rect x="70" y="66" width="16" height="7" rx="3" fill="#F5C99B" stroke="#D9A46F" stroke-width="1"/><line x1="78" y1="66" x2="78" y2="73" stroke="#D9A46F"/></g>`;
+    case 'headband': return `<path d="M28 45 Q60 31 92 45 L92 51 Q60 37 28 51Z" fill="#E63946"/>`;
+    case 'star':     return `<path d="M84 33 l2.4 4.8 5.3.8-3.8 3.7.9 5.2-4.8-2.5-4.8 2.5.9-5.2-3.8-3.7 5.3-.8z" fill="#FFD02F"/>`;
+    case 'band':     return `<path d="M29 42 Q60 16 91 42" stroke="#7C5CFF" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+    case 'sprout':   return `<path d="M60 24 Q60 17 60 12" stroke="#2B8A3E" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M60 14 Q50 3 43 9 Q51 18 60 14Z" fill="#40C057"/><path d="M60 13 Q70 1 78 7 Q69 17 60 13Z" fill="#69DB7C"/>`;
+    case 'heart':    return `<path d="M88 38 C88 33 82 31 80 35 C78 31 72 33 72 38 C72 43 80 48 80 48 C80 48 88 43 88 38Z" fill="#FF4D8D"/>`;
+    case 'crown':    return `<path d="M41 25 L45 9 L53 18 L60 5 L67 18 L75 9 L79 25 Z" fill="#FFD02F" stroke="#E0A800" stroke-width="1.5" stroke-linejoin="round"/><circle cx="60" cy="16" r="2.6" fill="#FF6B5E"/><circle cx="48" cy="19" r="1.8" fill="#4BAEE8"/><circle cx="72" cy="19" r="1.8" fill="#4BAEE8"/>`;
+  }
+  return '';
+}
+function avatarSVG(f, mood){
+  const sk=f.skin||'#FFDCC0', ink='#2B2B2B';
+  const [back, front] = hairSVG(f.style, f.hair||'#3A2A1E');
+  const acc = f.acc!==undefined ? f.acc : (DEFAULT_ACC[f.style]||'none');
+  const showGlasses = f.glasses || acc==='glasses';
+  const accHtml = acc==='glasses' ? '' : accSVG(acc);
   const eyes = mood==='happy'
     ? `<path d="M42 59 Q48 52 54 59" stroke="${ink}" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M66 59 Q72 52 78 59" stroke="${ink}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`
     : `<circle cx="48" cy="58" r="3.8" fill="${ink}"/><circle cx="72" cy="58" r="3.8" fill="${ink}"/><circle cx="49.3" cy="56.6" r="1.2" fill="#fff"/><circle cx="73.3" cy="56.6" r="1.2" fill="#fff"/>`;
@@ -2865,17 +3054,89 @@ function avatarSVG(f, mood){
   const cheeks = (mood==='happy'||mood==='smile') ? `<ellipse cx="39" cy="68" rx="6" ry="3.5" fill="#FF9AA2" opacity=".55"/><ellipse cx="81" cy="68" rx="6" ry="3.5" fill="#FF9AA2" opacity=".55"/>` : '';
   const extra = mood==='angry' ? `<path d="M96 22 l4 4 m0-4 l-4 4 M102 28 l4 4 m0-4 l-4 4" stroke="#E63946" stroke-width="2.6" stroke-linecap="round"/>`
               : mood==='upset' ? `<path d="M80 63 Q84 70 80 72 Q76 70 80 63Z" fill="#6EC6FF"/>` : '';
-  const glasses = f.glasses ? `<g stroke="#4B3B8F" stroke-width="2.4" fill="none"><circle cx="48" cy="58" r="9"/><circle cx="72" cy="58" r="9"/><path d="M57 58 L63 58"/></g>` : '';
-  return `<svg class="ava" viewBox="0 0 120 120" role="img" aria-label="${f.name}">
+  const glasses = showGlasses ? `<g stroke="#4B3B8F" stroke-width="2.4" fill="none"><circle cx="48" cy="58" r="9"/><circle cx="72" cy="58" r="9"/><path d="M57 58 L63 58"/></g>` : '';
+  return `<svg class="ava" viewBox="0 0 120 120" role="img" aria-label="${escHTML(f.name||'')}">
     ${back}
     <rect x="52" y="82" width="16" height="14" rx="4" fill="${sk}"/>
-    <path d="M16 120 Q18 93 60 91 Q102 93 104 120Z" fill="${f.shirt}"/>
+    <path d="M16 120 Q18 93 60 91 Q102 93 104 120Z" fill="${f.shirt||'#3ECA9A'}"/>
     <path d="M50 92 Q60 100 70 92" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>
     <circle cx="28" cy="61" r="6" fill="${sk}"/><circle cx="92" cy="61" r="6" fill="${sk}"/>
     <circle cx="60" cy="58" r="32" fill="${sk}"/>
-    ${cheeks}${front}${acc}${eyes}${glasses}${brows}${mouth}${extra}
+    ${cheeks}${front}${accHtml}${eyes}${glasses}${brows}${mouth}${extra}
   </svg>`;
 }
+
+/* =====================================================
+   🧑 내 캐릭터 만들기
+===================================================== */
+const ME_DEFAULT = { style:'bowl', hair:'#3A2A1E', skin:'#FFDCC0', shirt:'#3ECA9A', acc:'none', nick:'' };
+const ME_STYLES  = [['bowl','동글 머리'],['spiky','삐죽 머리'],['sporty','짧은 머리'],['long','긴 머리'],['bob','단발머리'],['pigtail','양갈래']];
+const ME_HAIR    = ['#1F1A17','#3A2A1E','#5A3A22','#8B5A2B','#B5651D','#7C5CFF'];
+const ME_SKIN    = ['#FFE0C4','#FFD9B5','#F6CFA8','#E8B48A','#C98E62'];
+const ME_SHIRT   = ['#3ECA9A','#4BAEE8','#FF8A5B','#FF6FA8','#9B7BEA','#F2B705','#E63946','#2C3E6A'];
+const ME_ACCS    = [
+  { id:'none',     name:'없음' },
+  { id:'bandaid',  name:'반창고', from:'doyun' },
+  { id:'headband', name:'머리띠', from:'seojun' },
+  { id:'star',     name:'별 핀',  from:'harin' },
+  { id:'glasses',  name:'안경',   from:'jia' },
+  { id:'sprout',   name:'새싹',   from:'minho' },
+  { id:'heart',    name:'하트 핀', from:'yerin' },
+  { id:'crown',    name:'왕관',   from:'all' }
+];
+function getMe(){ try{ return {...ME_DEFAULT, ...JSON.parse(localStorage.getItem('imsg_me')||'{}')}; }catch(e){ return {...ME_DEFAULT}; } }
+function hasMe(){ try{ return !!localStorage.getItem('imsg_me'); }catch(e){ return false; } }
+function meFig(me){ me=me||getMe(); return { name:me.nick||'나', style:me.style, hair:me.hair, skin:me.skin, shirt:me.shirt, acc:me.acc }; }
+function accUnlocked(a){
+  if(!a.from) return true;
+  if(a.from==='all') return storyFriendCount()>=6;
+  return friendDone(friendById(a.from));
+}
+function accFromFriend(fid){ return ME_ACCS.find(a=>a.from===fid); }
+
+let meDraft=null, meMoodIdx=0;
+const ME_MOODS=['smile','happy','neutral','upset','angry'];
+function renderAvatarMaker(){
+  if(!meDraft) meDraft=getMe();
+  const fig=meFig(meDraft);
+  const sw=(list,key)=>list.map(c=>`<button class="me-sw${meDraft[key]===c?' on':''}" style="background:${c}" onclick="meSet('${key}','${c}')" aria-label="${key} ${c}"></button>`).join('');
+  document.getElementById('game-container').innerHTML = `
+    <div style="margin-bottom:10px"><button class="sec-back" onclick="meDraft=null;renderGameHub()">← 게임 처음으로</button></div>
+    <div class="me-maker">
+      <div class="me-preview" onclick="meMoodIdx=(meMoodIdx+1)%${ME_MOODS.length};renderAvatarMaker()" title="눌러서 표정 바꾸기">
+        ${avatarSVG(fig, ME_MOODS[meMoodIdx])}
+        <div class="me-preview-name">${escHTML(fig.name)}</div>
+        <div style="font-size:.7rem;color:var(--ink-lt)">👆 눌러서 표정 바꿔 보기</div>
+      </div>
+      <div class="me-opts">
+        <div class="me-lbl">별명 <span>(진짜 이름 말고 별명을 써요 · 8자까지)</span></div>
+        <input class="form-input" id="me-nick" maxlength="8" placeholder="예) 웃는별" value="${escHTML(meDraft.nick)}" oninput="meDraft.nick=this.value.slice(0,8)">
+        <div class="me-lbl">머리 모양</div>
+        <div class="me-row">${ME_STYLES.map(([id,n])=>`<button class="me-hair${meDraft.style===id?' on':''}" onclick="meSet('style','${id}')">${avatarSVG({...fig,style:id,acc:'none'},'smile')}<span>${n}</span></button>`).join('')}</div>
+        <div class="me-lbl">머리색</div><div class="me-row">${sw(ME_HAIR,'hair')}</div>
+        <div class="me-lbl">피부색</div><div class="me-row">${sw(ME_SKIN,'skin')}</div>
+        <div class="me-lbl">옷 색</div><div class="me-row">${sw(ME_SHIRT,'shirt')}</div>
+        <div class="me-lbl">꾸미기 <span>(친구와 화해하면 하나씩 열려요)</span></div>
+        <div class="me-row">${ME_ACCS.map(a=>{
+          const open=accUnlocked(a);
+          return `<button class="me-acc${meDraft.acc===a.id?' on':''}${open?'':' locked'}" onclick="meAcc('${a.id}')">${open?'':'🔒 '}${a.name}</button>`;
+        }).join('')}</div>
+        <div class="btn-row"><button class="btn-primary" onclick="meSave()">💾 저장하기</button></div>
+      </div>
+    </div>`;
+}
+function meSet(k,v){ meDraft[k]=v; renderAvatarMaker(); }
+function meAcc(id){
+  const a=ME_ACCS.find(x=>x.id===id);
+  if(!accUnlocked(a)){ showToast(a.from==='all' ? '🔒 친구 6명과 모두 화해하면 열려요!' : `🔒 ${friendById(a.from).call}와 화해하면 열려요!`); return; }
+  meSet('acc', id);
+}
+function meSave(){
+  meDraft.nick=((document.getElementById('me-nick')?.value)||meDraft.nick||'').trim().slice(0,8);
+  try{ localStorage.setItem('imsg_me', JSON.stringify(meDraft)); }catch(e){}
+  meDraft=null; showToast('😊 내 캐릭터를 저장했어요!'); renderGameHub();
+}
+window.renderAvatarMaker=renderAvatarMaker; window.meSet=meSet; window.meAcc=meAcc; window.meSave=meSave;
 
 /* ─ 진도 저장 ─ */
 function storyProgress(){ try{ return JSON.parse(localStorage.getItem('imsg_story')||'{}'); }catch(e){ return {}; } }
@@ -2892,16 +3153,25 @@ function renderGameHub(){
   clearInterval(gameTimer); gameState=null;
   const p=storyProgress();
   const opened=FRIENDS.filter(f=>friendDone(f,p)).length;
+  const me=meFig();
   document.getElementById('game-container').innerHTML = `
     <div class="hub-hero">
       <div class="hub-faces">${FRIENDS.map(f=>`<div class="hub-face">${avatarSVG(f, friendDone(f,p)?'happy':'smile')}<span>${f.name}</span></div>`).join('')}</div>
       <h2>우리 반 친구들과 놀아요!</h2>
       <p>친구와 다툼이 생겼어요. 내가 어떻게 말하느냐에 따라<br>친구의 표정과 마음 온도가 달라져요.</p>
     </div>
+    <div class="me-card" onclick="renderAvatarMaker()">
+      <div class="me-card-ava">${avatarSVG(me,'smile')}</div>
+      <div style="flex:1">
+        <div style="font-weight:900">${hasMe()?`나: ${escHTML(me.name)}`:'🧑 나만의 캐릭터를 만들어 보세요!'}</div>
+        <div style="font-size:.78rem;color:var(--ink-md);line-height:1.45">이야기 속에 내 캐릭터가 나와요. 친구와 화해하면 꾸미기 아이템이 열려요.</div>
+      </div>
+      <span class="badge badge-mint">✏️ 꾸미기</span>
+    </div>
     <div class="mode-grid">
       <button class="mode-card mode-story" onclick="renderStoryHome()">
         <div class="mode-ic">💞</div>
-        <div><h3>친구 마음 열기</h3><p>6명의 친구와 이야기를 나누며 마음 온도를 올려요. 화해하면 우정 카드를 모아요!</p>
+        <div><h3>친구 마음 열기</h3><p>말하기 → 다시 말하기 → 사과 받아 주기까지! 6명의 친구와 화해하고 우정 카드를 모아요.</p>
         <span class="badge badge-pink">우정 도감 ${opened}/6</span></div>
       </button>
       <button class="mode-card mode-quiz" onclick="renderQuizIntro()">
@@ -2909,9 +3179,14 @@ function renderGameHub(){
         <div><h3>골든벨 퀴즈</h3><p>할 때마다 다른 문제! 점수를 모아 우리 반 랭킹을 올려요.</p>
         <span class="badge badge-sun">반 랭킹 등록</span></div>
       </button>
+      <button class="mode-card mode-vote" onclick="openVoteJoin()">
+        <div class="mode-ic">📱</div>
+        <div><h3>우리 반 투표 참여 <small style="font-size:.7rem;color:var(--ink-lt)">학생용</small></h3><p>선생님이 알려 준 참여 코드 4자리를 넣고, 교실 TV 문제에 내 기기로 답해요.</p>
+        <span class="badge badge-coral">참여 코드 입력</span></div>
+      </button>
       <button class="mode-card mode-tv" onclick="openTV()">
         <div class="mode-ic">📺</div>
-        <div><h3>교실 TV 모드 <small style="font-size:.7rem;color:var(--ink-lt)">선생님용</small></h3><p>큰 화면에 띄우고 반 전체가 손을 들어 함께 골라요. 도덕 수업 10분 활동에 알맞아요.</p>
+        <div><h3>교실 TV 모드 <small style="font-size:.7rem;color:var(--ink-lt)">선생님용</small></h3><p>큰 화면에 띄우고 반 전체가 함께 골라요. 학생 기기 실시간 투표도 받을 수 있어요.</p>
         <span class="badge badge-sky">반 전체 활동</span></div>
       </button>
     </div>`;
@@ -2919,7 +3194,7 @@ function renderGameHub(){
 window.renderGameHub = renderGameHub;
 
 /* =====================================================
-   💞 친구 마음 열기 (이야기 모드)
+   💞 친구 마음 열기 (이야기 모드 · 대화 2~3턴)
 ===================================================== */
 let story = null;
 
@@ -2933,18 +3208,21 @@ function renderStoryHome(){
       <span class="badge badge-pink" style="font-size:.8rem">💌 우정 도감 ${opened}/6</span>
     </div>
     <div class="card card-sm" style="margin-bottom:14px;font-size:.84rem;color:var(--ink-md);line-height:1.6">
-      💞 친구를 골라 이야기를 시작해요. 친구마다 3가지 다툼이 있어요.<br>한 번에 나 전달법으로 말하면 ⭐⭐⭐! 3가지를 모두 풀면 친구의 <b>진짜 마음</b>이 담긴 우정 카드를 받아요.
+      💞 친구마다 3가지 다툼이 있어요. 한 번의 다툼은 <b>${currentGrade==='low'?'① 내 마음 말하기 → ② 사과 받아 주기':'① 내 마음 말하기 → ② 들어 주고 다시 말하기 → ③ 사과 받아 주기'}</b>로 이어져요.<br>
+      한 번도 틀리지 않으면 ⭐⭐⭐! 3가지를 모두 풀면 <b>우정 카드</b>와 <b>꾸미기 아이템</b>을 받아요.
     </div>
     <div class="friend-grid">
       ${FRIENDS.map(f=>{
         const done=friendDone(f,p);
         const stars=f.titles.map(t=>p[f.id+'|'+t]?'⭐':'○').join('');
+        const gift=accFromFriend(f.id);
         return `<div class="friend-card${done?' done':''}" onclick="startFriend('${f.id}')">
           ${avatarSVG(f, done?'happy':f.startMood)}
           <div class="friend-name">${f.name}</div>
           <span class="friend-trait" style="background:${f.shirt}22;color:${f.shirt}">${f.trait}</span>
           <div class="friend-desc">${f.desc}</div>
           <div class="friend-stars">${stars}</div>
+          <div style="font-size:.68rem;color:var(--ink-lt)">🎁 ${gift?gift.name:''}${done?' 획득!':''}</div>
           ${done?`<button class="btn-secondary" style="padding:5px 10px;font-size:.75rem" onclick="event.stopPropagation();showFriendCard('${f.id}')">💌 우정 카드</button>`:''}
         </div>`;
       }).join('')}
@@ -2961,18 +3239,30 @@ function startFriend(fid){
 
 function openScene(fid,i){
   const f=friendById(fid), title=f.titles[i];
-  story = { fid, i, title, temp:30, tries:0, used:[], done:false, mood:f.startMood,
+  const low = currentGrade==='low';
+  story = { fid, i, title, low, turn:1, wrong:0, temp:30, used:[], done:false, mood:f.startMood,
             bubble:STORY[title].line, tip:'', last:null, anim:'pop', draft:'',
-            choices: buildChoices(title, currentGrade!=='low') };
+            myLine:'', myMood:'neutral',
+            choices: turnChoices(1, title, !low) };
   renderScene();
   window.scrollTo(0,0);
+}
+
+function storySteps(){
+  const turns = story.low ? [1,3] : [1,2,3];
+  return `<div class="turn-steps">${turns.map((t,n)=>{
+    const cls = story.done || t<story.turn ? 'done' : t===story.turn ? 'on' : '';
+    const label = TURN_LABEL[t].replace(/^[①②③]\s*/,'');
+    return `<span class="turn-step ${cls}"><b>${n+1}</b>${label}</span>`;
+  }).join('<span class="turn-line"></span>')}</div>`;
 }
 
 function renderScene(){
   if(!story) return;
   const f=friendById(story.fid), sc=STORY[story.title], sit=sitByTitle(story.title);
-  const canWrite = currentGrade!=='low';
-  const sayAll = '나는 뭐라고 말할까? ' + story.choices.map((c,k)=>`${k+1}번. ${c.text}`).join(' ');
+  const me=meFig();
+  const canWrite = !story.low && story.turn===1;
+  const sayAll = TURN_LABEL[story.turn].replace(/^[①②③]\s*/,'') + '. ' + story.choices.map((c,k)=>`${k+1}번. ${c.text}`).join(' ');
   let bottom='';
   if(story.done){
     const p=storyProgress();
@@ -2980,9 +3270,9 @@ function renderScene(){
     bottom = `
       <div class="scene-done">
         <div class="big-stars">${'⭐'.repeat(story.stars)}${'☆'.repeat(3-story.stars)}</div>
-        <div style="font-weight:900;font-size:1.05rem;margin-bottom:8px">🤝 ${f.call}와 화해했어요!</div>
+        <div style="font-weight:900;font-size:1.05rem;margin-bottom:8px">🤝 ${f.call}와 화해했어요!${story.wrong?` <span style="font-size:.78rem;color:var(--ink-lt)">(다시 고른 횟수 ${story.wrong}번)</span>`:''}</div>
         <div class="model-answer" style="text-align:left;margin-top:0">
-          <div class="model-label">✅ 이렇게도 말할 수 있어요</div>${sit.model}
+          <div class="model-label">✅ 이렇게 말하면 좋아요</div>${sit.model}
         </div>
         <div class="btn-row" style="justify-content:center">
           ${story.i<2 ? `<button class="btn-primary" onclick="openScene('${f.id}',${story.i+1})">다음 이야기 ▶</button>` : ''}
@@ -2993,7 +3283,7 @@ function renderScene(){
       </div>`;
   } else {
     bottom = `
-      <div class="choose-label">💬 나는 뭐라고 말할까? ${sayBtn(sayAll)}</div>
+      <div class="choose-label">💬 ${TURN_LABEL[story.turn]} ${sayBtn(sayAll)}</div>
       <div class="story-opts">
         ${story.choices.map((c,k)=>`<button class="story-opt" onclick="storyChoose(${k})" ${story.used.includes(k)?'disabled':''}><span class="opt-no">${k+1}</span>${escHTML(c.text)}</button>`).join('')}
       </div>
@@ -3010,6 +3300,7 @@ function renderScene(){
       <button class="sec-back" onclick="renderStoryHome()">← 친구 목록</button>
       <span style="font-size:.8rem;font-weight:800;color:var(--ink-md)">${f.call}와의 이야기 ${story.i+1}/3</span>
     </div>
+    ${storySteps()}
     <div class="scene">
       <span class="scene-place">${sc.place}</span>
       <div class="scene-stage">
@@ -3017,71 +3308,98 @@ function renderScene(){
           <div class="scene-name">${f.name}<small>${f.trait}</small></div></div>
         <div class="scene-bubble">${escHTML(story.bubble)} ${sayBtn(story.bubble)}</div>
       </div>
+      <div class="scene-me">
+        <div class="scene-bubble me${story.myLine?'':' think'}">${story.myLine?escHTML(story.myLine):'뭐라고 말하지…? 🤔'}</div>
+        <div class="scene-avatar me">${avatarSVG(me, story.myMood)}<div class="scene-name">${escHTML(me.name)}</div></div>
+      </div>
       <div class="temp-wrap">
         <div class="temp-label"><span>💗 ${f.call}의 마음 온도</span><span>${tempEmoji(story.temp)} <b>${story.temp}℃</b></span></div>
         <div class="temp-bar"><div class="temp-fill" style="width:${Math.max(story.temp,3)}%"></div></div>
       </div>
       <div class="scene-sit">📌 ${sit.situation}</div>
     </div>
-    ${story.tip ? `<div class="scene-tip tip-${story.last}">${story.tip}</div>` : ''}
+    ${story.tip ? `<div class="scene-tip tip-${tipClass(story.last)}">${story.tip}</div>` : ''}
     ${bottom}`;
 }
 
 function storyChoose(k){
   if(!story||story.done||story.used.includes(k)) return;
+  const c=story.choices[k];
   story.used.push(k);
-  story.tries++;
-  applyStoryReaction(story.choices[k].type);
+  story.myLine=c.text;
+  applyStoryReaction(c.type);
 }
 
 function applyStoryReaction(type, extraTip){
   const f=friendById(story.fid);
-  const r=reactFor(type,f,story.title);
+  const r=turnReact(type, f, story.title, story.low);
   story.mood=r.mood; story.bubble=r.text; story.last=type;
-  story.temp = type==='i' ? 100 : Math.max(0, Math.min(100, story.temp + r.delta));
-  story.tip  = STORY_TIPS[type] + (extraTip||'');
-  story.anim = type==='i' ? 'pop' : (type==='you' ? 'shake' : 'pop');
-  if(type==='i'){
-    story.done=true;
-    story.stars = story.tries<=1 ? 3 : story.tries===2 ? 2 : 1;
-    const p=storyProgress(), key=f.id+'|'+story.title;
-    const was=friendDone(f,p);
-    p[key]=Math.max(p[key]||0, story.stars);
-    saveStory(p);
-    story.newFriend = !was && friendDone(f,p);
-    launchParticles(story.stars===3?'gold':'normal');
-    checkNewBadge(); updateProgress();
-    if(story.newFriend) setTimeout(()=>showFriendCard(f.id), 1200);
-  } else if(type==='you') {
-    showToast('😣 '+f.call+'의 마음 온도가 내려갔어요');
+  story.temp = r.temp!=null ? r.temp : Math.max(0, Math.min(100, story.temp + (r.d||0)));
+  story.anim = ['you','blame','threat'].includes(type) ? 'shake' : 'pop';
+  const ok = !!OK_TYPES[type];
+  story.myMood = ok ? 'smile' : (['you','blame','threat'].includes(type) ? 'angry' : 'neutral');
+  if(ok){
+    const nt = nextTurn(story.turn, story.low);
+    if(nt){
+      story.tip = okTip(type, story.low) + (extraTip||'');
+      story.turn = nt; story.used = []; story.choices = turnChoices(nt, story.title, !story.low);
+    } else {
+      story.tip = STORY_TIPS.accept;
+      story.done = true; story.myMood='happy';
+      story.stars = story.wrong===0 ? 3 : story.wrong<=2 ? 2 : 1;
+      const p=storyProgress(), key=f.id+'|'+story.title;
+      const was=friendDone(f,p);
+      p[key]=Math.max(p[key]||0, story.stars);
+      saveStory(p);
+      story.newFriend = !was && friendDone(f,p);
+      launchParticles(story.stars===3?'gold':'normal');
+      checkNewBadge(); updateProgress();
+      if(story.newFriend){
+        const g=accFromFriend(f.id);
+        setTimeout(()=>{ showFriendCard(f.id); if(g) showToast(`🎁 새 꾸미기 아이템: ${g.name}`,3000); }, 1200);
+        if(storyFriendCount()>=6) setTimeout(()=>showToast('👑 왕관이 열렸어요! 내 캐릭터를 꾸며 봐요',3500), 4500);
+      }
+    }
+  } else {
+    story.wrong++;
+    story.tip = STORY_TIPS[type] + (extraTip||'');
+    if(['you','blame','threat'].includes(type)) showToast('😣 '+f.call+'의 마음 온도가 내려갔어요');
   }
   renderScene();
 }
 
 function storyWrite(){
-  if(!story||story.done) return;
+  if(!story||story.done||story.turn!==1) return;
   const text=(document.getElementById('story-write')?.value||'').trim();
   if(text.length<5){ showToast('친구에게 할 말을 써 주세요!'); return; }
-  story.draft=text; story.tries++;
+  story.draft=text; story.myLine=text;
   const sit=sitByTitle(story.title);
   const r=scoreAnswer(text, sit);
-  const mine=`<div style="margin-top:6px;font-size:.8rem;opacity:.85">내가 한 말: "${escHTML(text)}" · <b>${r.score}점</b></div>`;
-  if(r.score>=80){ applyStoryReaction('i', mine); return; }
+  const mine=`<div style="margin-top:6px;font-size:.8rem;opacity:.85">내가 쓴 말 점수: <b>${r.score}점</b></div>`;
+  if(r.score>=80){ story.draft=''; applyStoryReaction('i', mine); return; }
   const blame = r.tips.some(t=>t.startsWith('⚠️'));
   if(r.score>=50 && !blame){
-    const f=friendById(story.fid);
-    story.mood='neutral'; story.last='write'; story.anim='pop';
-    story.temp=Math.min(90, story.temp+15);
+    story.wrong++;
+    story.mood='neutral'; story.last='write'; story.anim='pop'; story.myMood='neutral';
+    story.temp=Math.min(50, story.temp+10);
     story.bubble='음… 무슨 말인지 조금 알 것 같아. 그런데 네 마음을 조금만 더 말해 줄래?';
     story.tip = STORY_TIPS.write + (r.tips[0]||'') + mine;
     renderScene(); return;
   }
-  applyStoryReaction(blame ? 'you' : 'vague', `<br>${escHTML(r.tips[0]||'')}`+mine);
+  story.wrong++;
+  const t = blame ? 'you' : 'vague';
+  const f=friendById(story.fid), rr=turnReact(t,f,story.title,story.low);
+  story.mood=rr.mood; story.bubble=rr.text; story.last=t; story.anim=blame?'shake':'pop';
+  story.myMood = blame?'angry':'neutral';
+  story.temp=Math.max(0,Math.min(100,story.temp+(rr.d||0)));
+  story.tip = STORY_TIPS[t] + `<br>${escHTML(r.tips[0]||'')}` + mine;
+  renderScene();
 }
 
 function showFriendCard(fid){
   const f=friendById(fid), p=storyProgress();
   const stars=f.titles.reduce((a,t)=>a+(p[f.id+'|'+t]||0),0);
+  const g=accFromFriend(f.id);
   document.getElementById('friend-modal-box').innerHTML = `
     <button class="modal-close" onclick="document.getElementById('friend-modal').classList.remove('open')">✕</button>
     <div class="fcard">
@@ -3092,6 +3410,8 @@ function showFriendCard(fid){
       <div style="background:#fff;border-radius:14px;padding:12px 14px;text-align:left;font-size:.88rem;line-height:1.65">
         <b>🔓 ${f.call}의 진짜 마음</b><br>${f.heart}
       </div>
+      ${g?`<div style="margin-top:10px;font-size:.84rem;font-weight:800">🎁 꾸미기 아이템 <b>‘${g.name}’</b>이 열렸어요!
+        <button class="btn-secondary" style="padding:5px 10px;font-size:.75rem;margin-left:4px" onclick="document.getElementById('friend-modal').classList.remove('open');renderAvatarMaker()">꾸미러 가기</button></div>`:''}
     </div>`;
   document.getElementById('friend-modal').classList.add('open');
   launchParticles('gold');
@@ -3405,7 +3725,7 @@ function endGame() {
 }
 
 /* =====================================================
-   📺 교실 TV 모드 (선생님용 · 큰 화면)
+   📺 교실 TV 모드 (선생님용 · 큰 화면 · 대화 3턴 · 실시간 투표)
 ===================================================== */
 let tv = null;
 let tvTimer = null;
@@ -3415,7 +3735,8 @@ function tvTempSave(v){ try{ localStorage.setItem('imsg_tv_temp', v); }catch(e){
 
 function openTV(){
   clearInterval(gameTimer); gameState=null;
-  tv = { stage:'setup', fid:'all', think:15, count:6, classTemp:tvTempLoad(), gain:0 };
+  if(typeof VS!=='undefined' && VS) closeVote();
+  tv = { stage:'setup', fid:'all', think:15, count:6, classTemp:tvTempLoad(), gain:0, voteOn:false, voteMsg:'' };
   document.getElementById('tv-overlay').classList.add('open');
   document.body.classList.add('tv-lock');
   renderTV();
@@ -3423,6 +3744,7 @@ function openTV(){
 function openTVFromHome(){ showPage('game'); openTV(); }
 function closeTV(){
   clearInterval(tvTimer);
+  voteStop();
   try{ speechSynthesis.cancel(); }catch(e){}
   if(document.fullscreenElement){ try{ document.exitFullscreen(); }catch(e){} }
   document.getElementById('tv-overlay')?.classList.remove('open');
@@ -3446,16 +3768,17 @@ function tvStart(){
     const f=friendById(tv.fid);
     list = f.titles.map(t=>({fid:f.id,title:t}));
   }
-  tv.list=list; tv.idx=0; tv.gain=0; tv.stage='play';
+  tv.list=list; tv.idx=0; tv.gain=0; tv.stage='play'; tv.lastOk=null;
+  tv.nonce = Math.random().toString(36).slice(2,7);
   tvScene();
 }
 function tvScene(){
   clearInterval(tvTimer);
   const cur=tv.list[tv.idx], f=friendById(cur.fid);
-  Object.assign(tv, { cur, choices:buildChoices(cur.title,true), used:[], mood:f.startMood,
+  Object.assign(tv, { cur, turn:1, wrong:0, temp:30, choices:turnChoices(1,cur.title,true), used:[], mood:f.startMood,
     bubble:STORY[cur.title].line, tip:'', last:null, solved:false, compare:false, anim:'pop',
     phase: tv.think>0 ? 'think' : 'choose', left: tv.think });
-  renderTV();
+  renderTV(); votePush();
   if(tv.phase==='think'){
     tvTimer=setInterval(()=>{
       if(!tv){ clearInterval(tvTimer); return; }
@@ -3472,32 +3795,51 @@ function tvPick(k){
   if(!c||tv.used.includes(k)) return;
   clearInterval(tvTimer); tv.phase='choose';
   tv.used.push(k);
-  const f=friendById(tv.cur.fid), r=reactFor(c.type,f,tv.cur.title);
-  tv.mood=r.mood; tv.bubble=r.text; tv.last=c.type; tv.tip=STORY_TIPS[c.type];
-  tv.anim = c.type==='you' ? 'shake' : 'pop';
-  if(c.type==='i'){
-    tv.solved=true;
-    const g = tv.used.length===1 ? 10 : 5;
-    tv.gain+=g; tv.classTemp+=g; tvTempSave(tv.classTemp);
-    launchParticles(tv.used.length===1?'gold':'normal');
+  const f=friendById(tv.cur.fid), r=turnReact(c.type,f,tv.cur.title,false);
+  tv.mood=r.mood; tv.bubble=r.text; tv.last=c.type;
+  tv.temp = r.temp!=null ? r.temp : Math.max(0, Math.min(100, tv.temp+(r.d||0)));
+  tv.anim = ['you','blame','threat'].includes(c.type) ? 'shake' : 'pop';
+  if(OK_TYPES[c.type]){
+    tv.lastOk = { base:`${tv.idx}-${tv.turn}-${tv.nonce}`, idx:k };
+    const nt=nextTurn(tv.turn,false);
+    if(nt){
+      tv.tip = okTip(c.type,false);
+      tv.turn=nt; tv.choices=turnChoices(nt,tv.cur.title,true); tv.used=[]; tv.compare=false;
+    } else {
+      tv.solved=true; tv.tip=STORY_TIPS.accept;
+      const g = tv.wrong===0 ? 10 : 5;
+      tv.gain+=g; tv.classTemp+=g; tvTempSave(tv.classTemp);
+      launchParticles(tv.wrong===0?'gold':'normal');
+    }
+  } else {
+    tv.wrong++; tv.tip=STORY_TIPS[c.type];
   }
-  renderTV();
+  renderTV(); votePush();
+}
+function tvPickTop(){
+  if(!tv||!VOTE.total) return;
+  let best=-1, bi=-1;
+  VOTE.counts.forEach((n,i)=>{ if(!tv.used.includes(i) && i<tv.choices.length && n>best){ best=n; bi=i; } });
+  if(bi>=0) tvPick(bi);
 }
 function tvCompare(){ if(!tv||tv.stage!=='play') return; tv.compare=!tv.compare; renderTV(); }
 function tvNext(){
   if(!tv) return;
   if(tv.idx < tv.list.length-1){ tv.idx++; tvScene(); }
-  else { clearInterval(tvTimer); tv.stage='end'; renderTV(); launchParticles('gold'); }
+  else { clearInterval(tvTimer); tv.stage='end'; renderTV(); votePush(); launchParticles('gold'); }
 }
 
 function renderTV(){
   const box=document.getElementById('tv-overlay');
   if(!box||!tv) return;
+  const voteTop = tv.voteOn && VOTE.room
+    ? `<span class="tv-pill code">📱 참여 코드 <b>${VOTE.room}</b></span>${tv.stage==='play'?`<span class="tv-pill" id="v-total">투표 ${VOTE.total}명</span>`:''}` : '';
   const top = `
     <div class="tv-top">
       <span class="tv-title">📺 교실 TV 모드</span>
       ${tv.stage==='play'?`<span class="tv-pill">${tv.idx+1} / ${tv.list.length}</span>`:''}
       <span class="tv-pill pink">💗 우리 반 마음 온도 ${tv.classTemp}℃</span>
+      ${voteTop}
       <span style="margin-left:auto;display:flex;gap:8px">
         <button class="tv-btn" onclick="tvFull()">⛶ 전체 화면</button>
         <button class="tv-btn" onclick="closeTV()">✕ 닫기</button>
@@ -3505,10 +3847,18 @@ function renderTV(){
     </div>`;
   let body='';
   if(tv.stage==='setup'){
+    const voteBox = tv.voteOn && VOTE.room ? `
+      <div class="vote-join-box">
+        <div>학생들은 <b>게임하기 → 📱 우리 반 투표 참여</b>에서 이 코드를 넣어요.</div>
+        <div class="vote-code">${VOTE.room}</div>
+        <div class="vote-url">${escHTML(voteJoinURL())}
+          <button class="tv-btn" style="padding:5px 10px;font-size:.85rem" onclick="voteCopyURL()">🔗 링크 복사</button></div>
+        <div style="font-size:.85rem;color:var(--ink-lt)">링크를 학급 게시판에 올리면 코드 없이 바로 들어와요. 학생 이름은 저장하지 않아요.</div>
+      </div>` : '';
     body = `
       <div class="tv-setup">
         <h2>📺 반 전체가 함께하는 나 전달법</h2>
-        <div style="color:var(--ink-md);line-height:1.7">교실 TV나 전자칠판에 띄우고, 학생들이 짝과 이야기한 뒤 손을 들어 답을 골라요.<br>선생님이 반에서 가장 많이 고른 답을 누르면 친구 캐릭터가 반응해요.</div>
+        <div style="color:var(--ink-md);line-height:1.7">교실 TV나 전자칠판에 띄우고, 학생들이 짝과 이야기한 뒤 손을 들거나 기기로 답을 골라요.<br>한 상황은 <b>① 내 마음 말하기 → ② 들어 주고 다시 말하기 → ③ 사과 받아 주기</b>로 이어져요.</div>
         <div class="lbl">① 어떤 친구의 이야기를 할까요?</div>
         <div class="tv-chips">
           <button class="tv-chip${tv.fid==='all'?' on':''}" onclick="tvSet('fid','all')">🎲 여러 친구 섞기</button>
@@ -3517,18 +3867,24 @@ function renderTV(){
         ${tv.fid==='all'?`
         <div class="lbl">② 몇 가지 상황을 할까요?</div>
         <div class="tv-chips">
-          ${[3,6,10,18].map(n=>`<button class="tv-chip${tv.count===n?' on':''}" onclick="tvSet('count',${n})">${n}개${n===6?' (약 10분)':''}</button>`).join('')}
+          ${[[2,''],[4,' (약 15분)'],[6,''],[10,'']].map(([n,t])=>`<button class="tv-chip${tv.count===n?' on':''}" onclick="tvSet('count',${n})">${n}개${t}</button>`).join('')}
         </div>`:''}
         <div class="lbl">${tv.fid==='all'?'③':'②'} 생각 시간 (짝과 이야기하기)</div>
         <div class="tv-chips">
           ${[[0,'없음'],[15,'15초'],[30,'30초']].map(([n,t])=>`<button class="tv-chip${tv.think===n?' on':''}" onclick="tvSet('think',${n})">${t}</button>`).join('')}
         </div>
+        <div class="lbl">${tv.fid==='all'?'④':'③'} 학생 기기로 투표 받기</div>
+        <div class="tv-chips">
+          <button class="tv-chip${tv.voteOn?'':' on'}" onclick="if(tv.voteOn)tvToggleVote()">✋ 손 들기로</button>
+          <button class="tv-chip${tv.voteOn?' on':''}" onclick="if(!tv.voteOn)tvToggleVote()">📱 학생 기기로 실시간 투표 ${tv.voteMsg?`<small>(${tv.voteMsg})</small>`:''}</button>
+        </div>
+        ${voteBox}
         <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
           <button class="tv-btn primary" style="font-size:1.15rem;padding:14px 28px" onclick="tvStart()">▶ 시작하기</button>
           <button class="tv-btn" onclick="tvFull()">⛶ 전체 화면으로</button>
         </div>
-        <div class="tv-keys">⌨️ 단축키: <b>1~4</b> 답 고르기 · <b>C</b> 모든 답 비교 · <b>→</b> 다음 상황 · <b>F</b> 전체 화면 · <b>Esc</b> 닫기<br>
-        💗 우리 반 마음 온도는 이 컴퓨터에 쌓여요. 한 번에 맞히면 +10℃, 다시 골라 맞히면 +5℃.
+        <div class="tv-keys">⌨️ 단축키: <b>1~4</b> 답 고르기 · <b>V</b> 가장 많이 고른 답 열기 · <b>C</b> 모든 답 비교 · <b>→</b> 다음 상황 · <b>F</b> 전체 화면 · <b>Esc</b> 닫기<br>
+        💗 우리 반 마음 온도는 이 컴퓨터에 쌓여요. 한 번도 틀리지 않고 화해하면 +10℃, 다시 골라 화해하면 +5℃.
         <a href="#" onclick="tvResetTemp();return false" style="color:var(--ink-lt);text-decoration:underline">0으로 바꾸기</a></div>
       </div>`;
   }
@@ -3540,7 +3896,7 @@ function renderTV(){
         <div style="font-size:1.3rem;font-weight:800;margin:10px 0 4px">오늘 우리 반 마음 온도 <span style="color:#FF6FA8">+${tv.gain}℃</span></div>
         <div style="color:var(--ink-md);font-size:1.05rem">누적 ${tv.classTemp}℃ · ${tv.list.length}가지 상황</div>
         <div style="margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-          <button class="tv-btn primary" onclick="tv.stage='setup';renderTV()">다시 하기</button>
+          <button class="tv-btn primary" onclick="tv.stage='setup';renderTV();votePush()">다시 하기</button>
           <button class="tv-btn" onclick="closeTV()">닫기</button>
         </div>
       </div>`;
@@ -3551,38 +3907,44 @@ function renderTV(){
       ? `🤝 ${f.call}와 화해했어요!`
       : tv.phase==='think'
         ? `🤔 짝과 이야기해 봐요 <span class="cd" id="tv-cd">${tv.left}</span>`
-        : (tv.used.length ? '🔁 다른 말을 골라 볼까요?' : '✋ 손을 들어 골라요!');
+        : (tv.used.length ? '🔁 다른 말을 골라 볼까요?' : (tv.voteOn ? '📱 기기로 골라요!' : '✋ 손을 들어 골라요!'));
     const compareHtml = tv.compare ? `
       <div class="tv-compare">
-        ${tv.choices.map(c=>{ const r=reactFor(c.type,f,tv.cur.title); return `
-          <div class="tv-cmp ${c.type}">${avatarSVG(f,r.mood)}
+        ${tv.choices.map(c=>{ const r=turnReact(c.type,f,tv.cur.title,false); return `
+          <div class="tv-cmp ${tipClass(c.type)}">${avatarSVG(f,r.mood)}
             <div><div class="t">${TYPE_LABEL[c.type]}</div>
             <div class="r">"${escHTML(c.text)}"<br>→ ${f.name}: ${escHTML(r.text)}</div></div>
           </div>`; }).join('')}
       </div>` : '';
+    const steps = [1,2,3].map(t=>`<span class="turn-step ${tv.solved||t<tv.turn?'done':t===tv.turn?'on':''}"><b>${t}</b>${TURN_LABEL[t].replace(/^[①②③]\s*/,'')}</span>`).join('<span class="turn-line"></span>');
+    const tot = VOTE.total||0;
     body = `
       <div class="tv-main">
         <div class="tv-left">
           <span class="scene-place" style="font-size:1rem">${sc.place}</span>
           <div class="scene-avatar ${tv.anim}" style="margin-top:8px">${avatarSVG(f,tv.mood)}</div>
           <div class="tv-name">${f.name} <span style="font-size:.6em;color:var(--ink-lt)">${f.trait}</span></div>
-          <div class="temp-wrap" style="margin-top:8px"><div class="temp-label" style="font-size:1rem"><span>💗 마음 온도</span><span>${tempEmoji(tv.solved?100:Math.max(0,30-tv.used.length*10))}</span></div>
-            <div class="temp-bar"><div class="temp-fill" style="width:${tv.solved?100:Math.max(5,30-tv.used.length*10)}%"></div></div></div>
+          <div class="temp-wrap" style="margin-top:8px"><div class="temp-label" style="font-size:1rem"><span>💗 마음 온도</span><span>${tempEmoji(tv.temp)} ${tv.temp}℃</span></div>
+            <div class="temp-bar"><div class="temp-fill" style="width:${Math.max(tv.temp,4)}%"></div></div></div>
           <div class="tv-bubble">${escHTML(tv.bubble)}</div>
         </div>
         <div class="tv-right">
+          <div class="turn-steps tv">${steps}</div>
           <div class="tv-sit">📌 ${sit.situation}</div>
-          <div class="tv-phase">${phase}</div>
+          <div class="tv-phase">${tv.solved?'':`<span class="tv-turn">${TURN_LABEL[tv.turn]}</span> `}${phase}</div>
           <div class="tv-opts">
             ${tv.choices.map((c,k)=>{
-              const usedCls = tv.used.includes(k) ? (c.type==='i'?' is-i':' is-wrong') : '';
-              return `<button class="tv-opt${usedCls}" onclick="tvPick(${k})" ${tv.used.includes(k)||tv.solved?'disabled':''}><span class="no">${k+1}</span><span>${escHTML(c.text)}</span></button>`;
+              const usedCls = tv.used.includes(k) ? ' is-wrong' : '';
+              const n = VOTE.counts[k]||0, pct = tot? Math.round(n/tot*100) : 0;
+              const vb = tv.voteOn && !tv.solved ? `<span class="vbar" id="vb-${k}" style="width:${pct}%"></span><span class="vcount" id="vc-${k}">${n}명</span>` : '';
+              return `<button class="tv-opt${usedCls}" onclick="tvPick(${k})" ${tv.used.includes(k)||tv.solved?'disabled':''}>${vb}<span class="no">${k+1}</span><span class="txt">${escHTML(c.text)}</span></button>`;
             }).join('')}
           </div>
-          ${tv.tip?`<div class="scene-tip tip-${tv.last} tv-tip">${tv.tip}</div>`:''}
+          ${tv.tip?`<div class="scene-tip tip-${tipClass(tv.last)} tv-tip">${tv.tip}</div>`:''}
           <div class="tv-ctrl">
+            ${tv.voteOn && !tv.solved ? `<button class="tv-btn primary" onclick="tvPickTop()">📊 가장 많이 고른 답 열기</button>` : ''}
             <button class="tv-btn" onclick="speak(tv.bubble+'. '+tv.choices.map((c,k)=>(k+1)+'번. '+c.text).join(' '))">🔊 읽어 주기</button>
-            <button class="tv-btn" onclick="tvCompare()">🔎 ${tv.compare?'비교 닫기':'모든 답 비교하기'}</button>
+            ${tv.solved?'':`<button class="tv-btn" onclick="tvCompare()">🔎 ${tv.compare?'비교 닫기':'모든 답 비교하기'}</button>`}
             ${tv.solved?`<button class="tv-btn primary" onclick="tvNext()">${tv.idx<tv.list.length-1?'다음 상황 ▶':'마무리 🎉'}</button>`:''}
           </div>
           ${compareHtml}
@@ -3600,11 +3962,220 @@ document.addEventListener('keydown', e=>{
   if(/^[1-4]$/.test(e.key)) tvPick(+e.key-1);
   else if(e.key==='ArrowRight' && tv.solved) tvNext();
   else if(e.key==='c'||e.key==='C') tvCompare();
+  else if(e.key==='v'||e.key==='V') tvPickTop();
   else if(e.key==='f'||e.key==='F') tvFull();
 });
 
+/* =====================================================
+   📱 실시간 투표 (Firebase Firestore · tvRooms 컬렉션)
+   tvRooms/{코드}            : 선생님 화면의 현재 문제(보기·진행 상태)
+   tvRooms/{코드}/votes/{기기} : 학생 기기별 선택 (이름 등 개인정보는 저장하지 않음)
+===================================================== */
+const VOTE = { room:null, key:null, unsub:null, counts:[0,0,0,0], total:0, busy:false };
+function fbOK(){ return !!(window._db && window._fbModules && window._fbModules.onSnapshot); }
+function waitFB(ms){
+  return new Promise(res=>{ const t0=Date.now(); (function chk(){ if(fbOK()) return res(true); if(Date.now()-t0>(ms||5000)) return res(false); setTimeout(chk,200); })(); });
+}
+function devId(){
+  let d=''; try{ d=localStorage.getItem('imsg_dev')||''; }catch(e){}
+  if(!d){ d=Math.random().toString(36).slice(2,10)+Date.now().toString(36); try{ localStorage.setItem('imsg_dev',d); }catch(e){} }
+  return d;
+}
+function voteJoinURL(){ return location.origin + location.pathname + '?room=' + VOTE.room; }
+function voteCopyURL(){
+  const u=voteJoinURL();
+  try{ navigator.clipboard.writeText(u).then(()=>showToast('🔗 참여 링크를 복사했어요'), ()=>showToast(u,4000)); }catch(e){ showToast(u,4000); }
+}
+async function voteCreateRoom(){
+  const F=window._fbModules;
+  for(let t=0;t<6;t++){
+    const code=String(Math.floor(1000+Math.random()*9000));
+    const ref=F.doc(window._db,'tvRooms',code);
+    const s=await F.getDoc(ref);
+    const d=s.exists()?s.data():null;
+    const stale = d && (d.closed || (Date.now() - (d.updatedAt?.toMillis?.()||0)) > 6*3600*1000);
+    if(!d || stale){
+      await F.setDoc(ref, { stage:'setup', open:false, closed:false, key:'wait', base:'wait', options:[], used:[],
+        friend:'', situation:'', turnLabel:'', lastOk:null, updatedAt:F.Timestamp.now() });
+      return code;
+    }
+  }
+  throw new Error('참여 코드를 만들지 못했어요');
+}
+async function tvToggleVote(){
+  if(!tv) return;
+  if(tv.voteOn){ voteStop(); tv.voteOn=false; renderTV(); return; }
+  if(VOTE.busy) return;
+  VOTE.busy=true; tv.voteMsg='연결 중…'; renderTV();
+  const ok=await waitFB(4000);
+  if(!tv){ VOTE.busy=false; return; }
+  if(!ok){
+    showToast('⚠️ 실시간 투표 서버에 연결할 수 없어요. 손 들기로 진행해 주세요.',3500);
+  } else {
+    try{ VOTE.room=await voteCreateRoom(); tv.voteOn=true; votePush(); }
+    catch(e){ console.warn(e); showToast('⚠️ 투표 방을 만들 수 없어요. Firebase 보안 규칙(tvRooms)을 확인해 주세요.',4000); }
+  }
+  VOTE.busy=false; if(tv){ tv.voteMsg=''; renderTV(); }
+}
+function voteStop(){
+  try{ VOTE.unsub && VOTE.unsub(); }catch(e){}
+  VOTE.unsub=null;
+  if(VOTE.room && fbOK()){
+    const F=window._fbModules;
+    F.setDoc(F.doc(window._db,'tvRooms',VOTE.room), { closed:true, open:false, updatedAt:F.Timestamp.now() }, {merge:true}).catch(()=>{});
+  }
+  VOTE.room=null; VOTE.key=null; VOTE.counts=[0,0,0,0]; VOTE.total=0;
+}
+function votePush(){
+  if(!tv || !tv.voteOn || !VOTE.room || !fbOK()) return;
+  const F=window._fbModules;
+  const data = { stage:tv.stage, closed:false, updatedAt:F.Timestamp.now(), lastOk:tv.lastOk||null };
+  let key='wait';
+  if(tv.stage==='play'){
+    const f=friendById(tv.cur.fid);
+    const base=`${tv.idx}-${tv.turn}-${tv.nonce}`;
+    key = tv.solved ? 'done-'+base : `${base}-${tv.used.length}`;
+    Object.assign(data, { open:!tv.solved, key, base, options:tv.choices.map(c=>c.text), used:tv.used,
+      friend:f.name, situation:sitByTitle(tv.cur.title).situation, turnLabel:TURN_LABEL[tv.turn], solved:tv.solved });
+  } else {
+    Object.assign(data, { open:false, key, base:'wait', options:[], used:[] });
+  }
+  F.setDoc(F.doc(window._db,'tvRooms',VOTE.room), data, {merge:true}).catch(e=>console.warn('투표 상태 저장 실패', e));
+  if(key!==VOTE.key){ VOTE.key=key; voteSubscribe(key); }
+}
+function voteSubscribe(key){
+  try{ VOTE.unsub && VOTE.unsub(); }catch(e){}
+  VOTE.unsub=null; VOTE.counts=[0,0,0,0]; VOTE.total=0; voteBars();
+  if(key==='wait' || key.startsWith('done-')) return;
+  const F=window._fbModules;
+  const q=F.query(F.collection(window._db,'tvRooms',VOTE.room,'votes'), F.where('key','==',key));
+  VOTE.unsub = F.onSnapshot(q, snap=>{
+    if(VOTE.key!==key) return;
+    const c=[0,0,0,0];
+    snap.forEach(d=>{ const v=d.data().choice; if(v>=0&&v<4) c[v]++; });
+    VOTE.counts=c; VOTE.total=snap.size; voteBars();
+  }, e=>console.warn('투표 받기 실패', e));
+}
+function voteBars(){
+  const tot=VOTE.total||0;
+  for(let k=0;k<4;k++){
+    const n=VOTE.counts[k]||0, b=document.getElementById('vb-'+k), c=document.getElementById('vc-'+k);
+    if(b) b.style.width=(tot?Math.round(n/tot*100):0)+'%';
+    if(c) c.textContent=n+'명';
+  }
+  const t=document.getElementById('v-total'); if(t) t.textContent='투표 '+tot+'명';
+}
+
+/* ─ 학생 기기 화면 ─ */
+let VS = null;
+function openVoteJoin(code){
+  if(tv) closeTV();
+  VS = { code:code||'', room:null, unsub:null, hist:{}, mine:null, state:'input', err:'' };
+  document.getElementById('vote-overlay').classList.add('open');
+  document.body.classList.add('tv-lock');
+  renderVote();
+  if(code) voteJoin(code);
+}
+function closeVote(){
+  try{ VS && VS.unsub && VS.unsub(); }catch(e){}
+  VS=null;
+  document.getElementById('vote-overlay')?.classList.remove('open');
+  if(!tv) document.body.classList.remove('tv-lock');
+}
+async function voteJoin(code){
+  if(!VS) return;
+  code=String(code||'').trim();
+  if(!/^\d{4}$/.test(code)){ VS.err='숫자 4자리 참여 코드를 넣어 주세요.'; renderVote(); return; }
+  VS.code=code; VS.state='joining'; VS.err=''; renderVote();
+  const ok=await waitFB(6000);
+  if(!VS) return;
+  if(!ok){ VS.state='input'; VS.err='투표 서버에 연결할 수 없어요. 인터넷 연결을 확인해 주세요.'; renderVote(); return; }
+  const F=window._fbModules, ref=F.doc(window._db,'tvRooms',code);
+  try{
+    const s=await F.getDoc(ref);
+    if(!s.exists() || s.data().closed){ VS.state='input'; VS.err='없는 코드예요. 선생님 화면의 코드를 다시 확인해 주세요.'; renderVote(); return; }
+  }catch(e){ VS.state='input'; VS.err='들어갈 수 없어요. 선생님께 알려 주세요.'; renderVote(); return; }
+  VS.state='in';
+  VS.unsub=F.onSnapshot(ref, s=>{ if(!VS) return; VS.room=s.exists()?s.data():null; renderVote(); }, ()=>{ if(VS){ VS.err='연결이 끊겼어요.'; renderVote(); } });
+}
+function studentVote(k){
+  const r=VS && VS.room;
+  if(!r || !r.open || (r.used||[]).includes(k)) return;
+  const F=window._fbModules;
+  VS.mine={ key:r.key, choice:k }; VS.hist[r.base]=k;
+  F.setDoc(F.doc(window._db,'tvRooms',VS.code,'votes',devId()), { key:r.key, choice:k, at:F.Timestamp.now() })
+    .then(()=>{}, ()=>showToast('⚠️ 투표가 전송되지 않았어요. 다시 눌러 주세요.'));
+  try{ navigator.vibrate && navigator.vibrate(30); }catch(e){}
+  renderVote();
+}
+function renderVote(){
+  const box=document.getElementById('vote-overlay');
+  if(!box || !VS) return;
+  const me=meFig();
+  let body='';
+  if(VS.state!=='in'){
+    body = `
+      <div class="vote-card">
+        <div style="font-size:1.1rem;font-weight:900;margin-bottom:6px">선생님 화면의 참여 코드를 넣어요</div>
+        <input class="vote-input" id="vote-code" inputmode="numeric" maxlength="4" placeholder="0000" value="${escHTML(VS.code)}"
+          onkeydown="if(event.key==='Enter')voteJoin(this.value)">
+        <button class="btn-primary" style="width:100%;justify-content:center;margin-top:10px" onclick="voteJoin(document.getElementById('vote-code').value)">${VS.state==='joining'?'들어가는 중…':'참여하기 🙋'}</button>
+        ${VS.err?`<div class="vote-err">${escHTML(VS.err)}</div>`:''}
+        <div style="font-size:.75rem;color:var(--ink-lt);margin-top:10px">이름은 저장하지 않아요. 내 캐릭터는 이 기기에서만 보여요.</div>
+      </div>`;
+  } else {
+    const r=VS.room;
+    let banner='';
+    if(r && r.lastOk && VS.hist[r.lastOk.base]!==undefined && VS.lastShown!==r.lastOk.base+'|'+r.key){
+      const good = VS.hist[r.lastOk.base]===r.lastOk.idx;
+      banner = `<div class="vote-banner ${good?'good':''}">${good?'🎉 방금 문제, 나도 맞혔어요!':`💡 방금 문제는 ${r.lastOk.idx+1}번이 좋은 답이었어요.`}</div>`;
+    }
+    if(!r || r.closed){
+      body = `<div class="vote-card"><div style="font-size:2rem">👋</div><b>투표가 끝났어요. 수고했어요!</b></div>`;
+    } else if(r.stage==='end'){
+      body = banner + `<div class="vote-card"><div style="font-size:2rem">🎉</div><b>오늘 활동 끝! 모두 화해했어요.</b></div>`;
+    } else if(r.stage!=='play' || !(r.options||[]).length){
+      body = banner + `<div class="vote-card"><div class="vote-wait">⏳</div><b>선생님이 시작하기를 기다리는 중…</b><div style="font-size:.8rem;color:var(--ink-lt);margin-top:4px">참여 코드 ${VS.code}</div></div>`;
+    } else {
+      const voted = VS.mine && VS.mine.key===r.key;
+      body = banner + `
+        <div class="vote-q">
+          <div class="vote-friend">👤 ${escHTML(r.friend)} · <b>${escHTML(r.turnLabel||'')}</b></div>
+          <div class="vote-sit">📌 ${escHTML(r.situation)}</div>
+          <div class="vote-hint">${r.open ? (voted?'✅ 투표했어요! 바꾸고 싶으면 다른 답을 눌러요.':'👀 선생님 화면을 보고, 나라면 뭐라고 말할지 골라요!') : '🤝 화해했어요! 선생님 화면을 봐요.'}</div>
+          <div class="vote-opts">
+            ${r.options.map((t,k)=>{
+              const used=(r.used||[]).includes(k);
+              const mine=voted && VS.mine.choice===k;
+              return `<button class="vote-opt${mine?' mine':''}" ${used||!r.open?'disabled':''} onclick="studentVote(${k})"><span class="no">${k+1}</span><span>${escHTML(t)}</span></button>`;
+            }).join('')}
+          </div>
+        </div>`;
+    }
+  }
+  box.innerHTML = `
+    <div class="vote-top"><span>📱 우리 반 투표${VS.state==='in'?' · 코드 '+VS.code:''}</span>
+      <button class="tv-btn" onclick="closeVote()">✕ 나가기</button></div>
+    <div class="vote-body">
+      <div class="vote-me">${avatarSVG(me,'smile')}<b>${escHTML(me.name)}</b></div>
+      ${body}
+    </div>`;
+}
+
+/* 참여 링크(?room=1234)로 들어오면 바로 투표 화면을 엽니다 */
+(function(){
+  let r='';
+  try{ r=(new URLSearchParams(location.search).get('room')||'').trim(); }catch(e){}
+  if(!/^\d{4}$/.test(r)) return;
+  try{ history.replaceState({page:'home'},'',location.pathname); }catch(e){}
+  const go=()=>setTimeout(()=>{ showPage('game'); openVoteJoin(r); }, 100);
+  if(document.readyState==='loading') window.addEventListener('DOMContentLoaded', go); else go();
+})();
+
 window.openTV=openTV; window.openTVFromHome=openTVFromHome; window.closeTV=closeTV; window.tvFull=tvFull;
-window.tvSet=tvSet; window.tvStart=tvStart; window.tvPick=tvPick; window.tvCompare=tvCompare; window.tvNext=tvNext; window.tvResetTemp=tvResetTemp;
+window.tvSet=tvSet; window.tvStart=tvStart; window.tvPick=tvPick; window.tvPickTop=tvPickTop; window.tvCompare=tvCompare;
+window.tvNext=tvNext; window.tvResetTemp=tvResetTemp; window.tvToggleVote=tvToggleVote; window.voteCopyURL=voteCopyURL;
+window.openVoteJoin=openVoteJoin; window.closeVote=closeVote; window.voteJoin=voteJoin; window.studentVote=studentVote;
 
 
 /* ─ 랭킹 등록 ─ */
