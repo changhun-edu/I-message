@@ -851,6 +851,66 @@ button.compare-card.on{box-shadow:0 0 0 3px rgba(0,0,0,.08);transform:scale(1.02
 .mini-bubble,.react-bubble,.ox-bubble,.scene-bubble{border-radius:16px}
 .scene-bubble.me{border-radius:16px}
 .mini-sit,.cp-cap{color:var(--ink)}
+/* ===== v5: 연습하기 (문장 틀 · 한 칸씩 · 장면) ===== */
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;flex-shrink:0}
+.d-a{background:#F08C00}.d-f{background:#1C7ED6}.d-w{background:#7048E8}
+.lamp .dot{margin-right:4px}
+#practice-container,#apply-card-container{max-width:720px;margin-left:auto;margin-right:auto}
+.pr-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.pr-dots{display:flex;gap:5px;flex-wrap:wrap}
+.pdot{width:30px;height:30px;border-radius:50%;border:2px solid var(--border);background:#fff;font-size:.75rem;font-weight:800;color:var(--ink-lt)}
+.pdot.done{background:var(--mint-lt);border-color:var(--mint);color:var(--mint-dk)}
+.pdot.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.pr-nav{display:flex;gap:6px}
+.pr-nb{padding:6px 12px;font-size:.8rem}
+.pr-title{font-size:.95rem;margin-bottom:10px;color:var(--ink-md)}
+.pr-title b{color:var(--ink)}
+.mini-scene{background:linear-gradient(180deg,#EAF6FF,#FFFDF3);border-radius:16px;padding:0;overflow:hidden;margin-bottom:14px}
+.ms-cap{background:#1A2535;color:#fff;font-size:.88rem;font-weight:700;padding:8px 12px;display:flex;align-items:center;gap:8px;line-height:1.5}
+.ms-cap b{color:#FFD43B;white-space:nowrap}
+.ms-cap span{flex:1}
+.ms-cap .say-btn{background:rgba(255,255,255,.16);color:#fff}
+.ms-stage{display:flex;align-items:flex-end;gap:10px;padding:14px 12px 10px}
+.ms-who{position:relative;display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.ms-who .ava{width:84px;height:84px}
+.ms-stick{position:absolute;top:-4px;right:-8px;font-size:1.35rem;animation:mascot-float 2s ease-in-out infinite}
+.ms-bub{flex:1;position:relative;background:#fff;border:2px solid #1A2535;border-radius:14px;padding:9px 12px;font-weight:800;font-size:.92rem;line-height:1.55;margin-bottom:26px}
+.ms-bub::before{content:'';position:absolute;left:-8px;bottom:12px;width:12px;height:12px;background:#fff;border-left:2px solid #1A2535;border-bottom:2px solid #1A2535;transform:rotate(45deg)}
+.ms-gap{flex:1}
+.ms-me{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.ms-me .ava{width:70px;height:70px}
+.ms-think{font-size:.72rem;font-weight:800;color:var(--ink-md);background:#fff;border:1.5px dashed #ADB5BD;border-radius:12px;padding:3px 8px;margin-bottom:4px;white-space:nowrap}
+.frame{display:flex;flex-wrap:wrap;align-items:center;gap:6px 3px;background:#FFFDF3;border:2px solid #FFE8A3;border-radius:16px;padding:14px 12px;margin-bottom:12px}
+.fslot{min-height:42px;padding:7px 12px;border-radius:10px;border:2px dashed;background:#fff;font-weight:800;font-size:.98rem;color:var(--ink);text-align:left;transition:all .2s;font-family:inherit;line-height:1.45}
+.fs-a{border-color:#F59F00}.fs-f{border-color:#4DABF7}.fs-w{border-color:#9775FA}
+.fslot.filled{border-style:solid;animation:ava-pop .35s ease}
+.fs-a.filled{background:#FFF0DB;color:#B35C00}.fs-f.filled{background:#E3F0FF;color:#1864AB}.fs-w.filled{background:#F0EAFF;color:#5F3DC4}
+.fslot.active{box-shadow:0 0 0 4px rgba(255,212,59,.6)}
+.fs-ph{display:inline-flex;align-items:center;color:var(--ink-lt);font-weight:700;font-size:.85rem}
+.fj{font-weight:900;font-size:1.15rem;color:var(--ink-md);margin-right:2px}
+.pick-area{border-radius:16px;padding:12px;margin-bottom:12px;border:2px solid;animation:mood-fade .25s ease}
+.pa-a{background:#FFF8EC;border-color:#FFD8A8}.pa-f{background:#F3F8FF;border-color:#A5D8FF}.pa-w{background:#F7F3FF;border-color:#D0BFFF}
+.pa-steps{display:flex;gap:5px;margin-bottom:8px}
+.pa-steps i{width:24px;height:6px;border-radius:4px;background:#DEE2E6}
+.pa-steps i.ok{background:var(--mint)}.pa-steps i.on{background:var(--ink)}
+.pa-q{display:flex;flex-wrap:wrap;align-items:center;font-weight:900;font-size:.98rem;margin-bottom:10px}
+.pa-q small{flex-basis:100%;font-weight:600;font-size:.76rem;color:var(--ink-md);margin-top:3px}
+.pa-cards{display:flex;flex-direction:column;gap:8px}
+.pcard{text-align:left;padding:12px 14px;border-radius:12px;border:2px solid #fff;background:#fff;font-weight:700;font-size:.95rem;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.07);transition:all .15s;font-family:inherit}
+.pcard:hover{transform:translateX(3px)}
+.pc-a.on{border-color:#F59F00}.pc-f.on{border-color:#4DABF7}.pc-w.on{border-color:#9775FA}
+.mini-link{margin-top:8px;border:none;background:none;color:var(--ink-md);font-weight:800;font-size:.8rem;text-decoration:underline;font-family:inherit}
+.edit-in{width:100%;padding:10px 12px;border-radius:10px;border:2px solid var(--border);font-size:.95rem;font-family:inherit;outline:none}
+.edit-in:focus{border-color:var(--ink-md)}
+.pick-done{background:var(--mint-lt);border-radius:14px;padding:12px 14px;font-weight:800;font-size:.92rem;color:#0F6B4B;margin-bottom:12px}
+.pick-done span{display:block;font-weight:600;font-size:.8rem;margin-top:3px}
+.btn-primary:disabled{background:#CED4DA;cursor:not-allowed;transform:none}
+.hint-box{background:#FFF9DB;border:1.5px dashed #FAB005;border-radius:12px;padding:9px 12px;font-size:.88rem;margin:0 0 8px}
+.word-help{margin-top:8px;font-size:.84rem}
+.word-help summary{cursor:pointer;font-weight:800;color:var(--ink-md);margin-bottom:8px}
+.fb-tips .dot{vertical-align:0}
+@media(max-width:480px){ .ms-who .ava{width:70px;height:70px} .ms-me .ava{width:58px;height:58px} .ms-think{display:none} }
+
 
 
 /* ===== 대화 단계 표시 ===== */
@@ -4099,13 +4159,12 @@ function segParts(text){
 function segObj(text){ const o={a:'',f:'',w:''}; segParts(text).forEach(([k,t])=>{ if(k) o[k]=(o[k]?o[k]+' ':'')+t; }); return o; }
 const HL_TAG = { a:'행동', f:'감정', w:'바라는 점' };
 function colorize(text, tags){ return segParts(text).map(([k,t])=>k?`<span class="hl hl-${k}">${tags?`<small class="hl-tag">${HL_TAG[k]}</small>`:''}${escHTML(t)}</span>`:`<span>${escHTML(t)}</span>`).join(' '); }
-function colorLegend(){ return `<div class="legend"><span class="hl hl-a">🟧 행동</span><span class="hl hl-f">🟦 감정</span><span class="hl hl-w">🟪 바라는 점</span></div>`; }
+function colorLegend(){ return `<div class="legend"><span class="hl hl-a">행동</span><span class="hl hl-f">감정</span><span class="hl hl-w">바라는 점</span></div>`; }
 function partsOf(r){ return { a:r.feedbackLines.some(l=>l.includes('행동')), f:r.feedbackLines.some(l=>l.includes('감정')), w:r.feedbackLines.some(l=>l.includes('바라는')), blame:r.tips.some(t=>t.startsWith('⚠️')) }; }
 function lampsHTML(p){
   p=p||{};
-  return `<div class="lamps"><span class="lamp la${p.a?' on':''}">🟧 행동</span><span class="lamp lf${p.f?' on':''}">🟦 감정</span><span class="lamp lw${p.w?' on':''}">🟪 바라는 점</span>${p.blame?'<span class="lamp lx on">⚠️ 탓하는 말</span>':''}</div>`;
+  return `<div class="lamps"><span class="lamp la${p.a?' on':''}"><i class="dot d-a"></i>행동</span><span class="lamp lf${p.f?' on':''}"><i class="dot d-f"></i>감정</span><span class="lamp lw${p.w?' on':''}"><i class="dot d-w"></i>바라는 점</span>${p.blame?'<span class="lamp lx on">⚠️ 탓하는 말</span>':''}</div>`;
 }
-
 /* ─ 효과음 (끄기 가능) ─ */
 let _ac=null;
 function isMuted(){ try{ return localStorage.getItem('imsg_mute')==='1'; }catch(e){ return false; } }
@@ -4155,12 +4214,15 @@ function friendForText(text, seed){
   return FRIENDS[String(seed||text).length % FRIENDS.length];
 }
 function friendForSit(item){ return FRIENDS.find(f=>f.titles.includes(item.title)) || friendForText(item.situation, item.title); }
+const FRIEND_STICK = { doyun:'😜', seojun:'💨', harin:'📖', jia:'📋', minho:'💤', yerin:'📱' };
 function sceneMini(f, situation, line, place){
+  const me=meFig();
   return `<div class="mini-scene">
-    ${place?`<span class="scene-place">${place}</span>`:''}
-    <div class="mini-stage">
-      <div class="mini-ava">${avatarSVG(f, f.startMood)}<b>${f.name}</b></div>
-      <div class="mini-bubble">${line?`<div class="mini-line">${escHTML(line)}</div>`:''}<div class="mini-sit">📌 ${escHTML(situation)}</div>${sayBtn((line?line+' ':'')+situation)}</div>
+    <div class="ms-cap">${place?`<b>${place}</b>`:'<b>📍 상황</b>'}<span>${escHTML(situation)}</span>${sayBtn((line?line+' ':'')+situation)}</div>
+    <div class="ms-stage">
+      <div class="ms-who">${avatarSVG(f, line?f.startMood:'neutral')}<span class="ms-stick">${FRIEND_STICK[f.id]||''}</span><span class="cp-tag fr">${f.name}</span></div>
+      ${line?`<div class="ms-bub">${escHTML(line)}</div>`:'<div class="ms-gap"></div>'}
+      <div class="ms-me"><div class="ms-think">어떻게 말하지? 🤔</div>${avatarSVG({...me,isMe:false},'neutral')}<span class="cp-tag me">나</span></div>
     </div></div>`;
 }
 /* 채점 결과 = 친구 반응 */
@@ -4199,128 +4261,203 @@ function liveCheck(kind, id){
 /* =====================================================
    ✏️ 연습하기 — 저학년 카드 조립 · 중학년 카드 고쳐 쓰기 · 고학년 실시간 형광펜
 ===================================================== */
-const TRAP_CARD = { a:['너 때문에','넌 맨날 그러잖아.'], f:['너 진짜 나빠.','넌 정말 이기적이야.'], w:['다시는 하지 마, 알았지?','선생님한테 다 이를 거야.'] };
-const SLOT_NAME = { a:'🟧 행동', f:'🟦 감정', w:'🟪 바라는 점' };
-const SLOT_ASK  = { a:'🟧 어떤 일이 있었나요?', f:'🟦 내 기분은 어땠나요?', w:'🟪 어떻게 해 주면 좋을까요?' };
+const TRAP_CARD = { a:['너 때문에','넌 맨날 그러잖아'], f:['너 진짜 나빠','넌 정말 이기적이야'], w:['다시는 하지 마, 알았지?','선생님한테 다 이를 거야'] };
+const DOT = k => `<i class="dot d-${k}"></i>`;
+const SLOT_NAME  = { a:DOT('a')+'행동', f:DOT('f')+'감정', w:DOT('w')+'바라는 점' };
+const SLOT_PLAIN = { a:'행동', f:'감정', w:'바라는 점' };
+const SLOT_ASK   = { a:'어떤 일이 있었나요?', f:'내 기분은 어땠나요?', w:'어떻게 해 주면 좋을까요?' };
+const SLOT_HELP  = { a:'평가하지 말고, 눈에 보인 일만 말해요', f:'친구에 대한 생각 말고, 내 마음 낱말을 골라요', w:'명령하지 말고, 부드럽게 부탁해요' };
+/* 중학년: 칸마다 [정답, 함정1, 함정2] — 함정은 고든 이론의 구별(관찰/평가, 감정/생각, 부탁/명령)을 묻는다 */
+const MID_CARDS = {
+  p8:  { a:['모둠활동에서 나 혼자 자료를 찾을 때',['네가 게으름 피울 때','eval'],['넌 항상 아무것도 안 할 때','exag']],
+         f:['나는 힘들고 지쳐',['나는 네가 이기적이라고 느껴','think'],['뭐, 괜찮아','hide']],
+         w:['역할을 나눠서 같이 해 줬으면 해',['지금 당장 해!','order'],['계속 안 하면 선생님께 다 이를 거야, 알았지?','threat']] },
+  p9:  { a:['네가 나를 그 별명으로 부를 때',['네가 나를 못되게 놀릴 때','eval'],['넌 맨날 나만 놀릴 때','exag']],
+         f:['나는 창피하고 속상해',['나는 네가 못됐다고 느껴','think'],['그냥 웃고 넘길게','hide']],
+         w:['내 이름으로 불러 줬으면 해',['다시는 부르지 마!','order'],['또 그러면 너도 별명 지어 줄 거야','threat']] },
+  p10: { a:['내가 발표할 때 네가 장난을 치면',['네가 일부러 내 발표를 방해할 때','eval'],['넌 매번 내 발표를 망칠 때','exag']],
+         f:['나는 집중이 안 돼서 당황스러워',['나는 네가 나를 무시한다고 느껴','think'],['아무렇지도 않아','hide']],
+         w:['발표할 때는 조용히 들어 줬으면 해',['조용히 해!','order'],['한 번만 더 하면 선생님께 말할 거야','threat']] },
+  p11: { a:['네가 선생님께 내 일을 부풀려 말했을 때',['네가 선생님께 일부러 거짓말로 나를 모함했을 때','eval'],['넌 항상 고자질만 할 때','exag']],
+         f:['나는 억울하고 속상했어',['나는 네가 거짓말쟁이라고 느껴','think'],['이제 상관없어','hide']],
+         w:['있었던 일 그대로 말해 줬으면 해',['당장 선생님께 사실대로 말해!','order'],['너도 똑같이 당해 봐야 해','threat']] },
+  p12: { a:['내가 의견을 말했는데 바로 넘어가면',['네가 내 말을 무시할 때','eval'],['넌 한 번도 내 말을 안 들을 때','exag']],
+         f:['나는 서운하고 속상해',['나는 네가 잘난 척한다고 느껴','think'],['됐어, 난 말 안 할래','hide']],
+         w:['내 의견도 한 번 들어 봐 줬으면 해',['내 말대로 해!','order'],['계속 그러면 나 이제 모둠에서 빠질 거야','threat']] },
+  p13: { a:['네가 허락 없이 내 일기장을 읽었을 때',['네가 몰래 내 비밀을 훔쳐보는 나쁜 짓을 했을 때','eval'],['넌 늘 내 물건을 뒤질 때','exag']],
+         f:['나는 부끄럽고 배신당한 기분이었어',['나는 네가 예의가 없다고 느껴','think'],['뭐, 별거 아니야','hide']],
+         w:['내 물건은 허락받고 봐 줬으면 해',['다시는 손대지 마!','order'],['또 그러면 나도 네 비밀을 다 소문낼 거야','threat']] },
+  p14: { a:['내가 싫다고 했는데 계속 먹으라고 하면',['네가 싫다는 나를 계속 괴롭히고 있을 때','eval'],['넌 맨날 억지로 시킬 때','exag']],
+         f:['나는 불편하고 당황스러워',['나는 네가 나를 무시한다고 느껴','think'],['알았어, 그냥 먹을게','hide']],
+         w:['내가 싫다고 하면 그만해 줬으면 해',['그만하라고!','order'],['또 그러면 너랑 밥 안 먹을 거야','threat']] }
+};
+const TRAP_INFO = {
+  trap:  '친구를 탓하는 말이에요.',
+  other: '이 상황과 맞지 않는 말이에요.',
+  hide:  '진짜 기분을 숨겼어요. 솔직한 감정을 말해요.',
+  eval:  '행동이 아니라 친구를 평가하는 말이에요. 눈에 보인 일만 말해요.',
+  exag:  '"항상·맨날"은 과장이에요. 이번에 있었던 일만 말해요.',
+  think: '"~라고 느껴"로 끝나지만 사실은 친구에 대한 생각이에요. 내 기분 낱말을 써요.',
+  order: '명령이에요. "~해 줬으면 해"처럼 부드럽게 부탁해요.',
+  threat:'협박이에요. 겁을 주면 친구는 마음을 닫아요.'
+};
+const BLAMEY = ['trap','eval','exag','think','order','threat'];
 const practiceBlocks = {};
+const practiceHintLv = {};
+const noDot = t => String(t||'').trim().replace(/[.!]+$/,'');
 function practiceLevelOf(id){ return Object.keys(PRACTICE_DATA).find(k=>PRACTICE_DATA[k].some(d=>d.id===id)) || practiceLevel; }
+
 function blockCards(item){
   if(practiceBlocks[item.id]) return practiceBlocks[item.id];
-  const lv=practiceLevelOf(item.id);
-  const seg=segObj(item.model);
-  const others=shuffleArr(PRACTICE_DATA[lv].filter(x=>x.id!==item.id).map(x=>segObj(x.model)));
-  const mk=k=>{
-    if(k==='f') return shuffleArr([{t:seg[k],ok:'ok'},{t:pickOne(TRAP_CARD.f),ok:'trap'},{t:pickOne(['괜찮아, 아무렇지도 않아.','몰라, 그냥 그래.']),ok:'hide'}]);
-    const other=(others.find(o=>o[k] && o[k]!==seg[k])||{})[k];
-    return shuffleArr([{t:seg[k],ok:'ok'},{t:pickOne(TRAP_CARD[k]),ok:'trap'},{t:other||TRAP_CARD[k][1],ok:other?'other':'trap'}]);
-  };
-  return practiceBlocks[item.id]={ a:mk('a'), f:mk('f'), w:mk('w'), sel:{}, txt:{} };
+  const lv=practiceLevelOf(item.id), M=MID_CARDS[item.id];
+  let B;
+  if(lv==='mid' && M){
+    const mk=k=>shuffleArr([{t:M[k][0],ok:'ok'},{t:M[k][1][0],ok:M[k][1][1]},{t:M[k][2][0],ok:M[k][2][1]}]);
+    B={ a:mk('a'), f:mk('f'), w:mk('w'), model:`${M.a[0]}, ${M.f[0]}. ${M.w[0]}.` };
+  } else {
+    const seg=segObj(item.model);
+    const others=shuffleArr(PRACTICE_DATA[lv].filter(x=>x.id!==item.id).map(x=>segObj(x.model)));
+    const mk=k=>{
+      if(k==='f') return shuffleArr([{t:seg[k],ok:'ok'},{t:pickOne(TRAP_CARD.f),ok:'trap'},{t:pickOne(['괜찮아, 아무렇지도 않아','몰라, 그냥 그래']),ok:'hide'}]);
+      const other=(others.find(o=>o[k] && o[k]!==seg[k])||{})[k];
+      return shuffleArr([{t:seg[k],ok:'ok'},{t:pickOne(TRAP_CARD[k]),ok:'trap'},{t:other||TRAP_CARD[k][1],ok:other?'other':'trap'}]);
+    };
+    B={ a:mk('a'), f:mk('f'), w:mk('w'), model:item.model };
+  }
+  return practiceBlocks[item.id]=Object.assign(B,{ sel:{}, edit:{}, step:'a', hints:0, editing:null });
 }
-function buildHTML(item){
-  const B=blockCards(item), mid=practiceLevel==='mid';
-  const sentence=['a','f','w'].map(k=>{
-    if(mid) return `<input class="slot-input s-${k}" id="slot-${item.id}-${k}" value="${escHTML(B.txt[k]||'')}" placeholder="${SLOT_NAME[k]}" oninput="blockType('${item.id}','${k}',this.value)">`;
-    const v=B.sel[k]!=null?B[k][B.sel[k]].t:'';
-    return `<span class="slot s-${k}${v?' filled':''}">${v?escHTML(v):SLOT_NAME[k]+' ?'}</span>`;
-  }).join('');
-  const rows=['a','f','w'].map(k=>`
-    <div class="build-row">
-      <div class="build-lbl c-${k}">${SLOT_ASK[k]}</div>
-      <div class="build-cards">${B[k].map((c,i)=>`<button class="bcard b-${k}${B.sel[k]===i?' on':''}" onclick="blockPick('${item.id}','${k}',${i})">${escHTML(c.t)}</button>`).join('')}</div>
-    </div>`).join('');
-  return `<div class="build-tip">${mid?'👇 카드를 누르면 위 칸에 들어가요. 칸 안의 글은 내 말로 고쳐 써도 돼요!':'👇 칸마다 알맞은 카드를 하나씩 골라 문장을 완성해요!'}</div>
-    <div class="build-sentence${mid?' mid':''}">${sentence}</div>${rows}`;
+function slotText(B,k){ if(B.edit[k]) return B.edit[k]; return B.sel[k]!=null ? noDot(B[k][B.sel[k]].t) : ''; }
+function nextEmpty(B){ return ['a','f','w'].find(k=>!slotText(B,k)) || null; }
+function assembled(B){ return `${slotText(B,'a')}, ${slotText(B,'f')}. ${slotText(B,'w')}.`; }
+
+function frameHTML(item,B){
+  const s=k=>{ const v=slotText(B,k);
+    return `<button class="fslot fs-${k}${v?' filled':''}${B.step===k&&!B.editing?' active':''}" onclick="blockFocus('${item.id}','${k}')">${v?escHTML(v):`<span class="fs-ph">${SLOT_NAME[k]}</span>`}</button>`; };
+  const full = nextEmpty(B) ? '' : sayBtn(assembled(B));
+  return `<div class="frame">${s('a')}<span class="fj">,</span>${s('f')}<span class="fj">.</span>${s('w')}<span class="fj">.</span>${full}</div>`;
 }
-function blockPick(id,k,i){
-  const B=practiceBlocks[id]; if(!B) return;
-  B.sel[k]=i; B.txt[k]=B[k][i].t; sfx('tap');
-  renderPractice();
+function cardAreaHTML(item,B){
+  const mid = practiceLevel==='mid';
+  if(B.editing){
+    const k=B.editing;
+    return `<div class="pick-area pa-${k}"><div class="pa-q">✏️ ${SLOT_NAME[k]} 칸을 내 말로 고쳐 써요<small>${SLOT_HELP[k]}</small></div>
+      <input class="edit-in" id="edit-${item.id}" value="${escHTML(slotText(B,k))}" maxlength="60" onkeydown="if(event.key==='Enter')blockEditSave('${item.id}')">
+      <div class="btn-row" style="margin-top:8px"><button class="btn-primary" onclick="blockEditSave('${item.id}')">고치기 완료</button><button class="btn-secondary" onclick="blockEditCancel('${item.id}')">취소</button></div></div>`;
+  }
+  const k=B.step;
+  if(!k) return `<div class="pick-done">🎉 문장이 완성됐어요! 🔊로 들어 보고, 친구에게 말해 봐요.<span>바꾸고 싶은 칸은 위의 문장에서 눌러요.${mid?' ✏️로 내 말로 고쳐 쓸 수도 있어요.':''}</span></div>`;
+  const idx=['a','f','w'].indexOf(k);
+  return `<div class="pick-area pa-${k}">
+    <div class="pa-steps">${['a','f','w'].map(x=>`<i class="${slotText(B,x)?'ok':''}${x===k?' on':''}"></i>`).join('')}</div>
+    <div class="pa-q">${idx+1}. ${SLOT_NAME[k]} · ${SLOT_ASK[k]}<small>${SLOT_HELP[k]}</small></div>
+    <div class="pa-cards">${B[k].map((c,i)=>`<button class="pcard pc-${k}${B.sel[k]===i&&!B.edit[k]?' on':''}" onclick="blockPick('${item.id}','${k}',${i})">${escHTML(noDot(c.t))}</button>`).join('')}</div>
+    ${mid && slotText(B,k) ? `<button class="mini-link" onclick="blockEdit('${item.id}','${k}')">✏️ 이 칸 내 말로 고쳐 쓰기</button>` : ''}
+  </div>`;
 }
-function blockType(id,k,v){ const B=practiceBlocks[id]; if(B){ B.txt[k]=v; } }
+function curPracticeItem(id){ return Object.values(PRACTICE_DATA).flat().find(d=>d.id===id); }
+function blockPick(id,k,i){ const B=practiceBlocks[id]; if(!B) return; B.sel[k]=i; delete B.edit[k]; B.step=nextEmpty(B); sfx('tap'); renderPractice(); }
+function blockFocus(id,k){ const B=practiceBlocks[id]; if(!B) return; B.step=k; B.editing=null; sfx('tap'); renderPractice(); }
+function blockEdit(id,k){ const B=practiceBlocks[id]; if(!B) return; B.editing=k; renderPractice(); setTimeout(()=>document.getElementById('edit-'+id)?.focus(),50); }
+function blockEditSave(id){ const B=practiceBlocks[id]; if(!B||!B.editing) return; const v=noDot(document.getElementById('edit-'+id)?.value); if(v) B.edit[B.editing]=v; B.editing=null; B.step=nextEmpty(B); renderPractice(); }
+function blockEditCancel(id){ const B=practiceBlocks[id]; if(!B) return; B.editing=null; renderPractice(); }
+function blockType(){}  /* 예전 방식 호환 */
 
 function renderPractice() {
   const data  = PRACTICE_DATA[practiceLevel];
-  const total = data.length;
   const item  = data[practiceIdx];
   if(!item) return;
-  const pct = Math.round(((practiceIdx) / total) * 100);
-  const doneCount = data.filter(d => practiceDone[d.id]).length;
-  const f = friendForText(item.situation, item.id);
+  const f  = friendForText(item.situation, item.id);
   const lv = practiceLevel;
-  const work = lv==='high' ? `
-      <div class="input-label" style="font-size:.88rem;margin-bottom:8px;justify-content:space-between">
-        <span>✏️ 나 전달법 문장을 직접 써 보세요</span>${micBtn('p-answer-'+item.id)}</div>
-      <div id="mood-picker-${item.id}"></div>
+  let work, ready=true, filled=3;
+  if(lv==='high'){
+    const hl=practiceHintLv[item.id]||0, seg=segObj(item.model);
+    const hint = hl ? `<div class="hint-box">💡 이렇게 시작해 볼까요? <b>${escHTML(noDot(seg.a))}${hl>1?', '+escHTML(noDot(seg.f))+' …':' …'}</b></div>` : '';
+    work = `
+      <div class="input-label" style="font-size:.9rem;margin-bottom:8px;justify-content:space-between">
+        <span>✏️ 직접 써 보세요 — 쓰는 동안 아래 불이 켜져요</span>${micBtn('p-answer-'+item.id)}</div>
+      ${hint}
       <textarea class="combined-input" id="p-answer-${item.id}" rows="3"
-        placeholder="행동 + 감정 + 바라는 점을 담아 써 보세요. 쓰는 동안 위에 불이 켜져요!"
+        placeholder="예) ~할 때, 나는 ~해. ~해 줬으면 해."
         oninput="liveCheck('p','${item.id}')">${escHTML(practiceDraft[item.id]||'')}</textarea>
       <div id="lamps-p-${item.id}">${lampsHTML({})}</div>
-      <div class="live-preview" id="live-p-${item.id}"></div>` : buildHTML(item);
-
-  const container = document.getElementById('practice-container');
-  container.innerHTML = `
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-      <span style="font-size:.82rem;color:var(--ink-md);font-weight:600">
-        ${practiceIdx+1} / ${total} 문제
-        <span style="color:var(--mint-dk);margin-left:8px">완료 ${doneCount}개 ✅</span>
-      </span>
-      <div style="display:flex;gap:6px">
-        <button class="btn-secondary" style="padding:6px 12px;font-size:.78rem" onclick="practiceNav(-1)">◀ 이전</button>
-        <button class="btn-secondary" style="padding:6px 12px;font-size:.78rem" onclick="practiceNav(1)">다음 ▶</button>
-      </div>
-    </div>
-    <div class="progress-bar-wrap" style="margin-bottom:16px">
-      <div class="progress-bar" style="width:${Math.max(pct,3)}%"></div>
-    </div>
-    <div class="card" id="pcard-${item.id}">
+      <div class="live-preview" id="live-p-${item.id}"></div>
+      <details class="word-help"><summary>💭 감정 낱말이 떠오르지 않으면</summary><div id="mood-picker-${item.id}"></div></details>`;
+  } else {
+    const B=blockCards(item);
+    filled=['a','f','w'].filter(k=>slotText(B,k)).length;
+    ready = filled===3 && !B.editing;
+    work = frameHTML(item,B) + cardAreaHTML(item,B);
+  }
+  const head = `
+    <div class="pr-head">
+      <div class="pr-dots">${data.map((d,i)=>`<button class="pdot${i===practiceIdx?' on':''}${practiceDone['_ok_'+d.id]?' done':''}" onclick="jumpPractice(${i})" aria-label="${i+1}번 문제">${practiceDone['_ok_'+d.id]&&i!==practiceIdx?'✓':i+1}</button>`).join('')}</div>
+      <div class="pr-nav"><button class="btn-secondary pr-nb" onclick="practiceNav(-1)" aria-label="이전 문제">◀</button><button class="btn-secondary pr-nb" onclick="practiceNav(1)" aria-label="다음 문제">▶</button></div>
+    </div>`;
+  document.getElementById('practice-container').innerHTML = `${head}
+    <div class="card pr-card" id="pcard-${item.id}">
+      <div class="pr-title">${practiceIdx+1}번 · <b>${f.call}에게 나 전달법으로 말해 봐요</b></div>
       ${sceneMini(f, item.situation)}
-      ${colorLegend()}
       ${work}
       <div class="btn-row">
-        <button class="btn-primary" id="pbtn-${item.id}" onclick="submitPractice('${item.id}')">${practiceDone[item.id]?'다시 말해 보기 🔄':'완성! 친구에게 말하기 💬'}</button>
-        ${practiceShown[item.id] ? '' : `<button class="btn-secondary" onclick="showPracticeModel('${item.id}')">모범 답안</button>`}
+        <button class="btn-primary" id="pbtn-${item.id}" ${ready?'':'disabled'} onclick="submitPractice('${item.id}')">${!ready?`칸을 채워요 (${filled}/3)`:practiceDone[item.id]?'다시 말해 보기 🔄':'완성! 친구에게 말하기'}</button>
+        <button class="btn-secondary" onclick="practiceHint('${item.id}')">💡 힌트</button>
+        ${practiceDone[item.id]?`<button class="btn-secondary" onclick="practiceReset('${item.id}')">처음부터</button>`:''}
       </div>
       <div class="feedback-box" id="fb-${item.id}"></div>
-    </div>
-    <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:14px;padding:12px;background:var(--card);border-radius:10px;box-shadow:var(--shadow)">
-      ${data.map((d,i)=>`
-        <button onclick="jumpPractice(${i})" style="
-          width:28px;height:28px;border-radius:6px;border:none;cursor:pointer;font-size:.72rem;font-weight:700;
-          background:${i===practiceIdx?'var(--mint-dk)':practiceDone[d.id]?'var(--mint-lt)':'var(--border)'};
-          color:${i===practiceIdx?'#fff':practiceDone[d.id]?'var(--mint-dk)':'var(--ink-lt)'};
-        ">${i+1}</button>`).join('')}
     </div>`;
   if(_practiceCache[item.id]) restoreFeedback(item.id);
   if(lv==='high'){ renderMoodPicker('mood-picker-'+item.id, 'p-answer-'+item.id); liveCheck('p', item.id); }
 }
 
+function practiceHint(id){
+  const item=curPracticeItem(id); if(!item) return;
+  if(practiceLevelOf(id)==='high'){
+    const lv=practiceHintLv[id]||0;
+    if(lv>=2){ showToast('힌트는 두 번까지예요. 이제 써 볼까요?'); return; }
+    practiceHintLv[id]=lv+1; showToast('💡 힌트를 열었어요 (−10점)'); renderPractice(); return;
+  }
+  const B=blockCards(item);
+  const k = (B.step && !slotText(B,B.step)) ? B.step : ['a','f','w'].find(x=>B.edit[x] || B.sel[x]==null || B[x][B.sel[x]].ok!=='ok');
+  if(!k){ showToast('이미 다 알맞게 골랐어요! 친구에게 말해 봐요'); return; }
+  B.sel[k]=B[k].findIndex(c=>c.ok==='ok'); delete B.edit[k]; B.hints++; B.step=nextEmpty(B);
+  showToast(`💡 ${SLOT_PLAIN[k]} 칸에 알맞은 카드를 넣었어요 (−10점)`); sfx('tap'); renderPractice();
+}
+function practiceReset(id){
+  delete practiceBlocks[id]; delete _practiceCache[id]; delete practiceHintLv[id]; practiceDraft[id]='';
+  practiceDone[id]=false; renderPractice();
+}
+
 function submitPractice(id) {
-  const item = Object.values(PRACTICE_DATA).flat().find(d=>d.id===id);
+  const item = curPracticeItem(id);
   if(!item) return;
   const lv = practiceLevelOf(id);
   const f = friendForText(item.situation, item.id);
-  let answer, score, parts, tips=[];
-  if(lv==='low'){
+  let answer, score, parts, tips=[], model=item.model;
+  if(lv!=='high'){
     const B=blockCards(item);
-    if(['a','f','w'].some(k=>B.sel[k]==null)){ showToast('🟧🟦🟪 세 칸을 모두 골라 주세요!'); return; }
-    const pk={}; ['a','f','w'].forEach(k=>pk[k]=B[k][B.sel[k]]);
-    answer=['a','f','w'].map(k=>pk[k].t).join(' ');
-    const trap=['a','f','w'].filter(k=>pk[k].ok==='trap'), other=['a','f','w'].filter(k=>pk[k].ok==='other'), hide=['a','f','w'].filter(k=>pk[k].ok==='hide');
-    score = trap.length ? 20 : (other.length||hide.length) ? 55 : 100;
-    parts = { a:pk.a.ok==='ok', f:pk.f.ok==='ok', w:pk.w.ok==='ok', blame:trap.length>0 };
-    trap.forEach(k=>tips.push(`${SLOT_NAME[k]} 칸: 친구를 탓하는 말이에요. 다른 카드를 골라 봐요.`));
-    other.forEach(k=>tips.push(`${SLOT_NAME[k]} 칸: 이 상황과 맞지 않는 말이에요.`));
-    hide.forEach(k=>tips.push(`${SLOT_NAME[k]} 칸: 진짜 기분을 숨겼어요. 내 마음을 솔직하게 말해 봐요.`));
+    if(nextEmpty(B)){ showToast('세 칸을 모두 채워 주세요!'); return; }
+    answer=assembled(B); model=B.model;
+    const wrong=[], custom=[];
+    ['a','f','w'].forEach(k=>{ if(B.edit[k]) custom.push(k); else { const c=B[k][B.sel[k]]; if(c.ok!=='ok') wrong.push([k,c.ok]); } });
+    score = 100 - 30*wrong.length;
+    if(custom.length){ const r=scoreAnswer(answer,item); score=Math.min(score, r.score); r.tips.forEach(t=>tips.push(t)); }
+    wrong.forEach(([k,t])=>tips.push(`${SLOT_NAME[k]} 칸: ${TRAP_INFO[t]}`));
+    if(B.hints) tips.push(`💡 힌트를 ${B.hints}번 써서 ${B.hints*10}점이 빠졌어요.`);
+    score = Math.max(10, score - 10*B.hints);
+    parts = { a:!wrong.some(w=>w[0]==='a'), f:!wrong.some(w=>w[0]==='f'), w:!wrong.some(w=>w[0]==='w'), blame:wrong.some(w=>BLAMEY.includes(w[1])) };
   } else {
-    if(lv==='mid'){ const B=blockCards(item); answer=['a','f','w'].map(k=>(B.txt[k]||'').trim()).filter(Boolean).join(' '); }
-    else answer=(document.getElementById('p-answer-'+id)?.value||'').trim();
-    if(answer.length < 5) { showToast(lv==='mid'?'카드를 골라 칸을 채워 주세요!':'나 전달법 문장을 입력해 주세요!'); return; }
-    const r=scoreAnswer(answer,item); score=r.score; parts=partsOf(r); tips=r.tips;
+    answer=(document.getElementById('p-answer-'+id)?.value||'').trim();
+    if(answer.length < 5) { showToast('나 전달법 문장을 입력해 주세요!'); return; }
+    const r=scoreAnswer(answer,item); parts=partsOf(r); tips=r.tips;
+    const h=practiceHintLv[id]||0;
+    score=Math.max(10, r.score-10*h);
+    if(h) tips.push(`💡 힌트를 ${h}번 써서 ${h*10}점이 빠졌어요.`);
   }
   const gradeClass = score>=80?'good':score>=50?'so-so':'needs-work';
-  const html = feedbackHTML({ f, score, parts, answer, model:item.model, tips, starsId:'stars-'+id });
+  const html = feedbackHTML({ f, score, parts, answer, model, tips, starsId:'stars-'+id });
   _practiceCache[id] = { html, cls:`feedback-box show ${gradeClass}` };
   practiceDone[id] = true;
+  if(score>=80 && !practiceDone['_ok_'+id]){ practiceDone['_ok_'+id]=true; incPractice(); }
   renderPractice();
   sfx(score>=80?'good':'bad');
   setTimeout(()=>{
@@ -4328,18 +4465,17 @@ function submitPractice(id) {
     if(score >= 80) launchParticles(score===100?'gold':'normal');
     document.getElementById('fb-'+id)?.scrollIntoView({behavior:'smooth',block:'nearest'});
   }, 150);
-  if(score>=80 && !practiceDone['_ok_'+id]){ practiceDone['_ok_'+id]=true; incPractice(); }
 }
 
 function showPracticeModel(id) {
-  const item = Object.values(PRACTICE_DATA).flat().find(d=>d.id===id);
+  const item = curPracticeItem(id);
   if(!item) return;
-  practiceShown[id] = true;
-  const html = `<div class="feedback-header">✅ 모범 답안</div>${colorLegend()}
-    <div class="model-answer" style="margin-top:6px">${colorize(item.model)}</div>`;
+  const html = `<div class="feedback-header">✅ 모범 답안</div><div class="model-answer" style="margin-top:6px">${colorize(item.model)}</div>`;
   _practiceCache[id] = { html, cls:'feedback-box show good' };
   renderPractice();
 }
+window.blockFocus=blockFocus; window.blockEdit=blockEdit; window.blockEditSave=blockEditSave; window.blockEditCancel=blockEditCancel;
+window.practiceHint=practiceHint; window.practiceReset=practiceReset;
 
 /* =====================================================
    🎭 적용하기 — 우리 학교 지도 · 오늘의 미션
@@ -4417,7 +4553,6 @@ function renderApply() {
         ${done.has(gIdx) ? '<span style="font-size:.75rem;background:var(--mint-lt);color:var(--mint-dk);padding:2px 8px;border-radius:20px;font-weight:700">🚩 해결</span>' : ''}
       </div>
       ${sceneMini(f, item.situation, line, `${P.ic} ${P.nm}`)}
-      ${colorLegend()}
       <div class="input-group">
         <div class="input-label" style="font-size:.88rem;margin-bottom:8px;justify-content:space-between">
           <span>✏️ ${f.call}에게 나 전달법으로 말해 보세요</span>${micBtn('apply-answer-'+gIdx)}</div>
