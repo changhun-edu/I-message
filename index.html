@@ -613,18 +613,18 @@ img{max-width:100%}
 body.tv-lock{overflow:hidden}
 body.tv-lock #ossBtn{display:none}
 /* ===== 🎨 세 요소 색 (행동·감정·바라는 점) ===== */
-.hl{border-radius:6px;padding:1px 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-weight:700}
-.hl-a{background:#FFE1DE;color:#B42318;box-shadow:inset 0 -2px 0 #FF8A7D}
-.hl-f{background:#DCEEFF;color:#1F5F99;box-shadow:inset 0 -2px 0 #6FB6F0}
-.hl-w{background:#D9F7EA;color:#0F7A52;box-shadow:inset 0 -2px 0 #52D3A0}
+.hl{border-radius:3px;padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-weight:700}
+.hl-a{background:#FFF0DB;color:#B35C00;border-bottom:3px solid #F59F00}
+.hl-f{background:#E3F0FF;color:#1864AB;border-bottom:3px solid #4DABF7}
+.hl-w{background:#F0EAFF;color:#5F3DC4;border-bottom:3px solid #9775FA}
 .legend{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0;font-size:.75rem}
 .legend .hl{padding:3px 8px;border-radius:20px}
 .lamps{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .lamp{font-size:.75rem;font-weight:800;padding:4px 10px;border-radius:20px;background:#F1F4F7;color:#A8B4C0;border:1.5px solid transparent;transition:all .25s;filter:grayscale(1)}
 .lamp.on{filter:none;transform:scale(1.04)}
-.lamp.la.on{background:#FFE1DE;color:#B42318;border-color:#FF8A7D}
-.lamp.lf.on{background:#DCEEFF;color:#1F5F99;border-color:#6FB6F0}
-.lamp.lw.on{background:#D9F7EA;color:#0F7A52;border-color:#52D3A0}
+.lamp.la.on{background:#FFF0DB;color:#B35C00;border-color:#F59F00}
+.lamp.lf.on{background:#E3F0FF;color:#1864AB;border-color:#4DABF7}
+.lamp.lw.on{background:#F0EAFF;color:#5F3DC4;border-color:#9775FA}
 .lamp.lx.on{background:#FFF3D6;color:#9A5B00;border-color:#FFB020;animation:timer-pulse .8s ease-in-out infinite}
 .live-preview{font-size:.88rem;line-height:1.9;color:var(--ink)}
 .live-preview:empty{display:none}
@@ -660,23 +660,23 @@ body.tv-lock #sndBtn{display:none}
 .build-sentence{display:flex;flex-wrap:wrap;gap:6px;background:#FFFDF3;border:2px dashed var(--sun);border-radius:14px;padding:10px;margin-bottom:12px;min-height:52px;align-items:center}
 .slot{padding:8px 12px;border-radius:12px;font-size:.92rem;font-weight:800;border:2px dashed;opacity:.55}
 .slot.filled{opacity:1;border-style:solid;animation:ava-pop .35s ease}
-.slot.s-a{border-color:#FF8A7D;background:#FFE1DE;color:#B42318}
-.slot.s-f{border-color:#6FB6F0;background:#DCEEFF;color:#1F5F99}
-.slot.s-w{border-color:#52D3A0;background:#D9F7EA;color:#0F7A52}
+.slot.s-a{border-color:#F59F00;background:#FFF0DB;color:#B35C00}
+.slot.s-f{border-color:#4DABF7;background:#E3F0FF;color:#1864AB}
+.slot.s-w{border-color:#9775FA;background:#F0EAFF;color:#5F3DC4}
 .build-sentence.mid{flex-direction:column;align-items:stretch}
 .slot-input{width:100%;padding:9px 12px;border-radius:12px;border:2px solid;font-size:.92rem;font-weight:700;font-family:inherit;outline:none}
-.slot-input.s-a{border-color:#FF8A7D;background:#FFF3F1;color:#B42318}
-.slot-input.s-f{border-color:#6FB6F0;background:#F0F7FF;color:#1F5F99}
-.slot-input.s-w{border-color:#52D3A0;background:#EEFBF5;color:#0F7A52}
+.slot-input.s-a{border-color:#F59F00;background:#FFF8EC;color:#B35C00}
+.slot-input.s-f{border-color:#4DABF7;background:#F3F8FF;color:#1864AB}
+.slot-input.s-w{border-color:#9775FA;background:#F7F3FF;color:#5F3DC4}
 .build-row{margin-bottom:10px}
 .build-lbl{font-size:.82rem;font-weight:900;margin-bottom:6px}
-.c-a{color:#B42318}.c-f{color:#1F5F99}.c-w{color:#0F7A52}
+.c-a{color:#B35C00}.c-f{color:#1864AB}.c-w{color:#5F3DC4}
 .build-cards{display:flex;flex-wrap:wrap;gap:6px}
 .bcard{padding:9px 13px;border-radius:12px;border:2px solid var(--border);background:#fff;font-size:.88rem;font-weight:700;color:var(--ink);transition:all .15s;text-align:left}
 .bcard:hover{transform:translateY(-2px)}
-.bcard.b-a.on{border-color:#FF8A7D;background:#FFE1DE}
-.bcard.b-f.on{border-color:#6FB6F0;background:#DCEEFF}
-.bcard.b-w.on{border-color:#52D3A0;background:#D9F7EA}
+.bcard.b-a.on{border-color:#F59F00;background:#FFF0DB}
+.bcard.b-f.on{border-color:#4DABF7;background:#E3F0FF}
+.bcard.b-w.on{border-color:#9775FA;background:#F0EAFF}
 
 /* ===== 적용: 우리 학교 지도 ===== */
 .school-map{background:linear-gradient(180deg,#E9F7FF 0%,#F3FBEA 100%);border-radius:20px;padding:14px;margin-bottom:16px;box-shadow:var(--shadow);border:2px solid #D6EFE2}
@@ -741,11 +741,11 @@ button.compare-card.on{box-shadow:0 0 0 3px rgba(0,0,0,.08);transform:scale(1.02
 .step-blocks{display:flex;flex-direction:column;gap:10px}
 .step-block{display:flex;gap:12px;border-radius:14px;padding:12px;border:2px solid;animation:block-in .5s cubic-bezier(.175,.885,.32,1.275) both}
 @keyframes block-in{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
-.step-block.sb-a{border-color:#FF8A7D;background:#FFF5F4}
-.step-block.sb-f{border-color:#6FB6F0;background:#F3F9FF}
-.step-block.sb-w{border-color:#52D3A0;background:#F1FCF7}
+.step-block.sb-a{border-color:#F59F00;background:#FFF8EC}
+.step-block.sb-f{border-color:#4DABF7;background:#F3F8FF}
+.step-block.sb-w{border-color:#9775FA;background:#F7F3FF}
 .sb-num{width:34px;height:34px;border-radius:10px;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.sb-a .sb-num{background:#F0604F}.sb-f .sb-num{background:#3D92D8}.sb-w .sb-num{background:#1EA876}
+.sb-a .sb-num{background:#F08C00}.sb-f .sb-num{background:#1C7ED6}.sb-w .sb-num{background:#7048E8}
 .sb-body h5{font-size:.92rem;font-weight:900;margin-bottom:2px}
 .sb-body p{font-size:.8rem;color:var(--ink-md);line-height:1.5;margin-bottom:6px}
 .sb-ex{font-size:.85rem}
@@ -781,6 +781,77 @@ button.compare-card.on{box-shadow:0 0 0 3px rgba(0,0,0,.08);transform:scale(1.02
 .ox-fb.ok{background:var(--mint-lt);color:#0F6B4B}
 .ox-fb.no{background:var(--coral-lt);color:#8B1A0A}
 .ox-end{text-align:center}
+/* ===== v4: 배우기 만화 (3칸 띠 · 갈림길 · 결말) ===== */
+.concept-card{max-width:780px;margin-left:auto;margin-right:auto}
+.concept-mini svg{width:46px;height:46px;flex-shrink:0}
+.comic-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+.cpanel{position:relative;background:#fff;border:2px solid #D5DDE6;border-radius:16px;padding:16px 10px 12px;display:flex;flex-direction:column;min-height:270px;animation:mood-fade .35s ease}
+.cpanel .cp-no{position:absolute;top:-10px;left:-8px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:.78rem;font-weight:900;display:flex;align-items:center;justify-content:center;z-index:2}
+.cp-inner{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px}
+.cp-bub{position:relative;background:#fff;border:2px solid #1A2535;border-radius:16px;padding:10px 12px;font-weight:800;font-size:1rem;line-height:1.65;text-align:center;word-break:keep-all}
+.cp-bub::after{content:'';position:absolute;left:50%;bottom:-8px;width:13px;height:13px;margin-left:-7px;background:inherit;border-right:2px solid #1A2535;border-bottom:2px solid #1A2535;transform:rotate(45deg)}
+.cp-bub.me{background:#FFF9DB}
+.cp-who{display:flex;flex-direction:column;align-items:center}
+.cp-who .ava{width:118px;height:118px}
+.cp-tag{margin-top:-8px;position:relative;font-size:.75rem;font-weight:900;padding:2px 12px;border-radius:20px;background:#1A2535;color:#fff}
+.cp-tag.me{background:#FFD02F;color:#1A2535}
+.cp-cap2{font-size:.92rem;font-weight:700;color:var(--ink);text-align:center;margin-top:10px;line-height:1.5;word-break:keep-all}
+.cpanel.fork{background:#FFFBEA;border:2px dashed #F2B705;justify-content:center;gap:10px}
+.fork-q{font-weight:900;text-align:center;font-size:1rem}
+.fork-card{display:flex;align-items:center;gap:8px;border-radius:14px;padding:6px 12px 6px 6px;border:2.5px solid;background:#fff;font-weight:900;font-size:.9rem;text-align:left;line-height:1.35;transition:all .15s}
+.fork-card .ava{width:56px;height:56px;flex-shrink:0}
+.fork-card.you{border-color:#FA5252;color:#C92A2A}
+.fork-card.i{border-color:#12B886;color:#087F5B}
+.fork-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.cpanel.mystery{background:repeating-linear-gradient(45deg,#F8F9FA 0 12px,#F1F3F5 12px 24px);align-items:center;justify-content:center}
+.mys{font-size:4rem;font-weight:900;color:#CED4DA;line-height:1}
+.split-btn{display:block;margin:10px auto 0;border:1.5px solid #CED4DA;background:#fff;border-radius:20px;padding:5px 14px;font-size:.8rem;font-weight:800;color:var(--ink-md)}
+.split-btn:hover{border-color:var(--ink-md)}
+.hl-tag{display:inline-block;font-size:.62rem;font-weight:900;border-radius:6px;padding:0 5px;margin-right:3px;vertical-align:2px;color:#fff}
+.hl-a .hl-tag{background:#F08C00}.hl-f .hl-tag{background:#1C7ED6}.hl-w .hl-tag{background:#7048E8}
+.out-band{margin-top:14px;border-radius:16px;padding:14px 16px;color:#fff;animation:ava-pop .45s ease}
+.out-band.you{background:linear-gradient(135deg,#FA5252,#E8590C)}
+.out-band.i{background:linear-gradient(135deg,#12B886,#0CA678)}
+.ob-big{font-size:1.3rem;font-weight:900}
+.ob-temp{font-size:.92rem;opacity:.95;margin-top:2px}
+.ob-why{margin-top:8px;background:rgba(255,255,255,.2);border-radius:10px;padding:8px 10px;font-size:.9rem;line-height:1.55}
+.end-switch{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;border:2px solid #DEE2E6;border-radius:14px;overflow:hidden}
+.es{padding:11px 6px;font-weight:900;font-size:.9rem;border:none;background:#fff;color:var(--ink-lt)}
+.es.you.on{background:#FA5252;color:#fff}
+.es.i.on{background:#12B886;color:#fff}
+.cmp-both-btn{display:block;margin:12px auto 0;border:2px solid var(--ink);background:#fff;border-radius:14px;padding:10px 18px;font-weight:900;font-size:.92rem}
+.both-ends{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.be{border-radius:14px;padding:10px;border:2px solid}
+.be.you{border-color:#FFC9C9;background:#FFF5F5}.be.i{border-color:#96F2D7;background:#F3FFFB}
+.be-h{font-weight:900;margin-bottom:6px}
+.be-row{display:flex;align-items:flex-end;gap:6px;margin-bottom:6px}
+.be-row .ava{width:46px;height:46px;flex-shrink:0}
+.be-bub{background:#fff;border-radius:10px;padding:6px 8px;font-size:.82rem;font-weight:700;line-height:1.6}
+.be-res{font-weight:900;text-align:center;margin-top:4px}
+.comic-hint{text-align:center;font-size:.88rem;font-weight:800;color:var(--ink-md);margin-top:10px}
+@media(max-width:700px){
+  .comic-strip{grid-template-columns:1fr}
+  .cpanel{min-height:0}
+  .cp-inner{flex-direction:row;align-items:flex-end;justify-content:flex-end;gap:10px}
+  .cpanel.fr .cp-inner{flex-direction:row-reverse}
+  .cp-who .ava{width:88px;height:88px}
+  .cp-bub{flex:1;text-align:left;margin-bottom:26px}
+  .cp-bub::after{left:auto;bottom:14px;margin-left:0}
+  .cpanel.fr .cp-bub::after{left:-8px;border:none;border-left:2px solid #1A2535;border-bottom:2px solid #1A2535}
+  .cpanel.me .cp-bub::after{right:-8px;border:none;border-right:2px solid #1A2535;border-top:2px solid #1A2535}
+  .both-ends{grid-template-columns:1fr}
+}
+
+/* ===== v4: 말풍선 꼬리 (말하는 사람 가리키기) ===== */
+.mini-bubble,.react-bubble,.ox-bubble,.scene-bubble,.tv-bubble{position:relative}
+.mini-bubble::before,.react-bubble::before,.ox-bubble::before,.scene-bubble::before{content:'';position:absolute;left:-8px;bottom:12px;width:12px;height:12px;background:inherit;border-left:2px solid var(--border);border-bottom:2px solid var(--border);transform:rotate(45deg)}
+.scene-bubble.me::before{left:auto;right:-8px;border:none;border-right:2px solid #BDEFD9;border-top:2px solid #BDEFD9}
+.scene-bubble.me.think::before{border-color:var(--border)}
+.tv-bubble::before{content:'';position:absolute;top:-10px;left:50%;margin-left:-8px;width:16px;height:16px;background:inherit;border-left:3px solid var(--border);border-top:3px solid var(--border);transform:rotate(45deg)}
+.mini-bubble,.react-bubble,.ox-bubble,.scene-bubble{border-radius:16px}
+.scene-bubble.me{border-radius:16px}
+.mini-sit,.cp-cap{color:var(--ink)}
+
 
 /* ===== 대화 단계 표시 ===== */
 .turn-steps{display:flex;align-items:center;gap:4px;margin-bottom:10px;flex-wrap:wrap}
@@ -2844,6 +2915,7 @@ function accSVG(acc){
     case 'band':     return `<path d="M29 42 Q60 16 91 42" stroke="#7C5CFF" stroke-width="5" fill="none" stroke-linecap="round"/>`;
     case 'sprout':   return `<path d="M60 24 Q60 17 60 12" stroke="#2B8A3E" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M60 14 Q50 3 43 9 Q51 18 60 14Z" fill="#40C057"/><path d="M60 13 Q70 1 78 7 Q69 17 60 13Z" fill="#69DB7C"/>`;
     case 'heart':    return `<path d="M88 38 C88 33 82 31 80 35 C78 31 72 33 72 38 C72 43 80 48 80 48 C80 48 88 43 88 38Z" fill="#FF4D8D"/>`;
+    case 'cap':      return `<path d="M27 47 Q27 16 60 16 Q93 16 93 47 Z" fill="#FFD02F"/><path d="M22 47 Q60 58 98 47 Q60 51 22 47Z" fill="#E0A800"/><circle cx="60" cy="17" r="3" fill="#E0A800"/>`;
     case 'crown':    return `<path d="M41 25 L45 9 L53 18 L60 5 L67 18 L75 9 L79 25 Z" fill="#FFD02F" stroke="#E0A800" stroke-width="1.5" stroke-linejoin="round"/><circle cx="60" cy="16" r="2.6" fill="#FF6B5E"/><circle cx="48" cy="19" r="1.8" fill="#4BAEE8"/><circle cx="72" cy="19" r="1.8" fill="#4BAEE8"/>`;
   }
   return '';
@@ -2879,19 +2951,21 @@ function avatarSVG(f, mood){
     <circle cx="28" cy="61" r="6" fill="${sk}"/><circle cx="92" cy="61" r="6" fill="${sk}"/>
     <circle cx="60" cy="58" r="32" fill="${sk}"/>
     ${cheeks}${front}${accHtml}${eyes}${glasses}${brows}${mouth}${extra}
+    ${f.isMe?'<circle cx="60" cy="108" r="9.5" fill="#fff" stroke="#1A2535" stroke-width="1.6"/><text x="60" y="112.5" text-anchor="middle" font-size="11" font-weight="900" fill="#1A2535" font-family="Noto Sans KR, sans-serif">나</text>':''}
   </svg>`;
 }
 
 /* =====================================================
    🧑 내 캐릭터 만들기
 ===================================================== */
-const ME_DEFAULT = { style:'bowl', hair:'#3A2A1E', skin:'#FFDCC0', shirt:'#3ECA9A', acc:'none', nick:'' };
+const ME_DEFAULT = { style:'bowl', hair:'#3A2A1E', skin:'#FFDCC0', shirt:'#4C6EF5', acc:'cap', nick:'' };
 const ME_STYLES  = [['bowl','동글 머리'],['spiky','삐죽 머리'],['sporty','짧은 머리'],['long','긴 머리'],['bob','단발머리'],['pigtail','양갈래']];
 const ME_HAIR    = ['#1F1A17','#3A2A1E','#5A3A22','#8B5A2B','#B5651D','#7C5CFF'];
 const ME_SKIN    = ['#FFE0C4','#FFD9B5','#F6CFA8','#E8B48A','#C98E62'];
 const ME_SHIRT   = ['#3ECA9A','#4BAEE8','#FF8A5B','#FF6FA8','#9B7BEA','#F2B705','#E63946','#2C3E6A'];
 const ME_ACCS    = [
   { id:'none',     name:'없음' },
+  { id:'cap',      name:'노란 모자' },
   { id:'bandaid',  name:'반창고', from:'doyun' },
   { id:'headband', name:'머리띠', from:'seojun' },
   { id:'star',     name:'별 핀',  from:'harin' },
@@ -2902,7 +2976,7 @@ const ME_ACCS    = [
 ];
 function getMe(){ try{ return {...ME_DEFAULT, ...JSON.parse(localStorage.getItem('imsg_me')||'{}')}; }catch(e){ return {...ME_DEFAULT}; } }
 function hasMe(){ try{ return !!localStorage.getItem('imsg_me'); }catch(e){ return false; } }
-function meFig(me){ me=me||getMe(); return { name:me.nick||'나', style:me.style, hair:me.hair, skin:me.skin, shirt:me.shirt, acc:me.acc }; }
+function meFig(me){ me=me||getMe(); return { name:me.nick||'나', style:me.style, hair:me.hair, skin:me.skin, shirt:me.shirt, acc:me.acc, isMe:true }; }
 function accUnlocked(a){
   if(!a.from) return true;
   if(a.from==='all') return storyFriendCount()>=6;
@@ -4000,7 +4074,7 @@ window.openVoteJoin=openVoteJoin; window.closeVote=closeVote; window.voteJoin=vo
 
 
 /* =====================================================
-   🎨 세 요소 색 — 🟥 행동 · 🟦 감정 · 🟩 바라는 점 (사이트 전체 공통)
+   🎨 세 요소 색 — 🟧 행동 · 🟦 감정 · 🟪 바라는 점 (사이트 전체 공통)
 ===================================================== */
 const WANT_RE = /(줘|줬으면|주세요|으면 해|면 해|않았으면|말아|좋겠|하자|줄래|바라|원해|부탁|주면|주길|싶어|어떨까)/;
 const FEEL_RE = /(속상|억울|슬프|슬퍼|슬펐|외롭|외로|무섭|무서|당황|불안|서운|섭섭|상처|지쳐|지치|힘들|힘드|불쾌|화가|화나|불편|아깝|아까|실망|배신|소외|창피|부끄|기분|두려|걱정|답답|불공평|허전|자존심|짜증|긴장|놀랐|무시당)/;
@@ -4023,12 +4097,13 @@ function segParts(text){
   return out.filter(p=>p[1]);
 }
 function segObj(text){ const o={a:'',f:'',w:''}; segParts(text).forEach(([k,t])=>{ if(k) o[k]=(o[k]?o[k]+' ':'')+t; }); return o; }
-function colorize(text){ return segParts(text).map(([k,t])=>k?`<span class="hl hl-${k}">${escHTML(t)}</span>`:`<span>${escHTML(t)}</span>`).join(' '); }
-function colorLegend(){ return `<div class="legend"><span class="hl hl-a">🟥 행동</span><span class="hl hl-f">🟦 감정</span><span class="hl hl-w">🟩 바라는 점</span></div>`; }
+const HL_TAG = { a:'행동', f:'감정', w:'바라는 점' };
+function colorize(text, tags){ return segParts(text).map(([k,t])=>k?`<span class="hl hl-${k}">${tags?`<small class="hl-tag">${HL_TAG[k]}</small>`:''}${escHTML(t)}</span>`:`<span>${escHTML(t)}</span>`).join(' '); }
+function colorLegend(){ return `<div class="legend"><span class="hl hl-a">🟧 행동</span><span class="hl hl-f">🟦 감정</span><span class="hl hl-w">🟪 바라는 점</span></div>`; }
 function partsOf(r){ return { a:r.feedbackLines.some(l=>l.includes('행동')), f:r.feedbackLines.some(l=>l.includes('감정')), w:r.feedbackLines.some(l=>l.includes('바라는')), blame:r.tips.some(t=>t.startsWith('⚠️')) }; }
 function lampsHTML(p){
   p=p||{};
-  return `<div class="lamps"><span class="lamp la${p.a?' on':''}">🟥 행동</span><span class="lamp lf${p.f?' on':''}">🟦 감정</span><span class="lamp lw${p.w?' on':''}">🟩 바라는 점</span>${p.blame?'<span class="lamp lx on">⚠️ 탓하는 말</span>':''}</div>`;
+  return `<div class="lamps"><span class="lamp la${p.a?' on':''}">🟧 행동</span><span class="lamp lf${p.f?' on':''}">🟦 감정</span><span class="lamp lw${p.w?' on':''}">🟪 바라는 점</span>${p.blame?'<span class="lamp lx on">⚠️ 탓하는 말</span>':''}</div>`;
 }
 
 /* ─ 효과음 (끄기 가능) ─ */
@@ -4125,8 +4200,8 @@ function liveCheck(kind, id){
    ✏️ 연습하기 — 저학년 카드 조립 · 중학년 카드 고쳐 쓰기 · 고학년 실시간 형광펜
 ===================================================== */
 const TRAP_CARD = { a:['너 때문에','넌 맨날 그러잖아.'], f:['너 진짜 나빠.','넌 정말 이기적이야.'], w:['다시는 하지 마, 알았지?','선생님한테 다 이를 거야.'] };
-const SLOT_NAME = { a:'🟥 행동', f:'🟦 감정', w:'🟩 바라는 점' };
-const SLOT_ASK  = { a:'🟥 어떤 일이 있었나요?', f:'🟦 내 기분은 어땠나요?', w:'🟩 어떻게 해 주면 좋을까요?' };
+const SLOT_NAME = { a:'🟧 행동', f:'🟦 감정', w:'🟪 바라는 점' };
+const SLOT_ASK  = { a:'🟧 어떤 일이 있었나요?', f:'🟦 내 기분은 어땠나요?', w:'🟪 어떻게 해 주면 좋을까요?' };
 const practiceBlocks = {};
 function practiceLevelOf(id){ return Object.keys(PRACTICE_DATA).find(k=>PRACTICE_DATA[k].some(d=>d.id===id)) || practiceLevel; }
 function blockCards(item){
@@ -4227,7 +4302,7 @@ function submitPractice(id) {
   let answer, score, parts, tips=[];
   if(lv==='low'){
     const B=blockCards(item);
-    if(['a','f','w'].some(k=>B.sel[k]==null)){ showToast('🟥🟦🟩 세 칸을 모두 골라 주세요!'); return; }
+    if(['a','f','w'].some(k=>B.sel[k]==null)){ showToast('🟧🟦🟪 세 칸을 모두 골라 주세요!'); return; }
     const pk={}; ['a','f','w'].forEach(k=>pk[k]=B[k][B.sel[k]]);
     answer=['a','f','w'].map(k=>pk[k].t).join(' ');
     const trap=['a','f','w'].filter(k=>pk[k].ok==='trap'), other=['a','f','w'].filter(k=>pk[k].ok==='other'), hide=['a','f','w'].filter(k=>pk[k].ok==='hide');
@@ -4412,13 +4487,13 @@ window.showApplyModel = showApplyModel;
 /* =====================================================
    📖 배우기 — 두 갈래 만화 · 표정 비교 · 색 블록 · O/X 카드
 ===================================================== */
-let learnUI = { key:'', comic:null, rows:{}, ox:null, write:false, seen:{} };
+let learnUI = { key:'', comic:null, rows:{}, ox:null, write:false, seen:{}, split:false, cmpBoth:false };
 function renderLearn() {
   const data  = LEARN_DATA[learnLevel];
   const slide = data.slides[learnSlideIdx];
   const total = data.slides.length;
   const key = learnLevel+'-'+learnSlideIdx;
-  if(learnUI.key!==key) learnUI = { key, comic:null, rows:{}, ox:null, write:false, seen:{} };
+  if(learnUI.key!==key) learnUI = { key, comic:null, rows:{}, ox:null, write:false, seen:{}, split:false, cmpBoth:false };
 
   const pb = document.getElementById('learn-progress-bar');
   if(pb) {
@@ -4437,35 +4512,62 @@ function renderLearn() {
     const d = friendById('doyun'), c = learnUI.comic;
     const youLine = '너나 잘해! 너도 이상하게 생겼거든?';
     const iLine   = '그 별명으로 부르면 창피하고 속상해. 이름으로 불러 줘.';
-    const branch = c ? `
-      <div class="comic-panel ${c}">
-        <div class="cp-no">2</div>
-        <div class="cp-stage right"><div class="cp-bubble me ${c}">${c==='you'?escHTML(youLine):colorize(iLine)}</div>${avatarSVG(me, c==='you'?'angry':'smile')}</div>
-        <div class="cp-cap">${c==='you'?'나는 화가 나서 똑같이 놀렸어요.':'나는 내 기분과 바라는 점을 차분히 말했어요.'}</div>
-      </div>
-      <div class="comic-panel ${c}">
-        <div class="cp-no">3</div>
-        <div class="cp-stage">${avatarSVG(d, c==='you'?'angry':'happy')}<div class="cp-bubble">${c==='you'?'뭐? 너야말로 이상하거든!':'헉, 몰랐어. 미안해! 이제 이름으로 부를게.'}</div></div>
-        <div class="cp-cap big">${c==='you'?'💥 싸움이 더 커졌어요':'🤝 친구가 사과하고 화해했어요!'}</div>
-      </div>
-      <div class="comic-hint">${learnUI.seen.you&&learnUI.seen.i?'🎉 두 결말을 모두 봤어요! 무엇이 달랐나요?':'👆 다른 결말도 눌러 봐요!'}</div>` : '';
-    html = `
-      <div class="card">
-        <div class="concept-mini"><span class="big-emoji">${slide.emoji}</span><div><h3>${slide.title}</h3><p>같은 일이 생겨도 <b>어떻게 말하느냐</b>에 따라 결말이 달라져요.</p></div></div>
-        <div class="comic">
-          <div class="comic-panel">
-            <div class="cp-no">1</div>
-            <div class="cp-stage">${avatarSVG(d,'smile')}<div class="cp-bubble">야, 감자! 감자 왔다~ ㅋㅋ</div></div>
-            <div class="cp-cap">도윤이가 나를 이상한 별명으로 놀려요. 나라면 뭐라고 말할까요?</div>
-          </div>
-          <div class="comic-choose">
-            <button class="cc-btn you${c==='you'?' on':''}" onclick="learnComic('you')">😠 너 전달법으로 말하기</button>
-            <button class="cc-btn i${c==='i'?' on':''}" onclick="learnComic('i')">💬 나 전달법으로 말하기</button>
-          </div>
-          ${branch}
+    const meLine  = k => k==='you' ? escHTML(youLine) : (learnUI.split ? colorize(iLine, true) : escHTML(iLine));
+    const panel = (no, who, mood, bubble, cap, side, extra) => `
+      <div class="cpanel ${side}">
+        <div class="cp-no">${no}</div>
+        <div class="cp-inner">
+          <div class="cp-bub ${side}">${bubble}</div>
+          <div class="cp-who">${avatarSVG(side==='me'?{...who,isMe:false}:who, mood)}<span class="cp-tag ${side}">${side==='me'?'나':who.name}</span></div>
         </div>
-        <div style="background:var(--sun-lt);border-radius:10px;padding:12px 16px;font-size:.85rem;color:#7A5A00;line-height:1.6;margin-top:12px">💡 ${slide.tip}</div>
-        <details class="more-read"><summary>📄 자세히 읽기</summary><p>${slide.desc}</p></details>
+        ${cap?`<div class="cp-cap2">${cap}</div>`:''}${extra||''}
+      </div>`;
+    const p1 = panel(1, d, 'smile', '야, 감자! 감자 왔다~ ㅋㅋ', '도윤이가 나를 이상한 별명으로 놀려요.', 'fr');
+    let p2, p3;
+    if(!c){
+      p2 = `<div class="cpanel fork"><div class="cp-no">2</div>
+        <div class="fork-q">나라면 뭐라고 말할까?</div>
+        <button class="fork-card you" onclick="learnComic('you')">${avatarSVG(me,'angry')}<span>똑같이<br>받아치기</span></button>
+        <button class="fork-card i" onclick="learnComic('i')">${avatarSVG(me,'smile')}<span>내 마음을<br>말하기</span></button>
+      </div>`;
+      p3 = `<div class="cpanel mystery"><div class="cp-no">3</div><div class="mys">?</div><div class="cp-cap2">어떤 결말이 될까요?</div></div>`;
+    } else {
+      p2 = panel(2, me, c==='you'?'angry':'smile', meLine(c),
+                 c==='you'?'나는 화가 나서 똑같이 놀렸어요.':'나는 내 기분과 바라는 점을 차분히 말했어요.', 'me',
+                 c==='i' ? `<button class="split-btn" onclick="learnSplit()">${learnUI.split?'🔍 뜯어보기 닫기':'🔍 문장 뜯어보기'}</button>` : '');
+      p3 = panel(3, d, c==='you'?'angry':'happy', c==='you'?'뭐? 너야말로 이상하거든!':'헉, 몰랐어. 미안해! 이제 이름으로 부를게.', '', 'fr');
+    }
+    const both = learnUI.seen.you && learnUI.seen.i;
+    const sw = c ? `
+      <div class="end-switch">
+        <button class="es you${c==='you'?' on':''}" onclick="learnComic('you')">${learnUI.seen.you?'✓ ':''}똑같이 받아친 결말</button>
+        <button class="es i${c==='i'?' on':''}" onclick="learnComic('i')">${learnUI.seen.i?'✓ ':''}내 마음을 말한 결말</button>
+      </div>` : '';
+    let cmp = '';
+    if(both){
+      cmp = learnUI.cmpBoth ? `
+        <div class="both-ends">
+          <div class="be you"><div class="be-h">😠 너 전달법</div>
+            <div class="be-row">${avatarSVG(me,'angry')}<div class="be-bub">${escHTML(youLine)}</div></div>
+            <div class="be-row">${avatarSVG(d,'angry')}<div class="be-bub">뭐? 너야말로 이상하거든!</div></div>
+            <div class="be-res">💥 싸움이 커짐</div></div>
+          <div class="be i"><div class="be-h">💬 나 전달법</div>
+            <div class="be-row">${avatarSVG(me,'smile')}<div class="be-bub">${colorize(iLine, true)}</div></div>
+            <div class="be-row">${avatarSVG(d,'happy')}<div class="be-bub">헉, 몰랐어. 미안해!</div></div>
+            <div class="be-res">🤝 화해</div></div>
+        </div>
+        <div class="comic-hint">무엇이 달랐나요? 짝과 이야기해 봐요 🗣️</div>`
+        : `<button class="cmp-both-btn" onclick="learnUI.cmpBoth=true;renderLearn()">⚖️ 두 결말 나란히 보기</button>`;
+    } else if(c){
+      cmp = `<div class="comic-hint">👆 다른 결말도 눌러 봐요!</div>`;
+    }
+    html = `
+      <div class="card concept-card">
+        <div class="concept-mini">${ICON_TALK}<div><h3>${slide.title}</h3><p>같은 일이 생겨도 <b>어떻게 말하느냐</b>에 따라 결말이 달라져요.</p></div></div>
+        <div class="comic-strip">${p1}${p2}${p3}</div>
+        ${c ? outcomeBand(c) : ''}
+        ${sw}${cmp}
+        <details class="more-read"><summary>📄 자세히 읽기</summary><p>${slide.desc}</p><p style="margin-top:6px">💡 ${slide.tip}</p></details>
       </div>`;
   }
   else if(slide.type === 'compare') {
@@ -4483,13 +4585,14 @@ function renderLearn() {
             <button class="compare-card you${st==='you'?' on':''}" onclick="learnCmp(${i},'you')">
               <div class="compare-card-label">❌ 너 전달법</div><div class="compare-card-text">${escHTML(r.you.replace(/["“”]/g,''))}</div></button>
             <button class="compare-card me${st==='me'?' on':''}" onclick="learnCmp(${i},'me')">
-              <div class="compare-card-label">✅ 나 전달법</div><div class="compare-card-text">${colorize(r.me)}</div></button>
+              <div class="compare-card-label">✅ 나 전달법</div><div class="compare-card-text">${learnUI.split?colorize(r.me,true):escHTML(r.me.replace(/["“”]/g,''))}</div></button>
           </div>
         </div>
       </div>`;
     }).join('');
     html = `<div class="card"><div style="font-weight:800;font-size:1rem;margin-bottom:6px">${slide.title}</div>
-      <div style="font-size:.82rem;color:var(--ink-md);margin-bottom:12px">말을 누르면 친구 표정이 바뀌어요. 어떤 말에 친구가 웃나요?</div>${rows}${colorLegend()}</div>`;
+      <div style="font-size:.82rem;color:var(--ink-md);margin-bottom:12px">말을 누르면 친구 표정이 바뀌어요. 어떤 말에 친구가 웃나요?</div>${rows}
+      <button class="split-btn" onclick="learnSplit()">${learnUI.split?'🔍 뜯어보기 닫기':'🔍 나 전달법 문장 뜯어보기'}</button></div>`;
   }
   else if(slide.type === 'steps') {
     const ks=['a','f','w'];
@@ -4540,7 +4643,19 @@ function renderLearn() {
   container.innerHTML = html;
   if(slide.type === 'quiz' && learnUI.write) initLearnQuiz();
 }
-function learnComic(c){ learnUI.comic=c; learnUI.seen[c]=true; sfx(c==='i'?'good':'bad'); renderLearn(); }
+function learnComic(c){
+  const first=!learnUI.seen[c];
+  learnUI.comic=c; learnUI.seen[c]=true; sfx(c==='i'?'good':'bad'); renderLearn();
+  if(c==='i' && first) launchParticles('normal');
+}
+function learnSplit(){ learnUI.split=!learnUI.split; sfx('tap'); renderLearn(); }
+function outcomeBand(c){
+  return c==='you'
+    ? `<div class="out-band you"><div class="ob-big">💥 싸움이 더 커졌어요</div><div class="ob-temp">도윤이 마음 온도 <b>30℃ → 5℃</b> 😡</div><div class="ob-why">💡 친구를 탓하거나 똑같이 받아치면, 친구도 마음을 닫고 맞서요.</div></div>`
+    : `<div class="out-band i"><div class="ob-big">🤝 친구가 사과하고 화해했어요!</div><div class="ob-temp">도윤이 마음 온도 <b>30℃ → 100℃</b> 🥰</div><div class="ob-why">💡 친구를 탓하지 않고 <b>내 기분</b>과 <b>바라는 점</b>을 말했기 때문이에요.</div></div>`;
+}
+const ICON_TALK = `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10a6 6 0 0 1 6-6h18a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H18l-7 6v-6h0a6 6 0 0 1-5-6z" fill="#fff"/><path d="M20 26h10a6 6 0 0 0 6-6v-2h0a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6v5l-6-5h-8a6 6 0 0 1-6-6z" fill="#FFD43B"/><circle cx="14" cy="15" r="2" fill="#1EA876"/><circle cx="21" cy="15" r="2" fill="#1EA876"/><circle cx="28" cy="15" r="2" fill="#1EA876"/></svg>`;
+window.learnSplit=learnSplit;
 function learnCmp(i,v){ learnUI.rows[i]=v; sfx(v==='me'?'good':'bad'); renderLearn(); }
 
 function renderLearnOX(){
